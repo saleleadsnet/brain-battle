@@ -72,3 +72,10 @@ Future<void> _choose(WidgetTester tester, Puzzle p, bool correct) async {
 }
 
 bool isTimed(Puzzle p) => p.category != PuzzleCategory.reaction;
+
+/// Like [tapKey] for a widget further down a lazily built list.
+Future<void> scrollAndTapKey(WidgetTester tester, String key) async {
+  final finder = find.byKey(ValueKey(key));
+  await tester.scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).last);
+  await tapKey(tester, key);
+}

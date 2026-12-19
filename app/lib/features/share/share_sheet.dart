@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,12 @@ import '../../services/share_service.dart';
 import 'result_card.dart';
 
 final shareServiceProvider = Provider<ShareService>((ref) => const PlatformShareService());
+
+/// Turns the on-screen card into PNG bytes. Widget tests replace it because
+/// real image encoding needs real (not fake) async time.
+final cardRendererProvider = Provider<Future<Uint8List> Function(GlobalKey key)>(
+  (ref) => renderBoundaryToPng,
+);
 
 /// Opens the share preview for [data]. [shareText] goes with the image.
 /// [onShared] runs when the share sheet reports anything but a dismissal or
@@ -67,7 +75,7 @@ class _ShareResultScreenState extends ConsumerState<ShareResultScreen> {
   Future<void> _share() async {
     setState(() => _busy = true);
     try {
-      final png = await renderBoundaryToPng(_cardKey);
+      final png = await ref.read(cardRendererProvider)(_cardKey);
       final outcome = await ref
           .read(shareServiceProvider)
           .shareImage(png, text: widget.shareText, fileName: widget.fileName);
@@ -90,7 +98,7 @@ class _ShareResultScreenState extends ConsumerState<ShareResultScreen> {
   Future<void> _save() async {
     setState(() => _busy = true);
     try {
-      final png = await renderBoundaryToPng(_cardKey);
+      final png = await ref.read(cardRendererProvider)(_cardKey);
       final outcome = await ref
           .read(shareServiceProvider)
           .saveImage(png, fileName: widget.fileName);

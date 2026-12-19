@@ -81,4 +81,62 @@ void main() {
     expect(isClockBehind('2027-01-05', '2027-01-05'), isFalse);
     expect(isClockBehind('2027-01-04', '2027-01-05'), isTrue);
   });
+
+  group('Phase 2 streak details', () {
+    test('best streak survives a reset', () {
+      // 5 days, miss 2 (no freeze yet), then 2 days.
+      final s = computeStreak(days('2027-01-01', 9, skip: {5, 6}), '2027-01-09');
+      expect((s.current, s.best), (2, 5));
+    });
+
+    test('days to next freeze counts down and restarts after a miss', () {
+      expect(computeStreak(days('2027-01-01', 1), '2027-01-01').daysToNextFreeze, 6);
+      expect(computeStreak(days('2027-01-01', 6), '2027-01-06').daysToNextFreeze, 1);
+      expect(computeStreak(days('2027-01-01', 7), '2027-01-07').daysToNextFreeze, 7);
+      final afterMiss = computeStreak(days('2027-01-01', 10, skip: {7}), '2027-01-10');
+      expect(afterMiss.daysToNextFreeze, 5);
+    });
+
+    test('records which missed days a freeze covered; never more than 2 held', () {
+      // 14 days (2 freezes), miss 15 and 16, play 17.
+      final s = computeStreak(days('2027-01-01', 17, skip: {14, 15}), '2027-01-17');
+      expect(s.freezesUsedOn, ['2027-01-15', '2027-01-16']);
+      expect((s.current, s.freezes), (15, 0));
+      final long = computeStreak(days('2027-01-01', 70), '2027-03-11');
+      expect(long.freezes, maxFreezes);
+    });
+
+    test('a third missed day in a row breaks the streak even with 2 freezes', () {
+      final s = computeStreak(days('2027-01-01', 18, skip: {14, 15, 16}), '2027-01-18');
+      expect(s.current, 1);
+      expect(s.best, 14);
+    });
+  });
+
+  group('XP and levels', () {
+    test('level n needs 50·n·(n+1) XP; new players start at level 0', () {
+      expect([for (var n = 0; n <= 4; n++) xpForLevel(n)], [0, 100, 300, 600, 1000]);
+      expect(levelForXp(0), 0);
+      expect(levelForXp(99), 0);
+      expect(levelForXp(100), 1);
+      expect(levelForXp(299), 1);
+      expect(levelForXp(300), 2);
+      expect(levelForXp(1000), 4);
+    });
+
+    test('Daily XP is the score divided by 10, rounded down', () {
+      expect(dailyXpForScore(0), 0);
+      expect(dailyXpForScore(178), 17);
+      expect(dailyXpForScore(1000), 100);
+    });
+
+    test('summary keeps Daily and Practice XP apart', () {
+      const x = XpSummary(dailyXp: 250, practiceXp: 100);
+      expect(x.total, 350);
+      expect(x.level, 2);
+      expect(x.levelStartXp, 300);
+      expect(x.nextLevelXp, 600);
+      expect(x.levelProgress, closeTo(50 / 300, 1e-9));
+    });
+  });
 }

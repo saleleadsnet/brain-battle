@@ -1,0 +1,328 @@
+import 'package:brain_battle/data/challenge_repository.dart';
+import 'package:brain_battle/data/play_repository.dart';
+import 'package:brain_battle/domain/achievements.dart';
+import 'package:brain_battle/domain/challenge_code.dart';
+import 'package:brain_battle/domain/challenge_selection.dart';
+import 'package:brain_battle/domain/models/puzzle.dart';
+import 'package:brain_battle/domain/models/puzzle_category.dart';
+import 'package:brain_battle/data/achievement_repository.dart';
+import 'package:brain_battle/data/progress_repository.dart';
+import 'package:brain_battle/services/share_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/app_harness.dart';
+import '../helpers/play.dart';
+
+final day = DateTime.utc(2027, 1, 7, 10);
+
+Future<StoredPlay> currentPlay(AppHarness h, PlayKind kind) async =>
+    (await PlayRepository(h.db).unfinished(kind))!;
+
+List<Puzzle> puzzlesOf(StoredPlay p) => [for (final id in p.puzzleIds) testPracticeBank.byId(id)!];
+
+Future<void> openFromHome(WidgetTester tester, String key) async {
+  await tapKey(tester, key);
+  await settle(tester);
+}
+
+/// Records clipboard writes (the platform channel has no handler in tests).
+List<String> mockClipboard(WidgetTester tester) {
+  final written = <String>[];
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+    call,
+  ) async {
+    if (call.method == 'Clipboard.setData') {
+      written.add((call.arguments as Map)['text'] as String);
+    }
+    return null;
+  });
+  addTearDown(
+    () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      null,
+    ),
+  );
+  return written;
+}
+
+void main() {
+  testWidgets('Practice: a category session runs, saves stats and leaves the Daily alone', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      expect(find.textContaining('Practice XP today: 0/100'), findsOneWidget);
+      await tapKey(tester, 'practice-logic');
+      await settle(tester);
+
+      final play = await currentPlay(h, PlayKind.practice);
+      final puzzles = puzzlesOf(play);
+      expect(puzzles.every((p) => p.category == PuzzleCategory.logic), isTrue);
+      expect(puzzles.every((p) => p.pool == PuzzlePool.practice), isTrue);
+      for (final p in puzzles) {
+        await playPuzzle(tester, p);
+        expect(find.text('Correct'), findsOneWidget, reason: p.id);
+        await tapKey(tester, 'next');
+        await settle(tester);
+      }
+      await settle(tester, const Duration(seconds: 1));
+      expect(find.text('Practice summary'), findsOneWidget);
+      expect(find.text('5/5'), findsOneWidget);
+      expect(find.text('Practice XP today: 25/100'), findsOneWidget);
+
+      // Daily untouched: no Daily session, streak still 0.
+      expect(await ProgressRepository(h.db).completedScores(), isEmpty);
+      await h.kill(tester);
+      await h.pump(tester);
+      expect(find.text('0 days'), findsOneWidget);
+      expect(find.text('Today\'s Daily 5'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Practice: hint removes a wrong option and the speed bonus; one retry', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'practice-logic');
+      await settle(tester);
+      final p = puzzlesOf(await currentPlay(h, PlayKind.practice)).first;
+
+      // Hint, then answer right fast: base only (100).
+      await tapKey(tester, 'start');
+      await settle(tester);
+      await tapKey(tester, 'hint');
+      await settle(tester);
+      expect(find.byKey(const ValueKey('hint-banner')), findsOneWidget);
+      await tapKey(tester, 'option-${p.accepted.single}');
+      await tapKey(tester, 'submit');
+      await settle(tester);
+      expect(find.text('+100'), findsOneWidget);
+      expect(find.text('Hint used: no speed bonus.'), findsOneWidget);
+      await tapKey(tester, 'next');
+      await settle(tester);
+
+      // Wrong, then retry right: answer hidden until asked, retry has no speed bonus.
+      final p2 = puzzlesOf(await currentPlay(h, PlayKind.practice))[1];
+      await playPuzzle(tester, p2, correct: false);
+      expect(find.byKey(const ValueKey('retry')), findsOneWidget);
+      expect(find.byKey(const ValueKey('show-answer')), findsOneWidget);
+      await tapKey(tester, 'retry');
+      await settle(tester);
+      await playPuzzle(tester, p2);
+      expect(find.text('+100'), findsOneWidget);
+      expect(find.byKey(const ValueKey('retry')), findsNothing);
+
+      final stored = await PlayRepository(h.db).play((await currentPlay(h, PlayKind.practice)).id);
+      expect(stored!.results[0].hintUsed, isTrue);
+      expect(stored.results[1].retried, isTrue);
+      expect(stored.results[1].firstTryCorrect, isFalse);
+    });
+  });
+
+  testWidgets('Practice: leaving mid-session and coming back resumes it', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'practice-mixed');
+      await settle(tester);
+      final play = await currentPlay(h, PlayKind.practice);
+      final puzzles = puzzlesOf(play);
+      expect(puzzles.map((p) => p.category).toSet(), PuzzleCategory.values.toSet());
+      await playPuzzle(tester, puzzles[0]);
+      await tapKey(tester, 'next');
+      await settle(tester);
+
+      await h.kill(tester);
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'resume-practice');
+      await settle(tester);
+      expect((await currentPlay(h, PlayKind.practice)).id, play.id);
+      expect(find.textContaining('puzzle 2 of 5'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Challenge: create, play, see the code; the same code gives the same puzzles', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-challenges');
+      await tapKey(tester, 'create-challenge');
+      await settle(tester);
+      final play = await currentPlay(h, PlayKind.challenge);
+      final code = ChallengeCode.parse(play.challengeCode!);
+      final puzzles = puzzlesOf(play);
+      expect(
+        puzzles.map((p) => p.id),
+        selectChallengePuzzles(testPracticeBank, code).map((p) => p.id),
+      );
+      expect(find.byKey(const ValueKey('hint')), findsNothing); // no hints in challenges
+      for (final p in puzzles) {
+        await playPuzzle(tester, p);
+        await tapKey(tester, 'next');
+        await settle(tester);
+      }
+      await settle(tester, const Duration(seconds: 1));
+      expect(find.text(code.display), findsOneWidget);
+      expect(find.text('No score shared'), findsOneWidget);
+
+      // Copying the message counts as sending: Challenger unlocks once.
+      final clipboard = mockClipboard(tester);
+      await scrollAndTapKey(tester, 'copy-challenge');
+      await settle(tester);
+      expect(clipboard.single, challengeShareText(code, 990));
+      expect(find.text('Challenge message copied'), findsOneWidget);
+      await settle(tester, const Duration(seconds: 5));
+      expect(find.text('Achievement unlocked: Challenger'), findsOneWidget);
+      final unlocked = await AchievementRepository(h.db).unlocked();
+      expect(unlocked.keys, contains(Achievement.challenger));
+      // No practice XP from challenge plays.
+      expect(await PlayRepository(h.db).practiceXp(), 0);
+    });
+  });
+
+  testWidgets('Challenge: enter a friend\'s message; their score is shown as unverified', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    final code = ChallengeCode(bankMajor: 1, seed: 31337);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-challenges');
+
+      // Bad input first: clear error, nothing saved.
+      await tester.enterText(find.byKey(const ValueKey('code-field')), 'BB-1234');
+      await tapKey(tester, 'enter-code');
+      await settle(tester);
+      expect(find.text(ChallengeCodeError.wrongLength.message), findsOneWidget);
+
+      // A code from a newer bank asks for an update.
+      final newer = ChallengeCode(bankMajor: 2, seed: 1);
+      await tester.enterText(find.byKey(const ValueKey('code-field')), newer.display);
+      await tapKey(tester, 'enter-code');
+      await settle(tester);
+      expect(
+        find.text('This challenge uses newer puzzles. Update Brain Battle to play it.'),
+        findsOneWidget,
+      );
+      expect(await ChallengeRepository(h.db, PlayRepository(h.db)).history(), isEmpty);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('code-field')),
+        challengeShareText(code, 640),
+      );
+      await tapKey(tester, 'enter-code');
+      await settle(tester);
+      expect(find.text(code.display), findsOneWidget);
+      expect(find.text('640'), findsOneWidget);
+      expect(find.text('Unverified'), findsOneWidget);
+
+      await tapKey(tester, 'play-challenge');
+      await settle(tester);
+      final puzzles = puzzlesOf(await currentPlay(h, PlayKind.challenge));
+      for (final p in puzzles) {
+        await playPuzzle(tester, p);
+        await tapKey(tester, 'next');
+        await settle(tester);
+      }
+      await settle(tester, const Duration(seconds: 1));
+      expect(find.text('You scored higher'), findsOneWidget);
+      expect(find.text('Achievement unlocked: Rival'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Share: success, cancel and failure are each handled', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'practice-memory');
+      await settle(tester);
+      for (final p in puzzlesOf(await currentPlay(h, PlayKind.practice))) {
+        await playPuzzle(tester, p);
+        await tapKey(tester, 'next');
+        await settle(tester);
+      }
+      await settle(tester, const Duration(seconds: 1));
+      await scrollAndTapKey(tester, 'share');
+      await settle(tester);
+      expect(find.text('Share result'), findsOneWidget);
+
+      Future<void> shareOnce() async {
+        await tapKey(tester, 'share-image');
+        await settle(tester);
+      }
+
+      await shareOnce();
+      expect(h.share.shared, hasLength(1));
+      final png = h.share.shared.single.png;
+      expect(png, fakePng);
+      expect(h.share.shared.single.text, contains('Memory practice'));
+
+      h.share.shareResult = ShareOutcome.dismissed;
+      await shareOnce();
+      expect(find.text('Sharing cancelled.'), findsOneWidget);
+
+      h.share.shareResult = ShareOutcome.failed;
+      await shareOnce();
+      expect(find.text('Couldn\'t open sharing. Please try again.'), findsOneWidget);
+
+      h.share.throwOnShare = true;
+      await shareOnce();
+      expect(find.text('Couldn\'t create the image. Please try again.'), findsOneWidget);
+
+      // Save to Pictures where supported.
+      await tapKey(tester, 'save-image');
+      await settle(tester);
+      expect(h.share.saved, hasLength(1));
+      expect(find.text('Saved to Pictures/Brain Battle.'), findsOneWidget);
+      // Let the snack bars finish before the app is torn down.
+      await settle(tester, const Duration(seconds: 6));
+    });
+  });
+
+  testWidgets('Achievements and Profile show real progress', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-achievements');
+      expect(find.text('0 of 16 unlocked'), findsOneWidget);
+      expect(find.text('First Daily'), findsOneWidget);
+      await h.kill(tester);
+      await h.pump(tester);
+      await openFromHome(tester, 'open-profile');
+      expect(find.text('Level 0'), findsOneWidget);
+      expect(find.text('Streak freezes: 0 of 2'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('No practice yet.'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('No practice yet.'), findsOneWidget);
+    });
+  });
+}

@@ -181,7 +181,12 @@ class _ProfileBody extends StatelessWidget {
                   children: [
                     Icon(Icons.ac_unit_rounded, color: c.primary),
                     const SizedBox(width: Insets.sm),
-                    Text('Streak freezes: ${s.freezes} of $maxFreezes', style: text.titleMedium),
+                    Expanded(
+                      child: Text(
+                        'Streak freezes: ${s.freezes} of $maxFreezes',
+                        style: text.titleMedium,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: Insets.sm),

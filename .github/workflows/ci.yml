@@ -36,9 +36,9 @@ jobs:
       - name: Generated bank is up to date
         run: |
           dart run tool/generate_bank.dart
-          git diff --exit-code -- assets/puzzles/bank_v1.json
+          git diff --exit-code -- assets/puzzles/bank_v1.json assets/puzzles/practice_v1.json
 
-      - name: Validate puzzle bank
+      - name: Validate Daily and Practice banks
         run: dart run tool/validate_bank.dart
 
       - name: Shared test vectors are up to date (independent Python reference)

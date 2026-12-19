@@ -464,12 +464,17 @@ class _DetailBody extends ConsumerWidget {
             label: 'Copy message',
             icon: Icons.copy_rounded,
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: challengeShareText(c.code, mine)));
-              await _afterShare(ref);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(const SnackBar(content: Text('Challenge message copied')));
+              final messenger = ScaffoldMessenger.of(context);
+              try {
+                await Clipboard.setData(ClipboardData(text: challengeShareText(c.code, mine)));
+              } on Object {
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Couldn\'t copy. Use "Send to a friend" instead.')),
+                );
+                return;
               }
+              messenger.showSnackBar(const SnackBar(content: Text('Challenge message copied')));
+              await _afterShare(ref);
             },
           ),
         ],
