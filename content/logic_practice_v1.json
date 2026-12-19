@@ -595,6 +595,305 @@
         "Rana is not Sam's sister"
       ],
       "explanation": "Every sister of Sam is older than Sam; Rana is younger, so she is not one."
+    },
+    {
+      "id": "plog-000041",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: shirt, sock, jacket, spoon?",
+      "options": [
+        "shirt",
+        "sock",
+        "jacket",
+        "spoon"
+      ],
+      "accepted": [
+        "spoon"
+      ],
+      "explanation": "A spoon is for eating; the others are clothes."
+    },
+    {
+      "id": "plog-000042",
+      "difficulty": 1,
+      "prompt": "Lina gives 2 sweets to Ray. Ray now has 6 sweets. How many did Ray have before?",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "8"
+      ],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "Ray had 6 − 2 = 4 before Lina's gift."
+    },
+    {
+      "id": "plog-000043",
+      "difficulty": 1,
+      "prompt": "Ben has 2 more pens than Ali. Ali has 3 pens. How many pens does Ben have?",
+      "options": [
+        "5",
+        "1",
+        "6",
+        "3"
+      ],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Ben has 3 + 2 = 5 pens."
+    },
+    {
+      "id": "plog-000044",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: bread, rice, pasta, plate?",
+      "options": [
+        "bread",
+        "rice",
+        "pasta",
+        "plate"
+      ],
+      "accepted": [
+        "plate"
+      ],
+      "explanation": "A plate is something you eat from; the others are foods."
+    },
+    {
+      "id": "plog-000045",
+      "difficulty": 1,
+      "prompt": "Today is Friday. What day was it three days ago?",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Monday",
+        "Thursday"
+      ],
+      "accepted": [
+        "Tuesday"
+      ],
+      "explanation": "Counting back from Friday: Thursday, Wednesday, Tuesday."
+    },
+    {
+      "id": "plog-000046",
+      "difficulty": 1,
+      "prompt": "A melon weighs more than an orange. The orange weighs more than a grape. Which weighs the most?",
+      "options": [
+        "melon",
+        "orange",
+        "grape"
+      ],
+      "accepted": [
+        "melon"
+      ],
+      "explanation": "Melon > orange > grape, so the melon is heaviest."
+    },
+    {
+      "id": "plog-000047",
+      "difficulty": 1,
+      "prompt": "Which number does not belong: 3, 5, 7, 10?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "accepted": [
+        "10"
+      ],
+      "explanation": "10 is even; 3, 5 and 7 are odd."
+    },
+    {
+      "id": "plog-000048",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: nose, ear, elbow, eye?",
+      "options": [
+        "nose",
+        "ear",
+        "elbow",
+        "eye"
+      ],
+      "accepted": [
+        "elbow"
+      ],
+      "explanation": "The elbow is on the arm; the others are on the head."
+    },
+    {
+      "id": "plog-000049",
+      "difficulty": 2,
+      "prompt": "All tulips are plants. All plants need water. Which statement must be true?",
+      "options": [
+        "All tulips need water.",
+        "All plants are tulips.",
+        "Some tulips do not need water.",
+        "Only tulips need water."
+      ],
+      "accepted": [
+        "All tulips need water."
+      ],
+      "explanation": "Tulips are plants, and every plant needs water, so every tulip needs water."
+    },
+    {
+      "id": "plog-000050",
+      "difficulty": 2,
+      "prompt": "Rui is 4 years older than Ama. Ama is 9. How old will Rui be in 3 years?",
+      "options": [
+        "16",
+        "13",
+        "12",
+        "15"
+      ],
+      "accepted": [
+        "16"
+      ],
+      "explanation": "Rui is 9 + 4 = 13 now, so in 3 years Rui will be 16."
+    },
+    {
+      "id": "plog-000051",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: kitten, puppy, calf, horse?",
+      "options": [
+        "kitten",
+        "puppy",
+        "calf",
+        "horse"
+      ],
+      "accepted": [
+        "horse"
+      ],
+      "explanation": "Kitten, puppy and calf are young animals; a horse is a grown animal."
+    },
+    {
+      "id": "plog-000052",
+      "difficulty": 2,
+      "prompt": "Ali, Bea, Cy and Dan sit around a square table, one on each side. Ali sits opposite Bea. Who sits opposite Cy?",
+      "options": [
+        "Dan",
+        "Ali",
+        "Bea",
+        "Cy"
+      ],
+      "accepted": [
+        "Dan"
+      ],
+      "explanation": "Ali and Bea face each other, so the other two, Cy and Dan, face each other."
+    },
+    {
+      "id": "plog-000053",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: lion, tiger, eagle, wolf?",
+      "options": [
+        "lion",
+        "tiger",
+        "eagle",
+        "wolf"
+      ],
+      "accepted": [
+        "eagle"
+      ],
+      "explanation": "An eagle is a bird; the others are mammals."
+    },
+    {
+      "id": "plog-000054",
+      "difficulty": 3,
+      "prompt": "Ola is taller than Pim. Quin is shorter than Pim. Ria is taller than Ola. Who is the second tallest?",
+      "options": [
+        "Ola",
+        "Pim",
+        "Ria",
+        "Quin"
+      ],
+      "accepted": [
+        "Ola"
+      ],
+      "explanation": "From tallest: Ria, Ola, Pim, Quin. Ola is second."
+    },
+    {
+      "id": "plog-000055",
+      "difficulty": 3,
+      "prompt": "Jin is twice as old as Mo. In 5 years, Mo will be 12. How old is Jin now?",
+      "options": [
+        "14",
+        "24",
+        "12",
+        "19"
+      ],
+      "accepted": [
+        "14"
+      ],
+      "explanation": "Mo is 12 − 5 = 7 now, so Jin is 2 × 7 = 14."
+    },
+    {
+      "id": "plog-000056",
+      "difficulty": 3,
+      "prompt": "Pam's mother is Ruth. Ruth's only brother is Tim. How is Tim related to Pam?",
+      "options": [
+        "uncle",
+        "father",
+        "brother",
+        "cousin"
+      ],
+      "accepted": [
+        "uncle"
+      ],
+      "explanation": "Tim is the brother of Pam's mother, so he is Pam's uncle."
+    },
+    {
+      "id": "plog-000057",
+      "difficulty": 3,
+      "prompt": "In a code, A = 1, B = 2, C = 3 and so on. A word's value is the sum of its letters. What is the value of BED?",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "9"
+      ],
+      "accepted": [
+        "11"
+      ],
+      "explanation": "B = 2, E = 5, D = 4, and 2 + 5 + 4 = 11."
+    },
+    {
+      "id": "plog-000058",
+      "difficulty": 3,
+      "prompt": "In a queue, Zara is 4th from the front and 6th from the back. How many people are in the queue?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "3 people are in front of Zara and 5 behind her: 3 + 1 + 5 = 9."
+    },
+    {
+      "id": "plog-000059",
+      "difficulty": 3,
+      "prompt": "A meeting starts at 10:50 and lasts 1 hour 25 minutes. At what time does it end?",
+      "options": [
+        "12:15",
+        "12:05",
+        "12:25",
+        "11:15"
+      ],
+      "accepted": [
+        "12:15"
+      ],
+      "explanation": "10:50 plus 1 hour is 11:50; plus 25 minutes is 12:15."
+    },
+    {
+      "id": "plog-000060",
+      "difficulty": 3,
+      "prompt": "A farmer has 17 sheep. All but 9 run away. How many sheep are left?",
+      "options": [
+        "9",
+        "8",
+        "17",
+        "0"
+      ],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "\"All but 9\" means 9 sheep stay."
     }
   ]
 }

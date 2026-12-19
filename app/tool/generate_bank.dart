@@ -29,7 +29,7 @@ const perCategory = 30;
 /// `sinceMajor` set to a new major, never edited in ways that change answers.
 const practiceBankVersion = 'practice-1.0';
 const practiceMajorVersion = 1;
-const practicePerCategory = 40;
+const practicePerCategory = 60;
 
 /// Generation settings for one pool.
 class _Pool {
@@ -140,7 +140,7 @@ void main(List<String> args) {
 String _key(Map<String, Object?> p) => PuzzleValidator.contentKey(Puzzle.fromJson(p));
 
 /// Practice difficulty spread for 40 items: 13 easy, 14 medium, 13 hard.
-int _practiceDifficulty(int i) => i < 13 ? 1 : (i < 27 ? 2 : 3);
+int _practiceDifficulty(int i) => i < 20 ? 1 : (i < 40 ? 2 : 3);
 
 Map<String, Object?> _record({
   required String id,
