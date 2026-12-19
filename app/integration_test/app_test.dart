@@ -1,4 +1,4 @@
-// On-device end-to-end tests (TEST_PLAN §4, flows 1–3).
+// On-device end-to-end tests (TEST_PLAN §4, flows 1–3, plus a Phase 2 Practice flow).
 //
 // Run on a connected Android phone or emulator from app/:
 //   flutter test integration_test --flavor dev
@@ -10,6 +10,8 @@ import 'package:brain_battle/app/app.dart';
 import 'package:brain_battle/app/providers.dart';
 import 'package:brain_battle/core/date_keys.dart';
 import 'package:brain_battle/data/db/app_database.dart';
+import 'package:brain_battle/data/play_repository.dart';
+import 'package:brain_battle/data/progress_repository.dart';
 import 'package:brain_battle/domain/daily_selection.dart';
 import 'package:brain_battle/domain/models/puzzle.dart';
 import 'package:brain_battle/domain/models/puzzle_content.dart';
@@ -88,6 +90,26 @@ void main() {
     expect(find.text('Resume 3/5'), findsOneWidget);
     await tapKey(tester, 'resume');
     expect(find.text('Puzzle 3 of 5'), findsOneWidget);
+  });
+
+  testWidgets('Phase 2: Mixed Practice session ends on its summary, Daily untouched', (
+    tester,
+  ) async {
+    await prefs.setBool('onboarding.seen', true);
+    await launch(tester);
+    await tapKey(tester, 'open-practice');
+    await tapKey(tester, 'practice-mixed');
+    final play = (await PlayRepository(db).unfinished(PlayKind.practice))!;
+    final container = ProviderScope.containerOf(tester.element(find.byType(BrainBattleApp)));
+    final bank = await container.read(practiceBankProvider.future);
+    for (final id in play.puzzleIds) {
+      await playCorrectly(tester, bank.byId(id)!);
+      await tapKey(tester, 'next');
+    }
+    await wait(tester, const Duration(seconds: 2));
+    expect(find.text('Practice summary'), findsOneWidget);
+    expect(find.text('5/5'), findsOneWidget);
+    expect(await ProgressRepository(db).completedScores(), isEmpty);
   });
 }
 

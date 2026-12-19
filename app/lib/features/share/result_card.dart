@@ -147,7 +147,7 @@ class ResultCard extends StatelessWidget {
                               icon: Icons.fitness_center_rounded,
                               iconColor: c.accent,
                               value: data.code == null ? 'Practice' : 'Challenge',
-                              label: 'not a Daily score',
+                              label: 'not Daily',
                             ),
                     ),
                   ],
