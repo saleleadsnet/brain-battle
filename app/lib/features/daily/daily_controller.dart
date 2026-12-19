@@ -13,6 +13,7 @@ import '../../domain/models/puzzle.dart';
 import '../../domain/models/puzzle_category.dart';
 import '../../domain/progression.dart';
 import '../../domain/puzzle_timer.dart';
+import '../achievements/achievement_notifier.dart';
 import '../home/home_status.dart';
 
 enum DailyPhase { intro, playing, feedback, completed }
@@ -247,6 +248,15 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
     }
   }
 
+  /// Achievements never block finishing the Daily 5.
+  Future<void> _checkAchievements() async {
+    try {
+      await ref.read(achievementNotifierProvider.notifier).check();
+    } on Object {
+      // Retried at the next start-up or completion.
+    }
+  }
+
   /// Feedback → next intro, or completes the Daily 5 after the fifth puzzle.
   Future<void> next() async {
     final s = _s;
@@ -257,6 +267,8 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
         totalScore: s.summary.totalScore,
         nowUtc: clock.now().toUtc(),
       );
+      if (!ref.mounted) return;
+      await _checkAchievements();
       if (!ref.mounted) return;
       _emit(s.copyWith(phase: DailyPhase.completed));
       ref.invalidate(homeStatusProvider);

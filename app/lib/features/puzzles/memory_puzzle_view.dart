@@ -75,6 +75,7 @@ class MemoryGridView extends StatefulWidget {
     required this.answerPhaseStarted,
     required this.onAnswerPhase,
     required this.onSubmit,
+    this.hintCell,
   });
 
   final Puzzle puzzle;
@@ -83,6 +84,9 @@ class MemoryGridView extends StatefulWidget {
   final bool answerPhaseStarted;
   final VoidCallback onAnswerPhase;
   final ValueChanged<PlayerAnswer> onSubmit;
+
+  /// A star tile selected by a Practice hint; it cannot be unselected.
+  final int? hintCell;
 
   @override
   State<MemoryGridView> createState() => _MemoryGridViewState();
@@ -117,6 +121,12 @@ class _MemoryGridViewState extends State<MemoryGridView> with _DisplayPhase {
   void didUpdateWidget(MemoryGridView old) {
     super.didUpdateWidget(old);
     didUpdatePaused(old.paused);
+    final hint = widget.hintCell;
+    if (hint != null && !_selected.contains(hint)) {
+      // Make room if the player already picked as many tiles as there are stars.
+      if (_selected.length >= widget.content.targets.length) _selected.remove(_selected.last);
+      _selected.add(hint);
+    }
   }
 
   @override
@@ -126,6 +136,7 @@ class _MemoryGridViewState extends State<MemoryGridView> with _DisplayPhase {
   }
 
   void _toggle(int i) {
+    if (i == widget.hintCell) return;
     setState(() {
       if (!_selected.remove(i) && _selected.length < widget.content.targets.length) {
         _selected.add(i);
@@ -328,6 +339,7 @@ class MemorySequenceView extends StatefulWidget {
     required this.answerPhaseStarted,
     required this.onAnswerPhase,
     required this.onSubmit,
+    this.ruledOut,
   });
 
   final Puzzle puzzle;
@@ -336,6 +348,9 @@ class MemorySequenceView extends StatefulWidget {
   final bool answerPhaseStarted;
   final VoidCallback onAnswerPhase;
   final ValueChanged<PlayerAnswer> onSubmit;
+
+  /// Option removed by a Practice hint.
+  final String? ruledOut;
 
   @override
   State<MemorySequenceView> createState() => _MemorySequenceViewState();
@@ -385,6 +400,7 @@ class _MemorySequenceViewState extends State<MemorySequenceView> with _DisplayPh
         puzzle: widget.puzzle,
         onSubmit: widget.onSubmit,
         prompt: widget.puzzle.prompt.replaceFirst('Watch the symbols. ', ''),
+        ruledOut: widget.ruledOut,
         optionLeading: (o) => ShapeView(
           spec: ShapeSpec(kind: ShapeKind.tryParse(o)!),
           color: color,

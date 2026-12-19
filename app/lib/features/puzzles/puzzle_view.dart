@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/hints.dart';
 import '../../domain/models/answer.dart';
 import '../../domain/models/puzzle.dart';
 import '../../domain/models/puzzle_category.dart';
@@ -18,6 +19,7 @@ class PuzzleView extends StatelessWidget {
     required this.answerPhaseStarted,
     required this.onSubmit,
     required this.onAnswerPhase,
+    this.hint,
   });
 
   final Puzzle puzzle;
@@ -25,6 +27,9 @@ class PuzzleView extends StatelessWidget {
   final bool answerPhaseStarted;
   final ValueChanged<PlayerAnswer> onSubmit;
   final VoidCallback onAnswerPhase;
+
+  /// Practice hint in effect (null in the Daily 5 and challenges).
+  final Hint? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +42,10 @@ class PuzzleView extends StatelessWidget {
         answerPhaseStarted: answerPhaseStarted,
         onAnswerPhase: onAnswerPhase,
         onSubmit: onSubmit,
+        hintCell: switch (hint) {
+          RevealCellHint(:final cell) => cell,
+          _ => null,
+        },
       ),
       MemorySequenceContent() => MemorySequenceView(
         puzzle: puzzle,
@@ -45,6 +54,7 @@ class PuzzleView extends StatelessWidget {
         answerPhaseStarted: answerPhaseStarted,
         onAnswerPhase: onAnswerPhase,
         onSubmit: onSubmit,
+        ruledOut: _ruledOut,
       ),
       OddOneOutContent() => OddOneOutView(puzzle: puzzle, content: content, onSubmit: onSubmit),
       ReactionContent() => ReactionPuzzleView(
@@ -57,7 +67,13 @@ class PuzzleView extends StatelessWidget {
         puzzle: puzzle,
         onSubmit: onSubmit,
         large: puzzle.category == PuzzleCategory.numberLogic,
+        ruledOut: _ruledOut,
       ),
     };
   }
+
+  String? get _ruledOut => switch (hint) {
+    RemoveOptionHint(:final option) => option,
+    _ => null,
+  };
 }

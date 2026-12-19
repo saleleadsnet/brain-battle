@@ -1,9 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../features/achievements/achievements_screen.dart';
+import '../features/challenges/challenges_screen.dart';
 import '../features/daily/daily_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/play/play_screen.dart';
+import '../features/practice/practice_screen.dart';
+import '../features/practice/practice_summary_screen.dart';
+import '../features/profile/profile_screen.dart';
 import '../features/results/results_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'providers.dart';
@@ -26,8 +33,30 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.resultsPattern,
         builder: (_, state) => ResultsScreen(dateKey: state.pathParameters['dateKey']!),
       ),
+      GoRoute(path: Routes.practice, builder: (_, _) => const PracticeScreen()),
+      GoRoute(
+        path: Routes.practiceSummaryPattern,
+        builder: (_, state) => _withId(state, (id) => PracticeSummaryScreen(playId: id)),
+      ),
+      GoRoute(
+        path: Routes.playPattern,
+        builder: (_, state) => _withId(state, (id) => PlayScreen(playId: id)),
+      ),
+      GoRoute(path: Routes.challenges, builder: (_, _) => const ChallengesScreen()),
+      GoRoute(
+        path: Routes.challengePattern,
+        builder: (_, state) => ChallengeDetailScreen(code: state.pathParameters['code']!),
+      ),
+      GoRoute(path: Routes.achievements, builder: (_, _) => const AchievementsScreen()),
+      GoRoute(path: Routes.profile, builder: (_, _) => const ProfileScreen()),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Builds a screen for a numeric `:id`; a malformed id goes back home.
+Widget _withId(GoRouterState state, Widget Function(int id) build) {
+  final id = int.tryParse(state.pathParameters['id'] ?? '');
+  return id == null ? const HomeScreen() : build(id);
+}

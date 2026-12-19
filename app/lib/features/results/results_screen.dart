@@ -11,6 +11,8 @@ import '../../domain/daily_summary.dart';
 import '../../domain/models/puzzle_category.dart';
 import '../../domain/progression.dart';
 import '../../domain/scoring.dart';
+import '../share/result_card.dart';
+import '../share/share_sheet.dart';
 
 class ResultsData {
   const ResultsData({
@@ -204,6 +206,29 @@ class _ResultsBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Insets.xl),
+        SecondaryButton(
+          key: const ValueKey('share'),
+          label: 'Share result',
+          icon: Icons.share_rounded,
+          onPressed: () => showResultShare(
+            context,
+            data: ResultCardData(
+              title: 'Daily 5',
+              score: s.totalScore,
+              correct: s.correctCount,
+              total: s.outcomes.length,
+              streakDays: data.streakNow,
+              dateLabel: data.dateKey,
+              message: 'Can you beat my Daily 5?',
+            ),
+            shareText:
+                'I scored ${s.totalScore}/$maxDailyScore in the Brain Battle Daily 5 for ${data.dateKey} '
+                '(${s.correctCount}/${s.outcomes.length} correct, '
+                '${data.streakNow}-day streak). Can you beat it?',
+            fileName: 'brain-battle-daily-${data.dateKey}.png',
+          ),
+        ),
+        const SizedBox(height: Insets.md),
         PrimaryButton(
           key: const ValueKey('home'),
           label: 'Home',

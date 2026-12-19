@@ -26,6 +26,12 @@ class HomeScreen extends ConsumerWidget {
         title: const Text('Brain Battle'),
         actions: [
           IconButton(
+            key: const ValueKey('open-profile'),
+            icon: const Icon(Icons.person_rounded),
+            tooltip: 'Your progress',
+            onPressed: () => context.push(Routes.profile),
+          ),
+          IconButton(
             icon: const Icon(Icons.settings_rounded),
             tooltip: 'Settings',
             onPressed: () => context.push(Routes.settings),
@@ -92,6 +98,36 @@ class _HomeBody extends StatelessWidget {
                       ? 'Play to get one'
                       : (brain.provisional ? 'Provisional' : 'Last 7 days'),
                 ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Insets.xl),
+        Text('More ways to play', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: Insets.md),
+        Card(
+          child: Column(
+            children: [
+              _NavTile(
+                key: const ValueKey('open-practice'),
+                icon: Icons.fitness_center_rounded,
+                title: 'Practice',
+                subtitle: 'Unlimited puzzles with hints. Never affects your streak.',
+                onTap: () => context.push(Routes.practice),
+              ),
+              _NavTile(
+                key: const ValueKey('open-challenges'),
+                icon: Icons.sports_kabaddi_rounded,
+                title: 'Challenge a friend',
+                subtitle: 'Share a code, play the same five puzzles.',
+                onTap: () => context.push(Routes.challenges),
+              ),
+              _NavTile(
+                key: const ValueKey('open-achievements'),
+                icon: Icons.workspace_premium_rounded,
+                title: 'Achievements',
+                subtitle: 'Badges for streaks, perfect games and more.',
+                onTap: () => context.push(Routes.achievements),
               ),
             ],
           ),
@@ -258,4 +294,28 @@ class _ResetCountdownState extends ConsumerState<_ResetCountdown> {
       ],
     );
   }
+}
+
+class _NavTile extends StatelessWidget {
+  const _NavTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: Icon(icon, color: context.colors.primary),
+    title: Text(title),
+    subtitle: Text(subtitle),
+    trailing: const Icon(Icons.chevron_right_rounded),
+    onTap: onTap,
+  );
 }
