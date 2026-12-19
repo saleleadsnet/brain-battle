@@ -137,7 +137,7 @@ Screenshots captured from the real app (Linux desktop build at a 412×892 dp pho
 - CI (`.github/workflows/ci.yml`) installs Flutter from Google's official archive (no third-party actions besides `actions/checkout` and `actions/setup-java`), with read-only permissions.
 
 ## 12. GitHub
-Branch `claude/project-thread-rbwwcd`, PR against `main` (link in the PR thread / final message). Not merged; waiting for approval.
+Branch `claude/project-thread-rbwwcd`, commit `87fa939` (plus this report update), PR [#2](https://github.com/saleleadsnet/brain-battle/pull/2) against `main`. Not merged; waiting for approval.
 
 ## 13. Phase 1 acceptance checklist
 | Item | Status |
