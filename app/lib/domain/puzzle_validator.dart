@@ -30,7 +30,13 @@ class ValidationIssue {
 class PuzzleValidator {
   const PuzzleValidator();
 
-  List<ValidationIssue> validateBank(PuzzleBank bank) {
+  /// Validates one bank. [requiredPool] is the pool that must have approved
+  /// puzzles in every category (Daily for `bank_v1.json`, Practice for
+  /// `practice_v1.json`).
+  List<ValidationIssue> validateBank(
+    PuzzleBank bank, {
+    PuzzlePool requiredPool = PuzzlePool.daily,
+  }) {
     final issues = <ValidationIssue>[];
     final seen = <String>{};
     final contentOwner = <String, String>{};
@@ -45,10 +51,36 @@ class PuzzleValidator {
         issues.add(ValidationIssue(p.id, 'same content as $owner'));
       }
       issues.addAll(validatePuzzle(p));
+      if (p.pool != requiredPool) {
+        issues.add(ValidationIssue(p.id, 'pool must be ${requiredPool.id} in this bank'));
+      }
+      if (p.sinceMajor < 1 || p.sinceMajor > bank.majorVersion) {
+        issues.add(ValidationIssue(p.id, 'sinceMajor must be 1–${bank.majorVersion}'));
+      }
     }
     for (final category in PuzzleCategory.values) {
-      if (bank.playable(category, PuzzlePool.daily).isEmpty) {
-        issues.add(ValidationIssue(null, 'no approved daily puzzles for ${category.id}'));
+      if (bank.playable(category, requiredPool).isEmpty) {
+        issues.add(
+          ValidationIssue(null, 'no approved ${requiredPool.id} puzzles for ${category.id}'),
+        );
+      }
+    }
+    return issues;
+  }
+
+  /// The Daily and Practice banks must not share ids or content, so Practice
+  /// and friend challenges can never reveal a Daily puzzle (GDD §2, §8.1).
+  List<ValidationIssue> validateCrossBank(PuzzleBank daily, PuzzleBank practice) {
+    final issues = <ValidationIssue>[];
+    final dailyIds = {for (final p in daily.puzzles) p.id};
+    final dailyContent = {for (final p in daily.puzzles) contentKey(p): p.id};
+    for (final p in practice.puzzles) {
+      if (dailyIds.contains(p.id)) {
+        issues.add(ValidationIssue(p.id, 'id also used in the daily bank'));
+      }
+      final twin = dailyContent[contentKey(p)];
+      if (twin != null) {
+        issues.add(ValidationIssue(p.id, 'same content as daily puzzle $twin'));
       }
     }
     return issues;
