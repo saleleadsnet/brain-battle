@@ -77,6 +77,7 @@ Rules: `id` is stable forever (never reused); edits bump `rev`; `status ∈ {dra
 
 - **Day key:** `dateKey = YYYY-MM-DD` in **UTC**. Day index `d = days since 2027-01-01 UTC`.
 - For each category, the daily pool is ordered by a fixed deterministic shuffle (seed = FNV-1a-32 of `"bb-v1|" + bankVersion + "|" + category`), and the puzzle is `pool[d mod pool.length]` filtered to the weekday's difficulty band (falls back to any difficulty if the band is empty).
+- *Amended in the Phase 1 final review (DECISIONS.md D-28):* filtering by band and then indexing by `d` made the same puzzle appear on consecutive days, which breaks the "no repeats" goal below. Each weekday group now walks its own list: Mon/Tue use the difficulty-1 puzzles, Wed/Thu difficulty 2, Fri/Sat/Sun difficulty 3 (each inside the GDD band; falls back to the band, then the whole pool, if that list is empty). The puzzle is `list[groupOrdinal mod list.length]`, where `groupOrdinal` counts that group's days since the epoch.
 - This gives no repeats until a pool is exhausted, identical sets for everyone on the same bank version, and is reproducible in both Dart and TypeScript. Shared test vectors (date → 5 IDs) are checked in both codebases.
 - **Phase 3:** the server publishes `dailyChallenges/{dateKey}`, which takes precedence online. Offline players fall back to the local algorithm; their result is "local" (counts for streaks, not leaderboards).
 

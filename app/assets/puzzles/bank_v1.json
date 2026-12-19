@@ -1,0 +1,6368 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "2026.12.0",
+  "puzzles": [
+    {
+      "id": "mem-000001",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          1,
+          2,
+          8
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "1",
+        "2",
+        "8"
+      ],
+      "explanation": "The stars were on tiles 2, 3, 9 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000002",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "circle",
+          "square",
+          "moon",
+          "star"
+        ],
+        "itemMs": 900,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "moon",
+        "square",
+        "star",
+        "circle"
+      ],
+      "accepted": [
+        "circle"
+      ],
+      "explanation": "The order was: circle, square, moon, star.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000003",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          1,
+          6,
+          7
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "1",
+        "6",
+        "7"
+      ],
+      "explanation": "The stars were on tiles 2, 7, 8 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000004",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 4th?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "plus",
+          "star",
+          "circle",
+          "moon"
+        ],
+        "itemMs": 900,
+        "askPosition": 4
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "plus",
+        "circle",
+        "star",
+        "moon"
+      ],
+      "accepted": [
+        "moon"
+      ],
+      "explanation": "The order was: plus, star, circle, moon.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000005",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          0,
+          2,
+          8
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "2",
+        "8"
+      ],
+      "explanation": "The stars were on tiles 1, 3, 9 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000006",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          2,
+          3,
+          5
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "2",
+        "3",
+        "5"
+      ],
+      "explanation": "The stars were on tiles 3, 4, 6 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000007",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "plus",
+          "triangle",
+          "circle",
+          "square"
+        ],
+        "itemMs": 900,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "triangle",
+        "square",
+        "plus",
+        "circle"
+      ],
+      "accepted": [
+        "plus"
+      ],
+      "explanation": "The order was: plus, triangle, circle, square.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000008",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          0,
+          5,
+          7
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "5",
+        "7"
+      ],
+      "explanation": "The stars were on tiles 1, 6, 8 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 2
+    },
+    {
+      "id": "mem-000009",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 4th?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "plus",
+          "moon",
+          "hexagon",
+          "triangle"
+        ],
+        "itemMs": 900,
+        "askPosition": 4
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "hexagon",
+        "plus",
+        "triangle",
+        "moon"
+      ],
+      "accepted": [
+        "triangle"
+      ],
+      "explanation": "The order was: plus, moon, hexagon, triangle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000010",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 3 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 3,
+        "cols": 3,
+        "targets": [
+          0,
+          1,
+          4
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "1",
+        "4"
+      ],
+      "explanation": "The stars were on tiles 1, 2, 5 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000011",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          4,
+          7,
+          14,
+          15
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "4",
+        "7",
+        "14",
+        "15"
+      ],
+      "explanation": "The stars were on tiles 5, 8, 15, 16 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000012",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 3rd?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "moon",
+          "square",
+          "diamond",
+          "hexagon",
+          "heart"
+        ],
+        "itemMs": 800,
+        "askPosition": 3
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "moon",
+        "hexagon",
+        "diamond",
+        "square"
+      ],
+      "accepted": [
+        "diamond"
+      ],
+      "explanation": "The order was: moon, square, diamond, hexagon, heart.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000013",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          1,
+          8,
+          11,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "1",
+        "8",
+        "11",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 2, 9, 12, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000014",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "circle",
+          "heart",
+          "diamond",
+          "star",
+          "triangle"
+        ],
+        "itemMs": 800,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "circle",
+        "diamond",
+        "star",
+        "heart"
+      ],
+      "accepted": [
+        "circle"
+      ],
+      "explanation": "The order was: circle, heart, diamond, star, triangle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000015",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          2,
+          8,
+          10,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "2",
+        "8",
+        "10",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 3, 9, 11, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000016",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          1,
+          6,
+          10,
+          15
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "1",
+        "6",
+        "10",
+        "15"
+      ],
+      "explanation": "The stars were on tiles 2, 7, 11, 16 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000017",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "star",
+          "circle",
+          "diamond",
+          "heart",
+          "triangle"
+        ],
+        "itemMs": 800,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "star",
+        "diamond",
+        "heart",
+        "circle"
+      ],
+      "accepted": [
+        "star"
+      ],
+      "explanation": "The order was: star, circle, diamond, heart, triangle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000018",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          7,
+          8,
+          10,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "7",
+        "8",
+        "10",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 8, 9, 11, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000019",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 2nd?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "hexagon",
+          "plus",
+          "moon",
+          "square",
+          "circle"
+        ],
+        "itemMs": 800,
+        "askPosition": 2
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "hexagon",
+        "square",
+        "moon",
+        "plus"
+      ],
+      "accepted": [
+        "plus"
+      ],
+      "explanation": "The order was: hexagon, plus, moon, square, circle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000020",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "4",
+        "6",
+        "8"
+      ],
+      "explanation": "The stars were on tiles 1, 5, 7, 9 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000021",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 4 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          6,
+          8,
+          9,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3000
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "6",
+        "8",
+        "9",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 7, 9, 10, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000022",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "hexagon",
+          "moon",
+          "plus",
+          "circle",
+          "heart"
+        ],
+        "itemMs": 800,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "moon",
+        "plus",
+        "circle",
+        "hexagon"
+      ],
+      "accepted": [
+        "hexagon"
+      ],
+      "explanation": "The order was: hexagon, moon, plus, circle, heart.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000023",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 6 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          12
+        ],
+        "symbol": "star",
+        "displayMs": 3500
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "1",
+        "3",
+        "5",
+        "6",
+        "8",
+        "12"
+      ],
+      "explanation": "The stars were on tiles 2, 4, 6, 7, 9, 13 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000024",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 5th?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "heart",
+          "square",
+          "circle",
+          "star",
+          "diamond",
+          "triangle"
+        ],
+        "itemMs": 700,
+        "askPosition": 5
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "square",
+        "heart",
+        "diamond",
+        "circle"
+      ],
+      "accepted": [
+        "diamond"
+      ],
+      "explanation": "The order was: heart, square, circle, star, diamond, triangle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000025",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 6 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3500
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "2",
+        "3",
+        "4",
+        "5",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 1, 3, 4, 5, 6, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000026",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 6 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          2,
+          5,
+          6,
+          7,
+          14,
+          15
+        ],
+        "symbol": "star",
+        "displayMs": 3500
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "2",
+        "5",
+        "6",
+        "7",
+        "14",
+        "15"
+      ],
+      "explanation": "The stars were on tiles 3, 6, 7, 8, 15, 16 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000027",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 5th?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "triangle",
+          "circle",
+          "diamond",
+          "moon",
+          "hexagon",
+          "star"
+        ],
+        "itemMs": 700,
+        "askPosition": 5
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "triangle",
+        "diamond",
+        "hexagon",
+        "circle"
+      ],
+      "accepted": [
+        "hexagon"
+      ],
+      "explanation": "The order was: triangle, circle, diamond, moon, hexagon, star.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000028",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 6 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          4,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        "symbol": "star",
+        "displayMs": 3500
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "4",
+        "8",
+        "9",
+        "10",
+        "11",
+        "13"
+      ],
+      "explanation": "The stars were on tiles 5, 9, 10, 11, 12, 14 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000029",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Watch the symbols. Which one was 1st?",
+      "content": {
+        "type": "memory_sequence",
+        "items": [
+          "square",
+          "star",
+          "heart",
+          "triangle",
+          "diamond",
+          "circle"
+        ],
+        "itemMs": 700,
+        "askPosition": 1
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "star",
+        "square",
+        "heart",
+        "triangle"
+      ],
+      "accepted": [
+        "square"
+      ],
+      "explanation": "The order was: square, star, heart, triangle, diamond, circle.",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "mem-000030",
+      "category": "memory",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Remember where the stars are, then tap those 6 tiles.",
+      "content": {
+        "type": "memory_grid",
+        "rows": 4,
+        "cols": 4,
+        "targets": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          12
+        ],
+        "symbol": "star",
+        "displayMs": 3500
+      },
+      "answerFormat": "multi_select",
+      "options": [],
+      "accepted": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "9",
+        "12"
+      ],
+      "explanation": "The stars were on tiles 1, 3, 5, 7, 10, 13 (counting left to right, top to bottom).",
+      "timeLimitMs": 30000,
+      "parMs": 8000,
+      "rev": 1
+    },
+    {
+      "id": "num-000001",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "13, 21, 29, 37, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "44",
+        "53",
+        "46",
+        "45"
+      ],
+      "accepted": [
+        "45"
+      ],
+      "explanation": "Each number is 8 more than the one before.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000002",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "2, 4, 8, 14, 22, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "33",
+        "32",
+        "34",
+        "30"
+      ],
+      "accepted": [
+        "32"
+      ],
+      "explanation": "The differences grow by 2 each time (+2, +4, +6, …).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000003",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "16 ? 9 = 7. Which sign replaces \"?\"",
+      "content": {
+        "type": "operator"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "+",
+        "−",
+        "×",
+        "÷"
+      ],
+      "accepted": [
+        "−"
+      ],
+      "explanation": "16 − 9 = 7.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000004",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "3 × 6 − 10 = ?",
+      "content": {
+        "type": "chain"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "10",
+        "8",
+        "6",
+        "12"
+      ],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "3 × 6 = 18, then 18 − 10 = 8.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000005",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "9, 16, 25, 36, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "49",
+        "50",
+        "48",
+        "47"
+      ],
+      "accepted": [
+        "49"
+      ],
+      "explanation": "These are square numbers: 3², 4², … so next is 7² = 49.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000006",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "4, 8, 12, 20, 32, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "53",
+        "52",
+        "51",
+        "44"
+      ],
+      "accepted": [
+        "52"
+      ],
+      "explanation": "Each number is the sum of the two before it (20 + 32 = 52).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000007",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "10, 17, 24, 31, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "38",
+        "37",
+        "39",
+        "45"
+      ],
+      "accepted": [
+        "38"
+      ],
+      "explanation": "Each number is 7 more than the one before.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000008",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "10, 14, 20, 28, 38, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "50",
+        "48",
+        "51",
+        "52"
+      ],
+      "accepted": [
+        "50"
+      ],
+      "explanation": "The differences grow by 2 each time (+4, +6, +8, …).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000009",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "3 ? 7 = 21. Which sign replaces \"?\"",
+      "content": {
+        "type": "operator"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "+",
+        "−",
+        "×",
+        "÷"
+      ],
+      "accepted": [
+        "×"
+      ],
+      "explanation": "3 × 7 = 21.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000010",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "8 × 3 − 8 = ?",
+      "content": {
+        "type": "chain"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "16",
+        "14",
+        "18",
+        "40"
+      ],
+      "accepted": [
+        "16"
+      ],
+      "explanation": "8 × 3 = 24, then 24 − 8 = 16.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000011",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "4, 9, 16, 25, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "37",
+        "34",
+        "35",
+        "36"
+      ],
+      "accepted": [
+        "36"
+      ],
+      "explanation": "These are square numbers: 2², 3², … so next is 6² = 36.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000012",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "5, 5, 10, 15, 25, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "35",
+        "41",
+        "39",
+        "40"
+      ],
+      "accepted": [
+        "40"
+      ],
+      "explanation": "Each number is the sum of the two before it (15 + 25 = 40).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000013",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "2, 4, 8, 16, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "48",
+        "24",
+        "34",
+        "32"
+      ],
+      "accepted": [
+        "32"
+      ],
+      "explanation": "Each number is multiplied by 2.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000014",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "10, 13, 18, 25, 34, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "43",
+        "47",
+        "45",
+        "46"
+      ],
+      "accepted": [
+        "45"
+      ],
+      "explanation": "The differences grow by 2 each time (+3, +5, +7, …).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000015",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "4 ? 9 = 36. Which sign replaces \"?\"",
+      "content": {
+        "type": "operator"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "+",
+        "−",
+        "×",
+        "÷"
+      ],
+      "accepted": [
+        "×"
+      ],
+      "explanation": "4 × 9 = 36.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000016",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "8 × 3 − 12 = ?",
+      "content": {
+        "type": "chain"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "12",
+        "72",
+        "10",
+        "14"
+      ],
+      "accepted": [
+        "12"
+      ],
+      "explanation": "8 × 3 = 24, then 24 − 12 = 12.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000017",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "25, 36, 49, 64, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "82",
+        "81",
+        "79",
+        "80"
+      ],
+      "accepted": [
+        "81"
+      ],
+      "explanation": "These are square numbers: 5², 6², … so next is 9² = 81.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000018",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "1, 1, 2, 3, 5, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "8",
+        "9",
+        "11",
+        "7"
+      ],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "Each number is the sum of the two before it (3 + 5 = 8).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000019",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "5, 10, 20, 40, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "120",
+        "82",
+        "80",
+        "60"
+      ],
+      "accepted": [
+        "80"
+      ],
+      "explanation": "Each number is multiplied by 2.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000020",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "5, 8, 13, 20, 29, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "38",
+        "42",
+        "41",
+        "40"
+      ],
+      "accepted": [
+        "40"
+      ],
+      "explanation": "The differences grow by 2 each time (+3, +5, +7, …).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000021",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "8 ? 4 = 4. Which sign replaces \"?\"",
+      "content": {
+        "type": "operator"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "+",
+        "−",
+        "×",
+        "÷"
+      ],
+      "accepted": [
+        "−"
+      ],
+      "explanation": "8 − 4 = 4.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000022",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "6 × 8 − 6 = ?",
+      "content": {
+        "type": "chain"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "44",
+        "12",
+        "42",
+        "40"
+      ],
+      "accepted": [
+        "42"
+      ],
+      "explanation": "6 × 8 = 48, then 48 − 6 = 42.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000023",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "4, 9, 19, 39, 79, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "158",
+        "161",
+        "159",
+        "157"
+      ],
+      "accepted": [
+        "159"
+      ],
+      "explanation": "Each number is doubled, then 1 is added.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000024",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "3, 3, 6, 9, 15, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "24",
+        "25",
+        "21",
+        "23"
+      ],
+      "accepted": [
+        "24"
+      ],
+      "explanation": "Each number is the sum of the two before it (9 + 15 = 24).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000025",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "25, 30, 26, 31, 27, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "32",
+        "31",
+        "36",
+        "23"
+      ],
+      "accepted": [
+        "32"
+      ],
+      "explanation": "The steps alternate: +5, −4, +5, …",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000026",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "4, 8, 15, 25, 38, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "55",
+        "51",
+        "54",
+        "57"
+      ],
+      "accepted": [
+        "54"
+      ],
+      "explanation": "The differences grow by 3 each time (+4, +7, +10, …).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000027",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "7 ? 4 = 28. Which sign replaces \"?\"",
+      "content": {
+        "type": "operator"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "+",
+        "−",
+        "×",
+        "÷"
+      ],
+      "accepted": [
+        "×"
+      ],
+      "explanation": "7 × 4 = 28.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000028",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "7 + 9 × 2 = ?",
+      "content": {
+        "type": "chain"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "25",
+        "34",
+        "23",
+        "32"
+      ],
+      "accepted": [
+        "25"
+      ],
+      "explanation": "Multiply first: 9 × 2 = 18, then add 7 to get 25.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000029",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "2, 5, 11, 23, 47, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "94",
+        "95",
+        "97",
+        "93"
+      ],
+      "accepted": [
+        "95"
+      ],
+      "explanation": "Each number is doubled, then 1 is added.",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "num-000030",
+      "category": "number_logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "5, 8, 13, 21, 34, ?",
+      "content": {
+        "type": "sequence"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "47",
+        "55",
+        "54",
+        "56"
+      ],
+      "accepted": [
+        "55"
+      ],
+      "explanation": "Each number is the sum of the two before it (21 + 34 = 55).",
+      "timeLimitMs": 45000,
+      "parMs": 10000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000001",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "Tile 9 is a square; the others are moons.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000002",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "Tile 9 is a circle; the others are moons.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000003",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "Tile 5 is a moon; the others are circles.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000004",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "1"
+      ],
+      "explanation": "Tile 2 is a circle; the others are arrows.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000005",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "0"
+      ],
+      "explanation": "Tile 1 is a diamond; the others are arrows.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000006",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "2"
+      ],
+      "explanation": "Tile 3 is an arrow; the others are diamonds.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000007",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "Tile 5 is a moon; the others are squares.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000008",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Tile 6 is a star; the others are diamonds.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000009",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "3"
+      ],
+      "explanation": "Tile 4 is a diamond; the others are squares.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000010",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "2"
+      ],
+      "explanation": "Tile 3 is a circle; the others are arrows.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000011",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "hexagon",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "Tile 5 is outlined; the others are striped.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000012",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 3
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "Tile 10 has 3 shapes; the others have 1.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000013",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "7"
+      ],
+      "explanation": "Tile 8 is outlined; the others are solid.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000014",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "1"
+      ],
+      "explanation": "Tile 2 has 2 shapes; the others have 1.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000015",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Tile 6 is striped; the others are solid.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000016",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 3
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "11"
+      ],
+      "explanation": "Tile 12 has 3 shapes; the others have 2.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000017",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "star",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "7"
+      ],
+      "explanation": "Tile 8 is solid; the others are striped.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000018",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "11"
+      ],
+      "explanation": "Tile 12 has 2 shapes; the others have 1.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000019",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "outline",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "1"
+      ],
+      "explanation": "Tile 2 is solid; the others are outlined.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000020",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 3
+          },
+          {
+            "shape": "plus",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "14"
+      ],
+      "explanation": "Tile 15 has 3 shapes; the others have 2.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000021",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 3,
+        "cells": [
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          },
+          {
+            "shape": "heart",
+            "rotation": 0,
+            "fill": "striped",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "6"
+      ],
+      "explanation": "Tile 7 is solid; the others are striped.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000022",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 3
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 2
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "Tile 9 has 3 shapes; the others have 2.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000023",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "8"
+      ],
+      "explanation": "Tile 9 points down; the others point up.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000024",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "3"
+      ],
+      "explanation": "Tile 4 points down; the others point left.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000025",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Tile 6 points left; the others point up.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000026",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "2"
+      ],
+      "explanation": "Tile 3 points down; the others point left.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000027",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 270,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "Tile 10 points left; the others point right.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000028",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "Tile 10 points right; the others point down.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000029",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "moon",
+            "rotation": 90,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "13"
+      ],
+      "explanation": "Tile 14 points up; the others point right.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "odd-000030",
+      "category": "odd_one_out",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which tile is different from all the others?",
+      "content": {
+        "type": "odd_one_out",
+        "size": 4,
+        "cells": [
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 0,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "rotation": 180,
+            "fill": "solid",
+            "count": 1
+          }
+        ]
+      },
+      "answerFormat": "single_tap",
+      "options": [],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "Tile 10 points up; the others point down.",
+      "timeLimitMs": 30000,
+      "parMs": 6000,
+      "rev": 1
+    },
+    {
+      "id": "log-000001",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Anna is taller than Ben. Ben is taller than Cara. Who is the shortest?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Anna",
+        "Ben",
+        "Cara"
+      ],
+      "accepted": [
+        "Cara"
+      ],
+      "explanation": "Anna > Ben > Cara, so Cara is the shortest.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000002",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "All blims are plons. Tok is a blim. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Tok is a plon",
+        "Tok is not a plon",
+        "All plons are blims",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Tok is a plon"
+      ],
+      "explanation": "Every blim is a plon, and Tok is a blim, so Tok is a plon.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000003",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: apple, banana, carrot, cherry?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "apple",
+        "banana",
+        "carrot",
+        "cherry"
+      ],
+      "accepted": [
+        "carrot"
+      ],
+      "explanation": "A carrot is a vegetable; the others are fruits.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000004",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "If it rains, the street gets wet. It is raining. What follows?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "The street is wet",
+        "The street is dry",
+        "It will stop raining",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "The street is wet"
+      ],
+      "explanation": "The condition (rain) is met, so the result (a wet street) follows.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000005",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Sam is older than Lee. Lee is older than Max. Who is the oldest?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Sam",
+        "Lee",
+        "Max"
+      ],
+      "accepted": [
+        "Sam"
+      ],
+      "explanation": "Sam > Lee > Max, so Sam is the oldest.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000006",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: circle, square, triangle, blue?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "circle",
+        "square",
+        "triangle",
+        "blue"
+      ],
+      "accepted": [
+        "blue"
+      ],
+      "explanation": "Blue is a color; the others are shapes.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 2
+    },
+    {
+      "id": "log-000007",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Five friends stand in a line. Mia is first, Leo is last, and Ava stands exactly in the middle. In which position is Ava?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "2nd",
+        "3rd",
+        "4th"
+      ],
+      "accepted": [
+        "3rd"
+      ],
+      "explanation": "The middle of five positions is the 3rd.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000008",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "No fish can fly. A trout is a fish. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "A trout cannot fly",
+        "A trout can fly",
+        "Some fish can fly",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "A trout cannot fly"
+      ],
+      "explanation": "No fish can fly and a trout is a fish, so a trout cannot fly.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000009",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: run, jump, swim, chair?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "run",
+        "jump",
+        "swim",
+        "chair"
+      ],
+      "accepted": [
+        "chair"
+      ],
+      "explanation": "A chair is an object; the others are actions.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000010",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "A box is heavier than a bag. The bag is heavier than a book. Which is the lightest?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "box",
+        "bag",
+        "book"
+      ],
+      "accepted": [
+        "book"
+      ],
+      "explanation": "Box > bag > book, so the book is the lightest.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000011",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "All zips are zaps. Some zaps are zops. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "All zips are zops",
+        "Some zips are zops",
+        "No zips are zops",
+        "None of these must be true"
+      ],
+      "accepted": [
+        "None of these must be true"
+      ],
+      "explanation": "The zaps that are zops may or may not include any zips, so nothing about zips and zops is certain.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000012",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tom finished before Ivy but after Raj. Ivy finished before Kim. Who finished first?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Tom",
+        "Ivy",
+        "Raj",
+        "Kim"
+      ],
+      "accepted": [
+        "Raj"
+      ],
+      "explanation": "The order is Raj, Tom, Ivy, Kim.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000013",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "If a shape is a square, it has four sides. This shape has four sides. What follows?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "It is a square",
+        "It is not a square",
+        "It may or may not be a square",
+        "It has five sides"
+      ],
+      "accepted": [
+        "It may or may not be a square"
+      ],
+      "explanation": "Other shapes, like rectangles, also have four sides, so we cannot tell.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000014",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: violin, guitar, flute, cello?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "violin",
+        "guitar",
+        "flute",
+        "cello"
+      ],
+      "accepted": [
+        "flute"
+      ],
+      "explanation": "A flute is a wind instrument; the others have strings.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000015",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Four people sit in a row. Di sits at the far left. Ana sits somewhere left of Bo, and Cy sits somewhere right of Bo. Who sits at the far right?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Ana",
+        "Bo",
+        "Cy",
+        "Di"
+      ],
+      "accepted": [
+        "Cy"
+      ],
+      "explanation": "Di is first, and Ana, Bo, Cy must fill the other seats in that order, so Cy is last.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000016",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Every member of the chess club plays piano. Rosa does not play piano. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Rosa is in the chess club",
+        "Rosa is not in the chess club",
+        "Rosa plays chess",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Rosa is not in the chess club"
+      ],
+      "explanation": "If Rosa were in the club she would play piano, but she does not.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000017",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "A is the brother of B. B is the sister of C. C is the son of D. How is A related to D?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Son",
+        "Daughter",
+        "Father",
+        "Uncle"
+      ],
+      "accepted": [
+        "Son"
+      ],
+      "explanation": "A, B and C are siblings and C is D's son, so A, a brother, is also D's son.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000018",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: Monday, Friday, April, Sunday?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Monday",
+        "Friday",
+        "April",
+        "Sunday"
+      ],
+      "accepted": [
+        "April"
+      ],
+      "explanation": "April is a month; the others are days of the week.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000019",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "If the light is green, cars may go. Cars may not go. What follows?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "The light is green",
+        "The light is not green",
+        "The light is broken",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "The light is not green"
+      ],
+      "explanation": "If the light were green, cars could go. They cannot, so it is not green.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000020",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Noor has more coins than Zed but fewer than Kai. Kai has fewer coins than Pia. Who has the most coins?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Kai",
+        "Noor",
+        "Zed",
+        "Pia"
+      ],
+      "accepted": [
+        "Pia"
+      ],
+      "explanation": "Pia > Kai > Noor > Zed.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000021",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Some painters are poets. All poets are readers. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Some painters are readers",
+        "All painters are readers",
+        "All readers are poets",
+        "No painters are readers"
+      ],
+      "accepted": [
+        "Some painters are readers"
+      ],
+      "explanation": "The painters who are poets are also readers, so some painters are readers.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000022",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Five runners finish a race. P beats Q. R beats P. S finishes right after Q. T finishes last. Who finishes second?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "accepted": [
+        "P"
+      ],
+      "explanation": "The only order that fits is R, P, Q, S, T.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000023",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "If Ali goes to the party, Bea goes too. If Bea goes, Cal stays home. Cal went to the party. What follows?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Ali went",
+        "Ali did not go",
+        "Bea went",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "Ali did not go"
+      ],
+      "explanation": "Cal went, so Bea did not go; if Ali had gone, Bea would have gone, so Ali did not go.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000024",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "No reptiles have fur. Some pets are reptiles. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Some pets do not have fur",
+        "No pets have fur",
+        "All pets have fur",
+        "Some reptiles have fur"
+      ],
+      "accepted": [
+        "Some pets do not have fur"
+      ],
+      "explanation": "The pets that are reptiles have no fur.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000025",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Four books stand on a shelf. Red is left of Blue. Green is right of Blue. Yellow is between Red and Blue. Which book is second from the left?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+      ],
+      "accepted": [
+        "Yellow"
+      ],
+      "explanation": "The order from the left is Red, Yellow, Blue, Green.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000026",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Which word does not belong: oak, pine, maple, fern?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "oak",
+        "pine",
+        "maple",
+        "fern"
+      ],
+      "accepted": [
+        "fern"
+      ],
+      "explanation": "A fern is not a tree; oak, pine and maple are trees.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000027",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Every square is a rectangle. Every rectangle has four right angles. Shape X does not have four right angles. Which statement must be true?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "X is a square",
+        "X is a rectangle",
+        "X is not a square",
+        "X is a rectangle but not a square"
+      ],
+      "accepted": [
+        "X is not a square"
+      ],
+      "explanation": "Without four right angles X is not a rectangle, so it cannot be a square.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000028",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Five friends each host dinner on a different weekday, Monday to Friday. Ivo hosts Monday and Eva hosts Wednesday. Finn hosts the day after Gus. Hana hosts before Gus. On which day does Finn host?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "accepted": [
+        "Friday"
+      ],
+      "explanation": "Gus cannot be Tuesday (Wednesday is taken), so Gus is Thursday, Finn Friday and Hana Tuesday.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000029",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "If today is Thursday, what day was it three days before tomorrow?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "accepted": [
+        "Tuesday"
+      ],
+      "explanation": "Tomorrow is Friday; three days before Friday is Tuesday.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "log-000030",
+      "category": "logic",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "In a code, each letter moves one place forward in the alphabet, so CAT is written DBU. How is DOG written?",
+      "content": {
+        "type": "text"
+      },
+      "answerFormat": "mcq",
+      "options": [
+        "EPH",
+        "DPH",
+        "EOG",
+        "FQI"
+      ],
+      "accepted": [
+        "EPH"
+      ],
+      "explanation": "D→E, O→P, G→H gives EPH.",
+      "timeLimitMs": 60000,
+      "parMs": 15000,
+      "rev": 1
+    },
+    {
+      "id": "rea-000001",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2300,
+          2500,
+          2450,
+          2500,
+          2300
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000002",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2000,
+          2500,
+          1850,
+          2250,
+          1500
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000003",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2200,
+          2250,
+          2500,
+          2350,
+          2200
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000004",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2350,
+          1950,
+          2200,
+          2400,
+          1500
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000005",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1750,
+          2400,
+          1550,
+          2000,
+          1800
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000006",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1500,
+          1650,
+          2050,
+          1600,
+          1550
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000007",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2400,
+          2150,
+          2100,
+          2100,
+          1900
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000008",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2450,
+          2000,
+          2050,
+          2250,
+          2450
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000009",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1700,
+          1800,
+          2450,
+          2150,
+          1750
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000010",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 1,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2200,
+          1850,
+          2300,
+          2500,
+          2450
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000011",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1300,
+          1300,
+          1250,
+          2000,
+          2250
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000012",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2500,
+          1600,
+          2750,
+          2350,
+          1950
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000013",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1450,
+          1900,
+          1700,
+          2150,
+          1450
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000014",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2250,
+          2700,
+          1900,
+          1750,
+          1200
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000015",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2050,
+          2550,
+          2150,
+          2150,
+          1800
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000016",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1800,
+          1650,
+          2150,
+          2750,
+          2500
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000017",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2300,
+          1700,
+          1800,
+          2350,
+          1750
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000018",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1200,
+          2200,
+          2050,
+          1500,
+          2650
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000019",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2400,
+          2350,
+          1850,
+          2450,
+          1850
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000020",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1500,
+          1800,
+          1800,
+          2100,
+          2750
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000021",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1250,
+          1550,
+          1500,
+          2800,
+          2550
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000022",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 2,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1700,
+          1300,
+          1600,
+          2750,
+          1700
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000023",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2050,
+          1700,
+          1950,
+          1500,
+          2800
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000024",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2000,
+          2600,
+          1350,
+          1200,
+          1300
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000025",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2050,
+          1250,
+          1000,
+          1050,
+          2350
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000026",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2300,
+          2700,
+          2900,
+          1150,
+          1900
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000027",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the diamond appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2950,
+          2600,
+          1200,
+          2350,
+          1200
+        ],
+        "target": "diamond"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the diamond appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000028",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the heart appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          3000,
+          2750,
+          1550,
+          2900,
+          1300
+        ],
+        "target": "heart"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the heart appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000029",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the star appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          1800,
+          1700,
+          2200,
+          1500,
+          1750
+        ],
+        "target": "star"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the star appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    },
+    {
+      "id": "rea-000030",
+      "category": "reaction",
+      "pool": "daily",
+      "difficulty": 3,
+      "locale": "en",
+      "status": "approved",
+      "prompt": "Tap as soon as the circle appears. Don't tap early!",
+      "content": {
+        "type": "reaction",
+        "trials": 5,
+        "delaysMs": [
+          2200,
+          1700,
+          2750,
+          1750,
+          1600
+        ],
+        "target": "circle"
+      },
+      "answerFormat": "reaction",
+      "options": [],
+      "accepted": [],
+      "explanation": "Your score comes from your median reaction time over valid taps. Taps before the circle appears, or after 1 second, do not count.",
+      "timeLimitMs": 800,
+      "parMs": 250,
+      "rev": 1
+    }
+  ]
+}

@@ -76,3 +76,15 @@ Target 360×640 dp to 480×1000 dp phones; tablets get a centered max-width 600 
 
 ## 7. Store assets (Phase 5)
 App icon (adaptive, 512×512 Play icon), feature graphic 1024×500, 4–8 phone screenshots, short and long description. Produced after UI is stable.
+
+## Phase 1 contrast adjustments (2026-12-19)
+The Phase 0 table above is unchanged; the app uses these values where it differs, because the spec requires WCAG 2.2 AA (4.5:1 body text, 3:1 icons/large text). `app/test/app/contrast_test.dart` checks every pair.
+
+| Token | Spec | Used | Reason |
+|---|---|---|---|
+| Dark `primary` | #7C5CFF | **#7552FF** | White button text on #7C5CFF is 4.35:1; #7552FF is 4.76:1 |
+| Light `success` | #059669 | **#047857** | #059669 on white is 3.77:1 (fails for text) |
+| Light category colours | dark-theme hues | Memory #0369A1 · Number #6D28D9 · Odd-One-Out #BE185D · Logic #047857 · Reaction #B45309 | The dark-theme hues are 1.7–2.7:1 on white, below 3:1 for icons |
+| Light `accent` #E0A100 | unchanged | used only as a fill behind dark text (7.96:1), never as text or icon on white | 2.27:1 on white |
+
+Added: `surfaceHigh` (dark #2A2A55, light #EDEBFA) for selected tiles and track backgrounds. Font: Nunito (DECISIONS D-18).

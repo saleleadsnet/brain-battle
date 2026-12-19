@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand background (UI_UX_SPEC bg, dark theme default) shown while Flutter starts. -->
+    <color name="launch_background">#12122A</color>
+</resources>
