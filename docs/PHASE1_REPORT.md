@@ -1,6 +1,8 @@
 # Phase 1 Report – Flutter Foundation + Offline Daily 5
 
 Date: 2026-12-19 · Status: **Delivered, awaiting Faiz's review.** Phase 2 has not started.
+
+> Superseded in parts by the independent final review: see [PHASE1_FINAL_REVIEW.md](PHASE1_FINAL_REVIEW.md) (2 high and 4 medium defects fixed, Daily selection rule D-28, 249 tests).
 Branch: `claude/project-thread-rbwwcd` · Base: `main` @ `2288343` (Phase 0 merge).
 
 ## 0. Pre-flight (done before writing app code)
