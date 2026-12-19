@@ -245,8 +245,8 @@
         "rows": 3,
         "cols": 3,
         "targets": [
-          1,
-          6,
+          0,
+          5,
           7
         ],
         "symbol": "star",
@@ -255,14 +255,14 @@
       "answerFormat": "multi_select",
       "options": [],
       "accepted": [
-        "1",
-        "6",
+        "0",
+        "5",
         "7"
       ],
-      "explanation": "The stars were on tiles 2, 7, 8 (counting left to right, top to bottom).",
+      "explanation": "The stars were on tiles 1, 6, 8 (counting left to right, top to bottom).",
       "timeLimitMs": 30000,
       "parMs": 8000,
-      "rev": 1
+      "rev": 2
     },
     {
       "id": "mem-000009",
@@ -4898,10 +4898,10 @@
       "accepted": [
         "blue"
       ],
-      "explanation": "Blue is a colour; the others are shapes.",
+      "explanation": "Blue is a color; the others are shapes.",
       "timeLimitMs": 60000,
       "parMs": 15000,
-      "rev": 1
+      "rev": 2
     },
     {
       "id": "log-000007",

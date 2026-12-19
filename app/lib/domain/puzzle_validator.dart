@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'models/puzzle.dart';
 import 'models/puzzle_category.dart';
 import 'models/puzzle_content.dart';
@@ -31,9 +33,16 @@ class PuzzleValidator {
   List<ValidationIssue> validateBank(PuzzleBank bank) {
     final issues = <ValidationIssue>[];
     final seen = <String>{};
+    final contentOwner = <String, String>{};
     for (final p in bank.puzzles) {
       if (!seen.add(p.id)) {
         issues.add(ValidationIssue(p.id, 'duplicate id'));
+      }
+      // The same puzzle under two ids (in any pool) is a duplicate: it
+      // would repeat in the Daily 5, or leak Daily puzzles into Practice.
+      final owner = contentOwner.putIfAbsent(contentKey(p), () => p.id);
+      if (owner != p.id) {
+        issues.add(ValidationIssue(p.id, 'same content as $owner'));
       }
       issues.addAll(validatePuzzle(p));
     }
@@ -44,6 +53,17 @@ class PuzzleValidator {
     }
     return issues;
   }
+
+  /// What makes two puzzles "the same" for players: category, prompt,
+  /// content and answers (not id, pool, difficulty or wording of the
+  /// explanation).
+  static String contentKey(Puzzle p) => jsonEncode([
+    p.category.id,
+    p.prompt.trim().toLowerCase(),
+    p.content.toJson(),
+    [...p.options]..sort(),
+    [...p.accepted]..sort(),
+  ]);
 
   List<ValidationIssue> validatePuzzle(Puzzle p) {
     final issues = <ValidationIssue>[];

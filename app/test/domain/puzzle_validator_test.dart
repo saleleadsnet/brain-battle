@@ -65,6 +65,27 @@ void main() {
     }
   });
 
+  test('the same puzzle under two ids fails (any pool)', () {
+    final bank = PuzzleBank.fromJson({
+      'schemaVersion': 1,
+      'bankVersion': 't',
+      'puzzles': [
+        memJson(),
+        {...memJson(), 'id': 'mem-000002', 'pool': 'practice', 'explanation': 'Other words.'},
+        {
+          ...memJson(targets: const [1, 4, 8]),
+          'id': 'mem-000003',
+        },
+      ],
+    });
+    final issues = v.validateBank(bank);
+    expect(
+      issues.map((i) => (i.puzzleId, i.message)),
+      contains(('mem-000002', 'same content as mem-000001')),
+    );
+    expect(issues.where((i) => i.puzzleId == 'mem-000003'), isEmpty);
+  });
+
   test('valid fixtures pass', () {
     expect(issuesFor(mcqJson()), isEmpty);
     expect(issuesFor(oddJson()), isEmpty);

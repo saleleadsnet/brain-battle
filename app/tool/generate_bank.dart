@@ -58,6 +58,7 @@ Map<String, Object?> _record({
   required String explanation,
   required int timeLimitMs,
   required int parMs,
+  int rev = 1,
 }) => {
   'id': id,
   'category': category,
@@ -73,7 +74,7 @@ Map<String, Object?> _record({
   'explanation': explanation,
   'timeLimitMs': timeLimitMs,
   'parMs': parMs,
-  'rev': 1,
+  'rev': rev,
 };
 
 /// Difficulty for the i-th item: 10 easy, 12 medium, 8 hard.
@@ -99,6 +100,15 @@ const _memorySymbols = [
   ShapeKind.hexagon,
   ShapeKind.plus,
 ];
+
+/// Reviewed corrections to generated Memory grids (Phase 1 final review,
+/// docs/PHASE1_FINAL_REVIEW.md). Applied after the random draw so the
+/// generator's sequence, and every other item, stays unchanged; each one
+/// bumps `rev`.
+const _memoryGridOverrides = <String, List<int>>{
+  // Was identical to mem-000003 (targets 1, 6, 7).
+  'mem-000008': [0, 5, 7],
+};
 
 List<Map<String, Object?>> _memory() {
   final rng = Mulberry32(fnv1a32('gen|memory|$bankVersion'));
@@ -148,7 +158,8 @@ List<Map<String, Object?>> _memory() {
         _ => (4, 4, 6, 3500),
       };
       final cells = List.generate(rows * cols, (c) => c);
-      final targets = deterministicShuffle(cells, rng.nextUint32()).take(count).toList()..sort();
+      final drawn = deterministicShuffle(cells, rng.nextUint32()).take(count).toList()..sort();
+      final targets = _memoryGridOverrides[id] ?? drawn;
       result.add(
         _record(
           id: id,
@@ -170,6 +181,7 @@ List<Map<String, Object?>> _memory() {
               '(counting left to right, top to bottom).',
           timeLimitMs: 30000,
           parMs: 8000,
+          rev: _memoryGridOverrides.containsKey(id) ? 2 : 1,
         ),
       );
     }
@@ -469,6 +481,7 @@ List<Map<String, Object?>> _logic() {
         explanation: item['explanation'] as String,
         timeLimitMs: 60000,
         parMs: 15000,
+        rev: (item['rev'] as int?) ?? 1,
       ),
   ];
 }

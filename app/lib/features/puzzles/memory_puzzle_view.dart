@@ -152,7 +152,7 @@ class _MemoryGridViewState extends State<MemoryGridView> with _DisplayPhase {
                     liveRegion: true,
                     child: Text(
                       showing
-                          ? 'Memorise the stars… ${(_remainingMs / 1000).ceil()}s'
+                          ? 'Memorize the stars… ${(_remainingMs / 1000).ceil()}s'
                           : 'Tap the $need tiles that held stars (${_selected.length}/$need)',
                       style: text.headlineSmall,
                     ),

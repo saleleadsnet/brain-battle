@@ -87,7 +87,8 @@
       "accepted": [
         "blue"
       ],
-      "explanation": "Blue is a colour; the others are shapes."
+      "explanation": "Blue is a color; the others are shapes.",
+      "rev": 2
     },
     {
       "id": "log-000007",

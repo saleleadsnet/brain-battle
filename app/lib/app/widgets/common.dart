@@ -70,7 +70,7 @@ IconData categoryIcon(PuzzleCategory c) => switch (c) {
 
 /// One-line rule shown on the puzzle intro.
 String categoryRule(PuzzleCategory c) => switch (c) {
-  PuzzleCategory.memory => 'Memorise what you see. It disappears in a few seconds.',
+  PuzzleCategory.memory => 'Memorize what you see. It disappears in a few seconds.',
   PuzzleCategory.numberLogic => 'Find the number or sign that fits the pattern.',
   PuzzleCategory.oddOneOut => 'Spot the one tile that is different.',
   PuzzleCategory.logic => 'Read carefully and pick the answer that must be true.',
