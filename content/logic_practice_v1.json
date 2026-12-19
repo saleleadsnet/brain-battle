@@ -269,17 +269,17 @@
     {
       "id": "plog-000019",
       "difficulty": 2,
-      "prompt": "Which word does not belong: square, circle, triangle, cube?",
+      "prompt": "Which word does not belong: bee, ant, butterfly, spider?",
       "options": [
-        "square",
-        "circle",
-        "triangle",
-        "cube"
+        "bee",
+        "ant",
+        "butterfly",
+        "spider"
       ],
       "accepted": [
-        "cube"
+        "spider"
       ],
-      "explanation": "A cube is a solid shape; the others are flat shapes."
+      "explanation": "A spider has eight legs and is not an insect; the others are insects."
     },
     {
       "id": "plog-000020",
