@@ -155,20 +155,14 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
   }
 
   Future<void> _submit() async {
-    final input = _controller.text;
-    // A whole pasted message ("I scored 812 … BB-7K4Q-X9MD") or a bare code.
-    final shared = parseSharedChallenge(input);
-    final ChallengeCode code;
-    if (shared != null) {
-      code = shared.code;
-    } else {
-      try {
-        code = ChallengeCode.parse(input);
-      } on ChallengeCodeException catch (e) {
-        setState(() => _error = e.error.message);
-        return;
-      }
+    final SharedChallenge shared;
+    try {
+      shared = parseChallengeInput(_controller.text);
+    } on ChallengeCodeException catch (e) {
+      setState(() => _error = e.error.message);
+      return;
     }
+    final code = shared.code;
     final bank = await ref.read(practiceBankProvider.future);
     if (challengeAvailability(code, bank) == ChallengeAvailability.needsUpdate) {
       setState(() => _error = 'This challenge uses newer puzzles. Update Brain Battle to play it.');
@@ -179,7 +173,7 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
     await repo.save(
       code: code,
       role: ChallengeRole.received,
-      claimedScore: shared?.claimedScore,
+      claimedScore: shared.claimedScore,
       nowUtc: clock.now().toUtc(),
     );
     ref.invalidate(challengeHistoryProvider);
@@ -188,7 +182,7 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
     _controller.clear();
     if (existing?.role == ChallengeRole.created) {
       // A friend's reply to the player's own challenge fills in their score.
-      final note = shared?.claimedScore != null
+      final note = shared.claimedScore != null
           ? 'Your friend\'s score was added.'
           : 'That is your own challenge.';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(note)));

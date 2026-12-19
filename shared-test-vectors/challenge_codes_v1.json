@@ -71,24 +71,28 @@
   "parse": [
     {
       "input": "BB-2021-W901",
+      "version": 1,
       "bankMajor": 1,
       "seed": 123456,
       "code": "2021W901"
     },
     {
       "input": "2021w901",
+      "version": 1,
       "bankMajor": 1,
       "seed": 123456,
       "code": "2021W901"
     },
     {
       "input": " bb 2021 W901 ",
+      "version": 1,
       "bankMajor": 1,
       "seed": 123456,
       "code": "2021W901"
     },
     {
       "input": "2O2IW9OI",
+      "version": 1,
       "bankMajor": 1,
       "seed": 123456,
       "code": "2021W901"
@@ -114,7 +118,7 @@
       "error": "checksum"
     },
     {
-      "input": "4020002T",
+      "input": "6020002P",
       "error": "unsupportedVersion"
     }
   ],

@@ -260,6 +260,21 @@ void main() {
       expect(await challenges.history(), hasLength(1));
     });
 
+    test('a saved version-1 challenge still loads and selects the same code', () async {
+      final old = ChallengeCode(version: 1, bankMajor: 1, seed: 3000000);
+      await challenges.save(
+        code: old,
+        role: ChallengeRole.received,
+        claimedScore: 500,
+        nowUtc: now,
+      );
+      final loaded = (await challenges.challenge(old))!;
+      expect(loaded.code, old);
+      expect(loaded.code.version, 1);
+      expect(loaded.code.seed, 3000000);
+      expect((await challenges.history()).single.code.canonical, old.canonical);
+    });
+
     test('Challenger needs a created challenge that was shared; Rival a finished '
         'received one', () async {
       await challenges.save(code: code, role: ChallengeRole.created, nowUtc: now);

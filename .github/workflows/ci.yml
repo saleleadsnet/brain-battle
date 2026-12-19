@@ -47,6 +47,14 @@ jobs:
           python3 -I shared-test-vectors/generate_vectors.py
           git diff --exit-code -- shared-test-vectors
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Challenge-code vectors match an independent TypeScript implementation
+        working-directory: .
+        run: node --experimental-strip-types shared-test-vectors/ts/verify_challenge_codes.ts
+
       - name: Analyze
         run: flutter analyze --fatal-infos
 

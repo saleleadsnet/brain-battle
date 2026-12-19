@@ -175,18 +175,29 @@ void main() {
   });
 
   group('challenge selection', () {
-    final v = vectors('challenge_codes_v1.json');
+    for (final file in ['challenge_codes_v1.json', 'challenge_codes_v2.json']) {
+      final v = vectors(file);
 
-    test('vectors name the bundled Practice bank', () {
-      expect(v['practiceBankVersion'], practice.bankVersion);
-      expect(v['practiceMajorVersion'], practice.majorVersion);
-    });
+      test('$file names the bundled Practice bank', () {
+        expect(v['practiceBankVersion'], practice.bankVersion);
+        expect(v['practiceMajorVersion'], practice.majorVersion);
+      });
 
-    test('same code gives the same five puzzles as the Python reference', () {
-      for (final c in (v['selection']! as List).cast<Map<String, Object?>>()) {
-        final code = ChallengeCode.parse(c['code']! as String);
-        expect(selectChallengePuzzles(practice, code).map((p) => p.id).toList(), c['puzzleIds']);
-      }
+      test('$file: same code gives the same five puzzles as the Python reference', () {
+        for (final c in (v['selection']! as List).cast<Map<String, Object?>>()) {
+          final code = ChallengeCode.parse(c['code']! as String);
+          expect(selectChallengePuzzles(practice, code).map((p) => p.id).toList(), c['puzzleIds']);
+        }
+      });
+    }
+
+    test('a version-1 and a version-2 code with the same seed pick independently', () {
+      final v1 = ChallengeCode(version: 1, bankMajor: 1, seed: 123456);
+      final v2 = ChallengeCode(bankMajor: 1, seed: 123456);
+      expect(
+        selectChallengePuzzles(practice, v1).map((p) => p.id),
+        isNot(selectChallengePuzzles(practice, v2).map((p) => p.id)),
+      );
     });
 
     test('is deterministic, uses the Daily category order and only Practice puzzles', () {

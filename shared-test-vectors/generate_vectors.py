@@ -125,6 +125,40 @@ def encode_code(version, major, seed):
     return "".join(CROCKFORD[(payload >> (35 - 5 * i)) & 31] for i in range(8))
 
 
+def gf32_mul(a, b):
+    """GF(32) multiplication, primitive polynomial x^5 + x^2 + 1."""
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        b >>= 1
+        a <<= 1
+        if a & 0x20:
+            a ^= 0x25
+    return r
+
+
+def gf32_pow(n):
+    r = 1
+    for _ in range(n % 31):
+        r = gf32_mul(r, 2)
+    return r
+
+
+def gf32_syndrome(chars):
+    s = 0
+    for i, c in enumerate(chars):
+        s ^= gf32_mul(gf32_pow(i + 1), c)
+    return s
+
+
+def encode_code_v2(major, seed):
+    data = (2 << 31) | (major << 21) | seed
+    chars = [(data >> (5 * i)) & 31 for i in range(6, -1, -1)]
+    check = gf32_mul(gf32_syndrome(chars), gf32_pow(31 - 8))
+    return "".join(CROCKFORD[c] for c in chars + [check])
+
+
 def decode_code(text):
     """Returns (version, major, seed) or an error name, like the Dart parser."""
     s = text.upper()
@@ -136,22 +170,48 @@ def decode_code(text):
         s = s[2:]
     if len(s) != 8:
         return "wrongLength"
-    v = 0
+    digits = []
     for ch in s:
         ch = {"I": "1", "L": "1", "O": "0"}.get(ch, ch)
         if ch not in CROCKFORD:
             return "invalidCharacter"
-        v = v * 32 + CROCKFORD.index(ch)
-    data, check = v >> 4, v & 0xF
-    if crc4(data) != check:
-        return "checksum"
-    if data >> 32 != 1:
-        return "unsupportedVersion"
-    return (data >> 32, (data >> 22) & 0x3FF, data & 0x3FFFFF)
+        digits.append(CROCKFORD.index(ch))
+    v = 0
+    for d in digits:
+        v = v * 32 + d
+    version = v >> 36
+    if version == 2:
+        if gf32_syndrome(digits) != 0:
+            return "checksum"
+        data = v >> 5
+        return (2, (data >> 21) & 0x3FF, data & 0x1FFFFF)
+    if version == 1:
+        data, check = v >> 4, v & 0xF
+        if crc4(data) != check:
+            return "checksum"
+        return (1, (data >> 22) & 0x3FF, data & 0x3FFFFF)
+    return "unsupportedVersion"
 
 
-def select_challenge(practice, major, seed):
-    rng = mulberry32(fnv1a32("bb-ch-v1|%d|%d" % (major, seed)))
+def canonical(version, major, seed):
+    return encode_code(version, major, seed) if version == 1 else encode_code_v2(major, seed)
+
+
+def is_typo_safe(code):
+    """No single substitution or adjacent swap is a valid code of any version."""
+    for i in range(8):
+        for ch in CROCKFORD:
+            if ch != code[i] and not isinstance(decode_code(code[:i] + ch + code[i + 1:]), str):
+                return False
+        if i < 7 and code[i] != code[i + 1]:
+            swapped = code[:i] + code[i + 1] + code[i] + code[i + 2:]
+            if not isinstance(decode_code(swapped), str):
+                return False
+    return True
+
+
+def select_challenge(practice, major, seed, version=1):
+    rng = mulberry32(fnv1a32("bb-ch-v%d|%d|%d" % (version, major, seed)))
     ids = []
     for cat in ORDER:
         pool = sorted(
@@ -177,11 +237,11 @@ def challenge_vectors():
                       "code": c, "display": "BB-%s-%s" % (c[:4], c[4:])})
     good = codes[2]["code"]
     flipped = good[:3] + CROCKFORD[(CROCKFORD.index(good[3]) + 1) % 32] + good[4:]
-    v2 = encode_code(2, 1, 5)
+    v3 = encode_code(3, 1, 5)  # a CRC-valid layout with an unknown version
     parse_inputs = [
         "BB-%s-%s" % (good[:4], good[4:]), good.lower(), " bb %s %s " % (good[:4], good[4:]),
         good.replace("1", "I").replace("0", "O"), "", "BB-1234", good + "0",
-        good[:7] + "U", flipped, v2,
+        good[:7] + "U", flipped, v3,
     ]
     parse = []
     for text in parse_inputs:
@@ -189,8 +249,8 @@ def challenge_vectors():
         if isinstance(r, str):
             parse.append({"input": text, "error": r})
         else:
-            parse.append({"input": text, "bankMajor": r[1], "seed": r[2],
-                          "code": encode_code(*r)})
+            parse.append({"input": text, "version": r[0], "bankMajor": r[1], "seed": r[2],
+                          "code": canonical(*r)})
     selection = [{"code": c["code"], "puzzleIds": select_challenge(practice, 1, c["seed"])}
                  for c in codes if c["bankMajor"] == 1]
     return {
@@ -198,6 +258,63 @@ def challenge_vectors():
         "practiceBankVersion": practice["bankVersion"],
         "practiceMajorVersion": practice.get("majorVersion", 1),
         "codes": codes,
+        "parse": parse,
+        "selection": selection,
+    }
+
+
+def challenge_vectors_v2():
+    with open(os.path.join(ROOT, "app/assets/puzzles/practice_v1.json")) as f:
+        practice = json.load(f)
+    pairs = [(1, 0), (1, 1), (1, 123456), (1, 0x1FFFFF), (1, 1048576), (2, 42), (1023, 0x1FFFFF),
+             (7, 987654), (1, 31337), (1, 777777)]
+    codes = []
+    for major, seed in pairs:
+        c = encode_code_v2(major, seed)
+        codes.append({"version": 2, "bankMajor": major, "seed": seed, "check": CROCKFORD.index(c[7]),
+                      "code": c, "display": "BB-%s-%s" % (c[:4], c[4:]),
+                      "typoSafe": is_typo_safe(c)})
+    # The generator: Mulberry32(seed 20261219) draws 21-bit seeds; unsafe ones are skipped.
+    rng = mulberry32(20261219)
+    generated = []
+    skipped = 0
+    while len(generated) < 20:
+        seed = next(rng) & 0x1FFFFF
+        c = encode_code_v2(1, seed)
+        if is_typo_safe(c):
+            generated.append(c)
+        else:
+            skipped += 1
+    good = codes[2]["code"]
+    sub = good[:3] + CROCKFORD[(CROCKFORD.index(good[3]) + 1) % 32] + good[4:]
+    swap = good[:2] + good[3] + good[2] + good[4:]
+    legacy = encode_code(1, 1, 123456)
+    parse_inputs = [
+        "BB-%s-%s" % (good[:4], good[4:]), good.lower(), " bb %s %s " % (good[:4], good[4:]),
+        good.replace("1", "I").replace("0", "O"), "bb_%s_%s" % (good[:4], good[4:]),
+        legacy, "BB-%s-%s" % (legacy[:4], legacy[4:]),
+        "", "BB-1234", good[:7], good + "0", good[:7] + "U", good[:7] + "*", sub, swap,
+        encode_code(3, 1, 5), encode_code(0, 1, 5),
+    ]
+    parse = []
+    for text in parse_inputs:
+        r = decode_code(text)
+        if isinstance(r, str):
+            parse.append({"input": text, "error": r})
+        else:
+            parse.append({"input": text, "version": r[0], "bankMajor": r[1], "seed": r[2],
+                          "code": canonical(*r)})
+    selection = [{"code": c["code"], "puzzleIds": select_challenge(practice, 1, c["seed"], 2)}
+                 for c in codes if c["bankMajor"] == 1]
+    selection.append({"code": legacy, "puzzleIds": select_challenge(practice, 1, 123456, 1)})
+    return {
+        "formatVersion": 2,
+        "check": "sum over i=0..7 of alpha^(i+1) * c_i == 0 in GF(32), alpha=2, poly x^5+x^2+1",
+        "practiceBankVersion": practice["bankVersion"],
+        "practiceMajorVersion": practice.get("majorVersion", 1),
+        "codes": codes,
+        "generator": {"prngSeed": 20261219, "bankMajor": 1, "codes": generated,
+                      "skippedUnsafe": skipped},
         "parse": parse,
         "selection": selection,
     }
@@ -244,7 +361,8 @@ def main():
     }
     for name, data in [("hashing_v1.json", hashing), ("scoring_v1.json", {"scoringVersion": 1, "cases": scoring}),
                        ("daily_selection_v1.json", selection),
-                       ("challenge_codes_v1.json", challenge_vectors())]:
+                       ("challenge_codes_v1.json", challenge_vectors()),
+                       ("challenge_codes_v2.json", challenge_vectors_v2())]:
         with open(os.path.join(ROOT, "shared-test-vectors", name), "w") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
             f.write("\n")

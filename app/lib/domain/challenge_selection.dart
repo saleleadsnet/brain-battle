@@ -21,15 +21,16 @@ ChallengeAvailability challengeAvailability(ChallengeCode code, PuzzleBank pract
 /// Daily order, drawn **only from the Practice pool** of the code's bank
 /// major version. Every device with that major version gets the same five.
 ///
-/// Algorithm (pinned by `shared-test-vectors/challenge_codes_v1.json`):
-/// `rng = Mulberry32(fnv1a32("bb-ch-v1|<major>|<seed>"))`; for each category
+/// Algorithm (pinned by `shared-test-vectors/challenge_codes_v1.json` and
+/// `challenge_codes_v2.json`):
+/// `rng = Mulberry32(fnv1a32("bb-ch-v<format version>|<major>|<seed>"))`; for each category
 /// the approved practice puzzles with `sinceMajor <= major`, sorted by id,
 /// give `pool[rng.nextInt(pool.length)]`.
 List<Puzzle> selectChallengePuzzles(PuzzleBank practiceBank, ChallengeCode code) {
   if (challengeAvailability(code, practiceBank) != ChallengeAvailability.ok) {
     throw StateError('Challenge needs practice bank major ${code.bankMajor}');
   }
-  final rng = Mulberry32(fnv1a32('bb-ch-v1|${code.bankMajor}|${code.seed}'));
+  final rng = Mulberry32(fnv1a32('bb-ch-v${code.version}|${code.bankMajor}|${code.seed}'));
   return [
     for (final category in dailyCategoryOrder)
       () {

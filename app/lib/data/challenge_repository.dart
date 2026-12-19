@@ -95,7 +95,8 @@ class ChallengeRepository {
   }
 
   Future<StoredChallenge> _toStored(ChallengeRow row) async => StoredChallenge(
-    code: ChallengeCode(bankMajor: row.bankMajor, seed: row.seed),
+    // The stored canonical code carries its format version (1 or 2).
+    code: ChallengeCode.parse(row.code),
     role: row.role == 'received' ? ChallengeRole.received : ChallengeRole.created,
     claimedScore: row.claimedScore,
     createdAt: row.createdAt,

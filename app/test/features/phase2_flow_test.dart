@@ -8,7 +8,10 @@ import 'package:brain_battle/domain/models/puzzle_category.dart';
 import 'package:brain_battle/data/achievement_repository.dart';
 import 'package:brain_battle/data/progress_repository.dart';
 import 'package:brain_battle/services/share_service.dart';
+import 'package:brain_battle/app/routes.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' show Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,6 +26,13 @@ Future<StoredPlay> currentPlay(AppHarness h, PlayKind kind) async =>
 List<Puzzle> puzzlesOf(StoredPlay p) => [for (final id in p.puzzleIds) testPracticeBank.byId(id)!];
 
 Future<void> openFromHome(WidgetTester tester, String key) async {
+  if (find.byKey(ValueKey(key)).evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      find.byKey(ValueKey(key)),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
   await tapKey(tester, key);
   await settle(tester);
 }
@@ -357,6 +367,98 @@ void main() {
       expect(find.text('Paused'), findsOneWidget);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await settle(tester);
+    });
+  });
+
+  for (final (label, size) in [
+    ('small 360×640', const Size(360, 640)),
+    ('large 480×1000', const Size(480, 1000)),
+  ]) {
+    testWidgets('Phase 2 screens have no overflow at 2.0 text scale on $label', (tester) async {
+      usePhoneSize(tester, size: size, textScale: 2.0);
+      final h = await AppHarness.create();
+      addTearDown(h.db.close);
+      Future<void> scrollThrough() async {
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(find.byType(ListView).last, const Offset(0, 400));
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      await atInstant(day, () async {
+        await h.pump(tester);
+        await scrollThrough();
+        await openFromHome(tester, 'open-practice');
+        await scrollThrough();
+        await scrollAndTapKey(tester, 'practice-mixed');
+        await settle(tester);
+        final puzzles = puzzlesOf(await currentPlay(h, PlayKind.practice));
+        for (final p in puzzles) {
+          await playPuzzle(tester, p, correct: p.category != PuzzleCategory.logic);
+          if (find.byKey(const ValueKey('show-answer')).evaluate().isNotEmpty) {
+            await tapKey(tester, 'show-answer');
+            await settle(tester);
+          }
+          await tapKey(tester, 'next');
+          await settle(tester);
+        }
+        await settle(tester, const Duration(seconds: 1));
+        expect(find.text('Practice summary'), findsOneWidget);
+        await scrollThrough();
+        await scrollAndTapKey(tester, 'share');
+        await settle(tester);
+        await scrollThrough();
+
+        await h.kill(tester);
+        await h.pump(tester);
+        await openFromHome(tester, 'open-challenges');
+        await scrollThrough();
+        await h.kill(tester);
+        await h.pump(tester);
+        await openFromHome(tester, 'open-profile');
+        await scrollThrough();
+        await h.kill(tester);
+        await h.pump(tester);
+        await openFromHome(tester, 'open-achievements');
+        await scrollThrough();
+        // Any RenderFlex overflow above fails the test.
+      });
+    });
+  }
+
+  testWidgets('A replaced (abandoned) practice session shows a clear message, not a summary', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      final plays = PlayRepository(h.db);
+      final ids = [for (final p in testPracticeBank.puzzles.take(5)) p.id];
+      final old = await plays.start(
+        kind: PlayKind.practice,
+        category: PuzzleCategory.logic,
+        bankVersion: testPracticeBank.bankVersion,
+        puzzleIds: ids,
+        nowUtc: day,
+      );
+      await plays.start(
+        kind: PlayKind.practice,
+        category: PuzzleCategory.logic,
+        bankVersion: testPracticeBank.bankVersion,
+        puzzleIds: ids,
+        nowUtc: day,
+      );
+      expect((await plays.play(old.id))!.status, PlayStatus.abandoned);
+      await h.pump(tester);
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(Routes.play(old.id));
+      await settle(tester);
+      expect(find.text('This session was replaced by a newer one.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

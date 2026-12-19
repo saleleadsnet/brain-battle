@@ -135,6 +135,11 @@ class PlayController extends AsyncNotifier<PlayState> {
     final repo = _repo = ref.read(playRepositoryProvider);
     final stored = await repo.play(playId);
     if (stored == null) throw const PlayUnavailable('This session could not be found.');
+    if (stored.status == PlayStatus.abandoned) {
+      // A newer session of the same kind replaced it; it has no results
+      // screen, so don't pretend it finished.
+      throw const PlayUnavailable('This session was replaced by a newer one.');
+    }
     final puzzles = <Puzzle>[];
     for (final id in stored.puzzleIds) {
       final p = bank.byId(id);
@@ -143,7 +148,7 @@ class PlayController extends AsyncNotifier<PlayState> {
       }
       puzzles.add(p);
     }
-    if (stored.isCompleted || stored.status == PlayStatus.abandoned) {
+    if (stored.isCompleted) {
       return _current = PlayState(
         playId: playId,
         kind: stored.kind,
