@@ -1306,21 +1306,2328 @@ class PuzzleResultsCompanion extends UpdateCompanion<PuzzleResultRow> {
   }
 }
 
+class $PlaySessionsTable extends PlaySessions with TableInfo<$PlaySessionsTable, PlaySessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlaySessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _challengeCodeMeta = const VerificationMeta('challengeCode');
+  @override
+  late final GeneratedColumn<String> challengeCode = GeneratedColumn<String>(
+    'challenge_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bankVersionMeta = const VerificationMeta('bankVersion');
+  @override
+  late final GeneratedColumn<String> bankVersion = GeneratedColumn<String>(
+    'bank_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scoringVersionMeta = const VerificationMeta('scoringVersion');
+  @override
+  late final GeneratedColumn<int> scoringVersion = GeneratedColumn<int>(
+    'scoring_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _puzzleIdsMeta = const VerificationMeta('puzzleIds');
+  @override
+  late final GeneratedColumn<String> puzzleIds = GeneratedColumn<String>(
+    'puzzle_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentIndexMeta = const VerificationMeta('currentIndex');
+  @override
+  late final GeneratedColumn<int> currentIndex = GeneratedColumn<int>(
+    'current_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _currentElapsedMsMeta = const VerificationMeta('currentElapsedMs');
+  @override
+  late final GeneratedColumn<int> currentElapsedMs = GeneratedColumn<int>(
+    'current_elapsed_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalScoreMeta = const VerificationMeta('totalScore');
+  @override
+  late final GeneratedColumn<int> totalScore = GeneratedColumn<int>(
+    'total_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta('startedAt');
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta('completedAt');
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    category,
+    challengeCode,
+    bankVersion,
+    scoringVersion,
+    puzzleIds,
+    currentIndex,
+    currentElapsedMs,
+    status,
+    totalScore,
+    startedAt,
+    completedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'play_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlaySessionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    }
+    if (data.containsKey('challenge_code')) {
+      context.handle(
+        _challengeCodeMeta,
+        challengeCode.isAcceptableOrUnknown(data['challenge_code']!, _challengeCodeMeta),
+      );
+    }
+    if (data.containsKey('bank_version')) {
+      context.handle(
+        _bankVersionMeta,
+        bankVersion.isAcceptableOrUnknown(data['bank_version']!, _bankVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankVersionMeta);
+    }
+    if (data.containsKey('scoring_version')) {
+      context.handle(
+        _scoringVersionMeta,
+        scoringVersion.isAcceptableOrUnknown(data['scoring_version']!, _scoringVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scoringVersionMeta);
+    }
+    if (data.containsKey('puzzle_ids')) {
+      context.handle(
+        _puzzleIdsMeta,
+        puzzleIds.isAcceptableOrUnknown(data['puzzle_ids']!, _puzzleIdsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_puzzleIdsMeta);
+    }
+    if (data.containsKey('current_index')) {
+      context.handle(
+        _currentIndexMeta,
+        currentIndex.isAcceptableOrUnknown(data['current_index']!, _currentIndexMeta),
+      );
+    }
+    if (data.containsKey('current_elapsed_ms')) {
+      context.handle(
+        _currentElapsedMsMeta,
+        currentElapsedMs.isAcceptableOrUnknown(data['current_elapsed_ms']!, _currentElapsedMsMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('total_score')) {
+      context.handle(
+        _totalScoreMeta,
+        totalScore.isAcceptableOrUnknown(data['total_score']!, _totalScoreMeta),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(data['completed_at']!, _completedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlaySessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlaySessionRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      ),
+      challengeCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}challenge_code'],
+      ),
+      bankVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_version'],
+      )!,
+      scoringVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scoring_version'],
+      )!,
+      puzzleIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}puzzle_ids'],
+      )!,
+      currentIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_index'],
+      )!,
+      currentElapsedMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_elapsed_ms'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      totalScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_score'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+    );
+  }
+
+  @override
+  $PlaySessionsTable createAlias(String alias) {
+    return $PlaySessionsTable(attachedDatabase, alias);
+  }
+}
+
+class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
+  final int id;
+
+  /// `practice` or `challenge`.
+  final String kind;
+
+  /// Practice category id, or null for Mixed practice and challenges.
+  final String? category;
+
+  /// Canonical challenge code (8 characters) for challenge plays.
+  final String? challengeCode;
+  final String bankVersion;
+  final int scoringVersion;
+
+  /// JSON array of puzzle IDs, in play order.
+  final String puzzleIds;
+  final int currentIndex;
+  final int currentElapsedMs;
+
+  /// `in_progress`, `completed` or `abandoned`.
+  final String status;
+  final int? totalScore;
+  final DateTime startedAt;
+  final DateTime? completedAt;
+  const PlaySessionRow({
+    required this.id,
+    required this.kind,
+    this.category,
+    this.challengeCode,
+    required this.bankVersion,
+    required this.scoringVersion,
+    required this.puzzleIds,
+    required this.currentIndex,
+    required this.currentElapsedMs,
+    required this.status,
+    this.totalScore,
+    required this.startedAt,
+    this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || category != null) {
+      map['category'] = Variable<String>(category);
+    }
+    if (!nullToAbsent || challengeCode != null) {
+      map['challenge_code'] = Variable<String>(challengeCode);
+    }
+    map['bank_version'] = Variable<String>(bankVersion);
+    map['scoring_version'] = Variable<int>(scoringVersion);
+    map['puzzle_ids'] = Variable<String>(puzzleIds);
+    map['current_index'] = Variable<int>(currentIndex);
+    map['current_elapsed_ms'] = Variable<int>(currentElapsedMs);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || totalScore != null) {
+      map['total_score'] = Variable<int>(totalScore);
+    }
+    map['started_at'] = Variable<DateTime>(startedAt);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    return map;
+  }
+
+  PlaySessionsCompanion toCompanion(bool nullToAbsent) {
+    return PlaySessionsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      category: category == null && nullToAbsent ? const Value.absent() : Value(category),
+      challengeCode: challengeCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(challengeCode),
+      bankVersion: Value(bankVersion),
+      scoringVersion: Value(scoringVersion),
+      puzzleIds: Value(puzzleIds),
+      currentIndex: Value(currentIndex),
+      currentElapsedMs: Value(currentElapsedMs),
+      status: Value(status),
+      totalScore: totalScore == null && nullToAbsent ? const Value.absent() : Value(totalScore),
+      startedAt: Value(startedAt),
+      completedAt: completedAt == null && nullToAbsent ? const Value.absent() : Value(completedAt),
+    );
+  }
+
+  factory PlaySessionRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlaySessionRow(
+      id: serializer.fromJson<int>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      category: serializer.fromJson<String?>(json['category']),
+      challengeCode: serializer.fromJson<String?>(json['challengeCode']),
+      bankVersion: serializer.fromJson<String>(json['bankVersion']),
+      scoringVersion: serializer.fromJson<int>(json['scoringVersion']),
+      puzzleIds: serializer.fromJson<String>(json['puzzleIds']),
+      currentIndex: serializer.fromJson<int>(json['currentIndex']),
+      currentElapsedMs: serializer.fromJson<int>(json['currentElapsedMs']),
+      status: serializer.fromJson<String>(json['status']),
+      totalScore: serializer.fromJson<int?>(json['totalScore']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<String>(kind),
+      'category': serializer.toJson<String?>(category),
+      'challengeCode': serializer.toJson<String?>(challengeCode),
+      'bankVersion': serializer.toJson<String>(bankVersion),
+      'scoringVersion': serializer.toJson<int>(scoringVersion),
+      'puzzleIds': serializer.toJson<String>(puzzleIds),
+      'currentIndex': serializer.toJson<int>(currentIndex),
+      'currentElapsedMs': serializer.toJson<int>(currentElapsedMs),
+      'status': serializer.toJson<String>(status),
+      'totalScore': serializer.toJson<int?>(totalScore),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+    };
+  }
+
+  PlaySessionRow copyWith({
+    int? id,
+    String? kind,
+    Value<String?> category = const Value.absent(),
+    Value<String?> challengeCode = const Value.absent(),
+    String? bankVersion,
+    int? scoringVersion,
+    String? puzzleIds,
+    int? currentIndex,
+    int? currentElapsedMs,
+    String? status,
+    Value<int?> totalScore = const Value.absent(),
+    DateTime? startedAt,
+    Value<DateTime?> completedAt = const Value.absent(),
+  }) => PlaySessionRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    category: category.present ? category.value : this.category,
+    challengeCode: challengeCode.present ? challengeCode.value : this.challengeCode,
+    bankVersion: bankVersion ?? this.bankVersion,
+    scoringVersion: scoringVersion ?? this.scoringVersion,
+    puzzleIds: puzzleIds ?? this.puzzleIds,
+    currentIndex: currentIndex ?? this.currentIndex,
+    currentElapsedMs: currentElapsedMs ?? this.currentElapsedMs,
+    status: status ?? this.status,
+    totalScore: totalScore.present ? totalScore.value : this.totalScore,
+    startedAt: startedAt ?? this.startedAt,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+  );
+  PlaySessionRow copyWithCompanion(PlaySessionsCompanion data) {
+    return PlaySessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      category: data.category.present ? data.category.value : this.category,
+      challengeCode: data.challengeCode.present ? data.challengeCode.value : this.challengeCode,
+      bankVersion: data.bankVersion.present ? data.bankVersion.value : this.bankVersion,
+      scoringVersion: data.scoringVersion.present ? data.scoringVersion.value : this.scoringVersion,
+      puzzleIds: data.puzzleIds.present ? data.puzzleIds.value : this.puzzleIds,
+      currentIndex: data.currentIndex.present ? data.currentIndex.value : this.currentIndex,
+      currentElapsedMs: data.currentElapsedMs.present
+          ? data.currentElapsedMs.value
+          : this.currentElapsedMs,
+      status: data.status.present ? data.status.value : this.status,
+      totalScore: data.totalScore.present ? data.totalScore.value : this.totalScore,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      completedAt: data.completedAt.present ? data.completedAt.value : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlaySessionRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('category: $category, ')
+          ..write('challengeCode: $challengeCode, ')
+          ..write('bankVersion: $bankVersion, ')
+          ..write('scoringVersion: $scoringVersion, ')
+          ..write('puzzleIds: $puzzleIds, ')
+          ..write('currentIndex: $currentIndex, ')
+          ..write('currentElapsedMs: $currentElapsedMs, ')
+          ..write('status: $status, ')
+          ..write('totalScore: $totalScore, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    category,
+    challengeCode,
+    bankVersion,
+    scoringVersion,
+    puzzleIds,
+    currentIndex,
+    currentElapsedMs,
+    status,
+    totalScore,
+    startedAt,
+    completedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlaySessionRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.category == this.category &&
+          other.challengeCode == this.challengeCode &&
+          other.bankVersion == this.bankVersion &&
+          other.scoringVersion == this.scoringVersion &&
+          other.puzzleIds == this.puzzleIds &&
+          other.currentIndex == this.currentIndex &&
+          other.currentElapsedMs == this.currentElapsedMs &&
+          other.status == this.status &&
+          other.totalScore == this.totalScore &&
+          other.startedAt == this.startedAt &&
+          other.completedAt == this.completedAt);
+}
+
+class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
+  final Value<int> id;
+  final Value<String> kind;
+  final Value<String?> category;
+  final Value<String?> challengeCode;
+  final Value<String> bankVersion;
+  final Value<int> scoringVersion;
+  final Value<String> puzzleIds;
+  final Value<int> currentIndex;
+  final Value<int> currentElapsedMs;
+  final Value<String> status;
+  final Value<int?> totalScore;
+  final Value<DateTime> startedAt;
+  final Value<DateTime?> completedAt;
+  const PlaySessionsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.category = const Value.absent(),
+    this.challengeCode = const Value.absent(),
+    this.bankVersion = const Value.absent(),
+    this.scoringVersion = const Value.absent(),
+    this.puzzleIds = const Value.absent(),
+    this.currentIndex = const Value.absent(),
+    this.currentElapsedMs = const Value.absent(),
+    this.status = const Value.absent(),
+    this.totalScore = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+  });
+  PlaySessionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String kind,
+    this.category = const Value.absent(),
+    this.challengeCode = const Value.absent(),
+    required String bankVersion,
+    required int scoringVersion,
+    required String puzzleIds,
+    this.currentIndex = const Value.absent(),
+    this.currentElapsedMs = const Value.absent(),
+    required String status,
+    this.totalScore = const Value.absent(),
+    required DateTime startedAt,
+    this.completedAt = const Value.absent(),
+  }) : kind = Value(kind),
+       bankVersion = Value(bankVersion),
+       scoringVersion = Value(scoringVersion),
+       puzzleIds = Value(puzzleIds),
+       status = Value(status),
+       startedAt = Value(startedAt);
+  static Insertable<PlaySessionRow> custom({
+    Expression<int>? id,
+    Expression<String>? kind,
+    Expression<String>? category,
+    Expression<String>? challengeCode,
+    Expression<String>? bankVersion,
+    Expression<int>? scoringVersion,
+    Expression<String>? puzzleIds,
+    Expression<int>? currentIndex,
+    Expression<int>? currentElapsedMs,
+    Expression<String>? status,
+    Expression<int>? totalScore,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? completedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (category != null) 'category': category,
+      if (challengeCode != null) 'challenge_code': challengeCode,
+      if (bankVersion != null) 'bank_version': bankVersion,
+      if (scoringVersion != null) 'scoring_version': scoringVersion,
+      if (puzzleIds != null) 'puzzle_ids': puzzleIds,
+      if (currentIndex != null) 'current_index': currentIndex,
+      if (currentElapsedMs != null) 'current_elapsed_ms': currentElapsedMs,
+      if (status != null) 'status': status,
+      if (totalScore != null) 'total_score': totalScore,
+      if (startedAt != null) 'started_at': startedAt,
+      if (completedAt != null) 'completed_at': completedAt,
+    });
+  }
+
+  PlaySessionsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kind,
+    Value<String?>? category,
+    Value<String?>? challengeCode,
+    Value<String>? bankVersion,
+    Value<int>? scoringVersion,
+    Value<String>? puzzleIds,
+    Value<int>? currentIndex,
+    Value<int>? currentElapsedMs,
+    Value<String>? status,
+    Value<int?>? totalScore,
+    Value<DateTime>? startedAt,
+    Value<DateTime?>? completedAt,
+  }) {
+    return PlaySessionsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      category: category ?? this.category,
+      challengeCode: challengeCode ?? this.challengeCode,
+      bankVersion: bankVersion ?? this.bankVersion,
+      scoringVersion: scoringVersion ?? this.scoringVersion,
+      puzzleIds: puzzleIds ?? this.puzzleIds,
+      currentIndex: currentIndex ?? this.currentIndex,
+      currentElapsedMs: currentElapsedMs ?? this.currentElapsedMs,
+      status: status ?? this.status,
+      totalScore: totalScore ?? this.totalScore,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (challengeCode.present) {
+      map['challenge_code'] = Variable<String>(challengeCode.value);
+    }
+    if (bankVersion.present) {
+      map['bank_version'] = Variable<String>(bankVersion.value);
+    }
+    if (scoringVersion.present) {
+      map['scoring_version'] = Variable<int>(scoringVersion.value);
+    }
+    if (puzzleIds.present) {
+      map['puzzle_ids'] = Variable<String>(puzzleIds.value);
+    }
+    if (currentIndex.present) {
+      map['current_index'] = Variable<int>(currentIndex.value);
+    }
+    if (currentElapsedMs.present) {
+      map['current_elapsed_ms'] = Variable<int>(currentElapsedMs.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (totalScore.present) {
+      map['total_score'] = Variable<int>(totalScore.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlaySessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('category: $category, ')
+          ..write('challengeCode: $challengeCode, ')
+          ..write('bankVersion: $bankVersion, ')
+          ..write('scoringVersion: $scoringVersion, ')
+          ..write('puzzleIds: $puzzleIds, ')
+          ..write('currentIndex: $currentIndex, ')
+          ..write('currentElapsedMs: $currentElapsedMs, ')
+          ..write('status: $status, ')
+          ..write('totalScore: $totalScore, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlayResultsTable extends PlayResults with TableInfo<$PlayResultsTable, PlayResultRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlayResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta('sessionId');
+  @override
+  late final GeneratedColumn<int> sessionId = GeneratedColumn<int>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES play_sessions (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _puzzleIdMeta = const VerificationMeta('puzzleId');
+  @override
+  late final GeneratedColumn<String> puzzleId = GeneratedColumn<String>(
+    'puzzle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cNumMeta = const VerificationMeta('cNum');
+  @override
+  late final GeneratedColumn<int> cNum = GeneratedColumn<int>(
+    'c_num',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cDenMeta = const VerificationMeta('cDen');
+  @override
+  late final GeneratedColumn<int> cDen = GeneratedColumn<int>(
+    'c_den',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timeMsMeta = const VerificationMeta('timeMs');
+  @override
+  late final GeneratedColumn<int> timeMs = GeneratedColumn<int>(
+    'time_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timedOutMeta = const VerificationMeta('timedOut');
+  @override
+  late final GeneratedColumn<bool> timedOut = GeneratedColumn<bool>(
+    'timed_out',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("timed_out" IN (0, 1))'),
+  );
+  static const VerificationMeta _baseScoreMeta = const VerificationMeta('baseScore');
+  @override
+  late final GeneratedColumn<int> baseScore = GeneratedColumn<int>(
+    'base_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _speedScoreMeta = const VerificationMeta('speedScore');
+  @override
+  late final GeneratedColumn<int> speedScore = GeneratedColumn<int>(
+    'speed_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hintUsedMeta = const VerificationMeta('hintUsed');
+  @override
+  late final GeneratedColumn<bool> hintUsed = GeneratedColumn<bool>(
+    'hint_used',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("hint_used" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _retriedMeta = const VerificationMeta('retried');
+  @override
+  late final GeneratedColumn<bool> retried = GeneratedColumn<bool>(
+    'retried',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("retried" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _firstTryCorrectMeta = const VerificationMeta('firstTryCorrect');
+  @override
+  late final GeneratedColumn<bool> firstTryCorrect = GeneratedColumn<bool>(
+    'first_try_correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("first_try_correct" IN (0, 1))'),
+  );
+  static const VerificationMeta _answerJsonMeta = const VerificationMeta('answerJson');
+  @override
+  late final GeneratedColumn<String> answerJson = GeneratedColumn<String>(
+    'answer_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dayKeyMeta = const VerificationMeta('dayKey');
+  @override
+  late final GeneratedColumn<String> dayKey = GeneratedColumn<String>(
+    'day_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _answeredAtMeta = const VerificationMeta('answeredAt');
+  @override
+  late final GeneratedColumn<DateTime> answeredAt = GeneratedColumn<DateTime>(
+    'answered_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    sessionId,
+    position,
+    puzzleId,
+    category,
+    cNum,
+    cDen,
+    timeMs,
+    timedOut,
+    baseScore,
+    speedScore,
+    hintUsed,
+    retried,
+    firstTryCorrect,
+    answerJson,
+    dayKey,
+    answeredAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'play_results';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlayResultRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('puzzle_id')) {
+      context.handle(
+        _puzzleIdMeta,
+        puzzleId.isAcceptableOrUnknown(data['puzzle_id']!, _puzzleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_puzzleIdMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('c_num')) {
+      context.handle(_cNumMeta, cNum.isAcceptableOrUnknown(data['c_num']!, _cNumMeta));
+    } else if (isInserting) {
+      context.missing(_cNumMeta);
+    }
+    if (data.containsKey('c_den')) {
+      context.handle(_cDenMeta, cDen.isAcceptableOrUnknown(data['c_den']!, _cDenMeta));
+    } else if (isInserting) {
+      context.missing(_cDenMeta);
+    }
+    if (data.containsKey('time_ms')) {
+      context.handle(_timeMsMeta, timeMs.isAcceptableOrUnknown(data['time_ms']!, _timeMsMeta));
+    } else if (isInserting) {
+      context.missing(_timeMsMeta);
+    }
+    if (data.containsKey('timed_out')) {
+      context.handle(
+        _timedOutMeta,
+        timedOut.isAcceptableOrUnknown(data['timed_out']!, _timedOutMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_timedOutMeta);
+    }
+    if (data.containsKey('base_score')) {
+      context.handle(
+        _baseScoreMeta,
+        baseScore.isAcceptableOrUnknown(data['base_score']!, _baseScoreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_baseScoreMeta);
+    }
+    if (data.containsKey('speed_score')) {
+      context.handle(
+        _speedScoreMeta,
+        speedScore.isAcceptableOrUnknown(data['speed_score']!, _speedScoreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_speedScoreMeta);
+    }
+    if (data.containsKey('hint_used')) {
+      context.handle(
+        _hintUsedMeta,
+        hintUsed.isAcceptableOrUnknown(data['hint_used']!, _hintUsedMeta),
+      );
+    }
+    if (data.containsKey('retried')) {
+      context.handle(_retriedMeta, retried.isAcceptableOrUnknown(data['retried']!, _retriedMeta));
+    }
+    if (data.containsKey('first_try_correct')) {
+      context.handle(
+        _firstTryCorrectMeta,
+        firstTryCorrect.isAcceptableOrUnknown(data['first_try_correct']!, _firstTryCorrectMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_firstTryCorrectMeta);
+    }
+    if (data.containsKey('answer_json')) {
+      context.handle(
+        _answerJsonMeta,
+        answerJson.isAcceptableOrUnknown(data['answer_json']!, _answerJsonMeta),
+      );
+    }
+    if (data.containsKey('day_key')) {
+      context.handle(_dayKeyMeta, dayKey.isAcceptableOrUnknown(data['day_key']!, _dayKeyMeta));
+    } else if (isInserting) {
+      context.missing(_dayKeyMeta);
+    }
+    if (data.containsKey('answered_at')) {
+      context.handle(
+        _answeredAtMeta,
+        answeredAt.isAcceptableOrUnknown(data['answered_at']!, _answeredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_answeredAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {sessionId, position};
+  @override
+  PlayResultRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlayResultRow(
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      puzzleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}puzzle_id'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      cNum: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}c_num'])!,
+      cDen: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}c_den'])!,
+      timeMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}time_ms'],
+      )!,
+      timedOut: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}timed_out'],
+      )!,
+      baseScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_score'],
+      )!,
+      speedScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}speed_score'],
+      )!,
+      hintUsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hint_used'],
+      )!,
+      retried: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}retried'],
+      )!,
+      firstTryCorrect: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}first_try_correct'],
+      )!,
+      answerJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answer_json'],
+      ),
+      dayKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_key'],
+      )!,
+      answeredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}answered_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PlayResultsTable createAlias(String alias) {
+    return $PlayResultsTable(attachedDatabase, alias);
+  }
+}
+
+class PlayResultRow extends DataClass implements Insertable<PlayResultRow> {
+  final int sessionId;
+  final int position;
+  final String puzzleId;
+  final String category;
+  final int cNum;
+  final int cDen;
+  final int timeMs;
+  final bool timedOut;
+  final int baseScore;
+  final int speedScore;
+
+  /// A hint was used: the speed bonus is 0 (GDD §5).
+  final bool hintUsed;
+
+  /// The stored result is from the one allowed retry (speed bonus 0).
+  final bool retried;
+
+  /// Fully correct on the first attempt (accuracy counts this).
+  final bool firstTryCorrect;
+  final String? answerJson;
+
+  /// UTC day of the answer, for the 100 XP/day practice cap.
+  final String dayKey;
+  final DateTime answeredAt;
+  const PlayResultRow({
+    required this.sessionId,
+    required this.position,
+    required this.puzzleId,
+    required this.category,
+    required this.cNum,
+    required this.cDen,
+    required this.timeMs,
+    required this.timedOut,
+    required this.baseScore,
+    required this.speedScore,
+    required this.hintUsed,
+    required this.retried,
+    required this.firstTryCorrect,
+    this.answerJson,
+    required this.dayKey,
+    required this.answeredAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['session_id'] = Variable<int>(sessionId);
+    map['position'] = Variable<int>(position);
+    map['puzzle_id'] = Variable<String>(puzzleId);
+    map['category'] = Variable<String>(category);
+    map['c_num'] = Variable<int>(cNum);
+    map['c_den'] = Variable<int>(cDen);
+    map['time_ms'] = Variable<int>(timeMs);
+    map['timed_out'] = Variable<bool>(timedOut);
+    map['base_score'] = Variable<int>(baseScore);
+    map['speed_score'] = Variable<int>(speedScore);
+    map['hint_used'] = Variable<bool>(hintUsed);
+    map['retried'] = Variable<bool>(retried);
+    map['first_try_correct'] = Variable<bool>(firstTryCorrect);
+    if (!nullToAbsent || answerJson != null) {
+      map['answer_json'] = Variable<String>(answerJson);
+    }
+    map['day_key'] = Variable<String>(dayKey);
+    map['answered_at'] = Variable<DateTime>(answeredAt);
+    return map;
+  }
+
+  PlayResultsCompanion toCompanion(bool nullToAbsent) {
+    return PlayResultsCompanion(
+      sessionId: Value(sessionId),
+      position: Value(position),
+      puzzleId: Value(puzzleId),
+      category: Value(category),
+      cNum: Value(cNum),
+      cDen: Value(cDen),
+      timeMs: Value(timeMs),
+      timedOut: Value(timedOut),
+      baseScore: Value(baseScore),
+      speedScore: Value(speedScore),
+      hintUsed: Value(hintUsed),
+      retried: Value(retried),
+      firstTryCorrect: Value(firstTryCorrect),
+      answerJson: answerJson == null && nullToAbsent ? const Value.absent() : Value(answerJson),
+      dayKey: Value(dayKey),
+      answeredAt: Value(answeredAt),
+    );
+  }
+
+  factory PlayResultRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlayResultRow(
+      sessionId: serializer.fromJson<int>(json['sessionId']),
+      position: serializer.fromJson<int>(json['position']),
+      puzzleId: serializer.fromJson<String>(json['puzzleId']),
+      category: serializer.fromJson<String>(json['category']),
+      cNum: serializer.fromJson<int>(json['cNum']),
+      cDen: serializer.fromJson<int>(json['cDen']),
+      timeMs: serializer.fromJson<int>(json['timeMs']),
+      timedOut: serializer.fromJson<bool>(json['timedOut']),
+      baseScore: serializer.fromJson<int>(json['baseScore']),
+      speedScore: serializer.fromJson<int>(json['speedScore']),
+      hintUsed: serializer.fromJson<bool>(json['hintUsed']),
+      retried: serializer.fromJson<bool>(json['retried']),
+      firstTryCorrect: serializer.fromJson<bool>(json['firstTryCorrect']),
+      answerJson: serializer.fromJson<String?>(json['answerJson']),
+      dayKey: serializer.fromJson<String>(json['dayKey']),
+      answeredAt: serializer.fromJson<DateTime>(json['answeredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'sessionId': serializer.toJson<int>(sessionId),
+      'position': serializer.toJson<int>(position),
+      'puzzleId': serializer.toJson<String>(puzzleId),
+      'category': serializer.toJson<String>(category),
+      'cNum': serializer.toJson<int>(cNum),
+      'cDen': serializer.toJson<int>(cDen),
+      'timeMs': serializer.toJson<int>(timeMs),
+      'timedOut': serializer.toJson<bool>(timedOut),
+      'baseScore': serializer.toJson<int>(baseScore),
+      'speedScore': serializer.toJson<int>(speedScore),
+      'hintUsed': serializer.toJson<bool>(hintUsed),
+      'retried': serializer.toJson<bool>(retried),
+      'firstTryCorrect': serializer.toJson<bool>(firstTryCorrect),
+      'answerJson': serializer.toJson<String?>(answerJson),
+      'dayKey': serializer.toJson<String>(dayKey),
+      'answeredAt': serializer.toJson<DateTime>(answeredAt),
+    };
+  }
+
+  PlayResultRow copyWith({
+    int? sessionId,
+    int? position,
+    String? puzzleId,
+    String? category,
+    int? cNum,
+    int? cDen,
+    int? timeMs,
+    bool? timedOut,
+    int? baseScore,
+    int? speedScore,
+    bool? hintUsed,
+    bool? retried,
+    bool? firstTryCorrect,
+    Value<String?> answerJson = const Value.absent(),
+    String? dayKey,
+    DateTime? answeredAt,
+  }) => PlayResultRow(
+    sessionId: sessionId ?? this.sessionId,
+    position: position ?? this.position,
+    puzzleId: puzzleId ?? this.puzzleId,
+    category: category ?? this.category,
+    cNum: cNum ?? this.cNum,
+    cDen: cDen ?? this.cDen,
+    timeMs: timeMs ?? this.timeMs,
+    timedOut: timedOut ?? this.timedOut,
+    baseScore: baseScore ?? this.baseScore,
+    speedScore: speedScore ?? this.speedScore,
+    hintUsed: hintUsed ?? this.hintUsed,
+    retried: retried ?? this.retried,
+    firstTryCorrect: firstTryCorrect ?? this.firstTryCorrect,
+    answerJson: answerJson.present ? answerJson.value : this.answerJson,
+    dayKey: dayKey ?? this.dayKey,
+    answeredAt: answeredAt ?? this.answeredAt,
+  );
+  PlayResultRow copyWithCompanion(PlayResultsCompanion data) {
+    return PlayResultRow(
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      position: data.position.present ? data.position.value : this.position,
+      puzzleId: data.puzzleId.present ? data.puzzleId.value : this.puzzleId,
+      category: data.category.present ? data.category.value : this.category,
+      cNum: data.cNum.present ? data.cNum.value : this.cNum,
+      cDen: data.cDen.present ? data.cDen.value : this.cDen,
+      timeMs: data.timeMs.present ? data.timeMs.value : this.timeMs,
+      timedOut: data.timedOut.present ? data.timedOut.value : this.timedOut,
+      baseScore: data.baseScore.present ? data.baseScore.value : this.baseScore,
+      speedScore: data.speedScore.present ? data.speedScore.value : this.speedScore,
+      hintUsed: data.hintUsed.present ? data.hintUsed.value : this.hintUsed,
+      retried: data.retried.present ? data.retried.value : this.retried,
+      firstTryCorrect: data.firstTryCorrect.present
+          ? data.firstTryCorrect.value
+          : this.firstTryCorrect,
+      answerJson: data.answerJson.present ? data.answerJson.value : this.answerJson,
+      dayKey: data.dayKey.present ? data.dayKey.value : this.dayKey,
+      answeredAt: data.answeredAt.present ? data.answeredAt.value : this.answeredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayResultRow(')
+          ..write('sessionId: $sessionId, ')
+          ..write('position: $position, ')
+          ..write('puzzleId: $puzzleId, ')
+          ..write('category: $category, ')
+          ..write('cNum: $cNum, ')
+          ..write('cDen: $cDen, ')
+          ..write('timeMs: $timeMs, ')
+          ..write('timedOut: $timedOut, ')
+          ..write('baseScore: $baseScore, ')
+          ..write('speedScore: $speedScore, ')
+          ..write('hintUsed: $hintUsed, ')
+          ..write('retried: $retried, ')
+          ..write('firstTryCorrect: $firstTryCorrect, ')
+          ..write('answerJson: $answerJson, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    sessionId,
+    position,
+    puzzleId,
+    category,
+    cNum,
+    cDen,
+    timeMs,
+    timedOut,
+    baseScore,
+    speedScore,
+    hintUsed,
+    retried,
+    firstTryCorrect,
+    answerJson,
+    dayKey,
+    answeredAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlayResultRow &&
+          other.sessionId == this.sessionId &&
+          other.position == this.position &&
+          other.puzzleId == this.puzzleId &&
+          other.category == this.category &&
+          other.cNum == this.cNum &&
+          other.cDen == this.cDen &&
+          other.timeMs == this.timeMs &&
+          other.timedOut == this.timedOut &&
+          other.baseScore == this.baseScore &&
+          other.speedScore == this.speedScore &&
+          other.hintUsed == this.hintUsed &&
+          other.retried == this.retried &&
+          other.firstTryCorrect == this.firstTryCorrect &&
+          other.answerJson == this.answerJson &&
+          other.dayKey == this.dayKey &&
+          other.answeredAt == this.answeredAt);
+}
+
+class PlayResultsCompanion extends UpdateCompanion<PlayResultRow> {
+  final Value<int> sessionId;
+  final Value<int> position;
+  final Value<String> puzzleId;
+  final Value<String> category;
+  final Value<int> cNum;
+  final Value<int> cDen;
+  final Value<int> timeMs;
+  final Value<bool> timedOut;
+  final Value<int> baseScore;
+  final Value<int> speedScore;
+  final Value<bool> hintUsed;
+  final Value<bool> retried;
+  final Value<bool> firstTryCorrect;
+  final Value<String?> answerJson;
+  final Value<String> dayKey;
+  final Value<DateTime> answeredAt;
+  final Value<int> rowid;
+  const PlayResultsCompanion({
+    this.sessionId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.puzzleId = const Value.absent(),
+    this.category = const Value.absent(),
+    this.cNum = const Value.absent(),
+    this.cDen = const Value.absent(),
+    this.timeMs = const Value.absent(),
+    this.timedOut = const Value.absent(),
+    this.baseScore = const Value.absent(),
+    this.speedScore = const Value.absent(),
+    this.hintUsed = const Value.absent(),
+    this.retried = const Value.absent(),
+    this.firstTryCorrect = const Value.absent(),
+    this.answerJson = const Value.absent(),
+    this.dayKey = const Value.absent(),
+    this.answeredAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlayResultsCompanion.insert({
+    required int sessionId,
+    required int position,
+    required String puzzleId,
+    required String category,
+    required int cNum,
+    required int cDen,
+    required int timeMs,
+    required bool timedOut,
+    required int baseScore,
+    required int speedScore,
+    this.hintUsed = const Value.absent(),
+    this.retried = const Value.absent(),
+    required bool firstTryCorrect,
+    this.answerJson = const Value.absent(),
+    required String dayKey,
+    required DateTime answeredAt,
+    this.rowid = const Value.absent(),
+  }) : sessionId = Value(sessionId),
+       position = Value(position),
+       puzzleId = Value(puzzleId),
+       category = Value(category),
+       cNum = Value(cNum),
+       cDen = Value(cDen),
+       timeMs = Value(timeMs),
+       timedOut = Value(timedOut),
+       baseScore = Value(baseScore),
+       speedScore = Value(speedScore),
+       firstTryCorrect = Value(firstTryCorrect),
+       dayKey = Value(dayKey),
+       answeredAt = Value(answeredAt);
+  static Insertable<PlayResultRow> custom({
+    Expression<int>? sessionId,
+    Expression<int>? position,
+    Expression<String>? puzzleId,
+    Expression<String>? category,
+    Expression<int>? cNum,
+    Expression<int>? cDen,
+    Expression<int>? timeMs,
+    Expression<bool>? timedOut,
+    Expression<int>? baseScore,
+    Expression<int>? speedScore,
+    Expression<bool>? hintUsed,
+    Expression<bool>? retried,
+    Expression<bool>? firstTryCorrect,
+    Expression<String>? answerJson,
+    Expression<String>? dayKey,
+    Expression<DateTime>? answeredAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (sessionId != null) 'session_id': sessionId,
+      if (position != null) 'position': position,
+      if (puzzleId != null) 'puzzle_id': puzzleId,
+      if (category != null) 'category': category,
+      if (cNum != null) 'c_num': cNum,
+      if (cDen != null) 'c_den': cDen,
+      if (timeMs != null) 'time_ms': timeMs,
+      if (timedOut != null) 'timed_out': timedOut,
+      if (baseScore != null) 'base_score': baseScore,
+      if (speedScore != null) 'speed_score': speedScore,
+      if (hintUsed != null) 'hint_used': hintUsed,
+      if (retried != null) 'retried': retried,
+      if (firstTryCorrect != null) 'first_try_correct': firstTryCorrect,
+      if (answerJson != null) 'answer_json': answerJson,
+      if (dayKey != null) 'day_key': dayKey,
+      if (answeredAt != null) 'answered_at': answeredAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlayResultsCompanion copyWith({
+    Value<int>? sessionId,
+    Value<int>? position,
+    Value<String>? puzzleId,
+    Value<String>? category,
+    Value<int>? cNum,
+    Value<int>? cDen,
+    Value<int>? timeMs,
+    Value<bool>? timedOut,
+    Value<int>? baseScore,
+    Value<int>? speedScore,
+    Value<bool>? hintUsed,
+    Value<bool>? retried,
+    Value<bool>? firstTryCorrect,
+    Value<String?>? answerJson,
+    Value<String>? dayKey,
+    Value<DateTime>? answeredAt,
+    Value<int>? rowid,
+  }) {
+    return PlayResultsCompanion(
+      sessionId: sessionId ?? this.sessionId,
+      position: position ?? this.position,
+      puzzleId: puzzleId ?? this.puzzleId,
+      category: category ?? this.category,
+      cNum: cNum ?? this.cNum,
+      cDen: cDen ?? this.cDen,
+      timeMs: timeMs ?? this.timeMs,
+      timedOut: timedOut ?? this.timedOut,
+      baseScore: baseScore ?? this.baseScore,
+      speedScore: speedScore ?? this.speedScore,
+      hintUsed: hintUsed ?? this.hintUsed,
+      retried: retried ?? this.retried,
+      firstTryCorrect: firstTryCorrect ?? this.firstTryCorrect,
+      answerJson: answerJson ?? this.answerJson,
+      dayKey: dayKey ?? this.dayKey,
+      answeredAt: answeredAt ?? this.answeredAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (sessionId.present) {
+      map['session_id'] = Variable<int>(sessionId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (puzzleId.present) {
+      map['puzzle_id'] = Variable<String>(puzzleId.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (cNum.present) {
+      map['c_num'] = Variable<int>(cNum.value);
+    }
+    if (cDen.present) {
+      map['c_den'] = Variable<int>(cDen.value);
+    }
+    if (timeMs.present) {
+      map['time_ms'] = Variable<int>(timeMs.value);
+    }
+    if (timedOut.present) {
+      map['timed_out'] = Variable<bool>(timedOut.value);
+    }
+    if (baseScore.present) {
+      map['base_score'] = Variable<int>(baseScore.value);
+    }
+    if (speedScore.present) {
+      map['speed_score'] = Variable<int>(speedScore.value);
+    }
+    if (hintUsed.present) {
+      map['hint_used'] = Variable<bool>(hintUsed.value);
+    }
+    if (retried.present) {
+      map['retried'] = Variable<bool>(retried.value);
+    }
+    if (firstTryCorrect.present) {
+      map['first_try_correct'] = Variable<bool>(firstTryCorrect.value);
+    }
+    if (answerJson.present) {
+      map['answer_json'] = Variable<String>(answerJson.value);
+    }
+    if (dayKey.present) {
+      map['day_key'] = Variable<String>(dayKey.value);
+    }
+    if (answeredAt.present) {
+      map['answered_at'] = Variable<DateTime>(answeredAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayResultsCompanion(')
+          ..write('sessionId: $sessionId, ')
+          ..write('position: $position, ')
+          ..write('puzzleId: $puzzleId, ')
+          ..write('category: $category, ')
+          ..write('cNum: $cNum, ')
+          ..write('cDen: $cDen, ')
+          ..write('timeMs: $timeMs, ')
+          ..write('timedOut: $timedOut, ')
+          ..write('baseScore: $baseScore, ')
+          ..write('speedScore: $speedScore, ')
+          ..write('hintUsed: $hintUsed, ')
+          ..write('retried: $retried, ')
+          ..write('firstTryCorrect: $firstTryCorrect, ')
+          ..write('answerJson: $answerJson, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('answeredAt: $answeredAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ChallengesTable extends Challenges with TableInfo<$ChallengesTable, ChallengeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChallengesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bankMajorMeta = const VerificationMeta('bankMajor');
+  @override
+  late final GeneratedColumn<int> bankMajor = GeneratedColumn<int>(
+    'bank_major',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seedMeta = const VerificationMeta('seed');
+  @override
+  late final GeneratedColumn<int> seed = GeneratedColumn<int>(
+    'seed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _claimedScoreMeta = const VerificationMeta('claimedScore');
+  @override
+  late final GeneratedColumn<int> claimedScore = GeneratedColumn<int>(
+    'claimed_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta('sessionId');
+  @override
+  late final GeneratedColumn<int> sessionId = GeneratedColumn<int>(
+    'session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES play_sessions (id)'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sharedAtMeta = const VerificationMeta('sharedAt');
+  @override
+  late final GeneratedColumn<DateTime> sharedAt = GeneratedColumn<DateTime>(
+    'shared_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    code,
+    role,
+    bankMajor,
+    seed,
+    claimedScore,
+    sessionId,
+    createdAt,
+    sharedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'challenges';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ChallengeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('code')) {
+      context.handle(_codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(_roleMeta, role.isAcceptableOrUnknown(data['role']!, _roleMeta));
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('bank_major')) {
+      context.handle(
+        _bankMajorMeta,
+        bankMajor.isAcceptableOrUnknown(data['bank_major']!, _bankMajorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankMajorMeta);
+    }
+    if (data.containsKey('seed')) {
+      context.handle(_seedMeta, seed.isAcceptableOrUnknown(data['seed']!, _seedMeta));
+    } else if (isInserting) {
+      context.missing(_seedMeta);
+    }
+    if (data.containsKey('claimed_score')) {
+      context.handle(
+        _claimedScoreMeta,
+        claimedScore.isAcceptableOrUnknown(data['claimed_score']!, _claimedScoreMeta),
+      );
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('shared_at')) {
+      context.handle(
+        _sharedAtMeta,
+        sharedAt.isAcceptableOrUnknown(data['shared_at']!, _sharedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {code};
+  @override
+  ChallengeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ChallengeRow(
+      code: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}code'])!,
+      role: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}role'])!,
+      bankMajor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bank_major'],
+      )!,
+      seed: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}seed'])!,
+      claimedScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}claimed_score'],
+      ),
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      sharedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}shared_at'],
+      ),
+    );
+  }
+
+  @override
+  $ChallengesTable createAlias(String alias) {
+    return $ChallengesTable(attachedDatabase, alias);
+  }
+}
+
+class ChallengeRow extends DataClass implements Insertable<ChallengeRow> {
+  /// Canonical 8-character code.
+  final String code;
+
+  /// `created` (by this player) or `received`.
+  final String role;
+  final int bankMajor;
+  final int seed;
+
+  /// The other player's claimed score from the share text (received
+  /// challenges only). Always shown as unverified.
+  final int? claimedScore;
+  final int? sessionId;
+  final DateTime createdAt;
+
+  /// When the creator first shared or copied the code.
+  final DateTime? sharedAt;
+  const ChallengeRow({
+    required this.code,
+    required this.role,
+    required this.bankMajor,
+    required this.seed,
+    this.claimedScore,
+    this.sessionId,
+    required this.createdAt,
+    this.sharedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['code'] = Variable<String>(code);
+    map['role'] = Variable<String>(role);
+    map['bank_major'] = Variable<int>(bankMajor);
+    map['seed'] = Variable<int>(seed);
+    if (!nullToAbsent || claimedScore != null) {
+      map['claimed_score'] = Variable<int>(claimedScore);
+    }
+    if (!nullToAbsent || sessionId != null) {
+      map['session_id'] = Variable<int>(sessionId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || sharedAt != null) {
+      map['shared_at'] = Variable<DateTime>(sharedAt);
+    }
+    return map;
+  }
+
+  ChallengesCompanion toCompanion(bool nullToAbsent) {
+    return ChallengesCompanion(
+      code: Value(code),
+      role: Value(role),
+      bankMajor: Value(bankMajor),
+      seed: Value(seed),
+      claimedScore: claimedScore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(claimedScore),
+      sessionId: sessionId == null && nullToAbsent ? const Value.absent() : Value(sessionId),
+      createdAt: Value(createdAt),
+      sharedAt: sharedAt == null && nullToAbsent ? const Value.absent() : Value(sharedAt),
+    );
+  }
+
+  factory ChallengeRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ChallengeRow(
+      code: serializer.fromJson<String>(json['code']),
+      role: serializer.fromJson<String>(json['role']),
+      bankMajor: serializer.fromJson<int>(json['bankMajor']),
+      seed: serializer.fromJson<int>(json['seed']),
+      claimedScore: serializer.fromJson<int?>(json['claimedScore']),
+      sessionId: serializer.fromJson<int?>(json['sessionId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      sharedAt: serializer.fromJson<DateTime?>(json['sharedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'code': serializer.toJson<String>(code),
+      'role': serializer.toJson<String>(role),
+      'bankMajor': serializer.toJson<int>(bankMajor),
+      'seed': serializer.toJson<int>(seed),
+      'claimedScore': serializer.toJson<int?>(claimedScore),
+      'sessionId': serializer.toJson<int?>(sessionId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'sharedAt': serializer.toJson<DateTime?>(sharedAt),
+    };
+  }
+
+  ChallengeRow copyWith({
+    String? code,
+    String? role,
+    int? bankMajor,
+    int? seed,
+    Value<int?> claimedScore = const Value.absent(),
+    Value<int?> sessionId = const Value.absent(),
+    DateTime? createdAt,
+    Value<DateTime?> sharedAt = const Value.absent(),
+  }) => ChallengeRow(
+    code: code ?? this.code,
+    role: role ?? this.role,
+    bankMajor: bankMajor ?? this.bankMajor,
+    seed: seed ?? this.seed,
+    claimedScore: claimedScore.present ? claimedScore.value : this.claimedScore,
+    sessionId: sessionId.present ? sessionId.value : this.sessionId,
+    createdAt: createdAt ?? this.createdAt,
+    sharedAt: sharedAt.present ? sharedAt.value : this.sharedAt,
+  );
+  ChallengeRow copyWithCompanion(ChallengesCompanion data) {
+    return ChallengeRow(
+      code: data.code.present ? data.code.value : this.code,
+      role: data.role.present ? data.role.value : this.role,
+      bankMajor: data.bankMajor.present ? data.bankMajor.value : this.bankMajor,
+      seed: data.seed.present ? data.seed.value : this.seed,
+      claimedScore: data.claimedScore.present ? data.claimedScore.value : this.claimedScore,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      sharedAt: data.sharedAt.present ? data.sharedAt.value : this.sharedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChallengeRow(')
+          ..write('code: $code, ')
+          ..write('role: $role, ')
+          ..write('bankMajor: $bankMajor, ')
+          ..write('seed: $seed, ')
+          ..write('claimedScore: $claimedScore, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('sharedAt: $sharedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(code, role, bankMajor, seed, claimedScore, sessionId, createdAt, sharedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChallengeRow &&
+          other.code == this.code &&
+          other.role == this.role &&
+          other.bankMajor == this.bankMajor &&
+          other.seed == this.seed &&
+          other.claimedScore == this.claimedScore &&
+          other.sessionId == this.sessionId &&
+          other.createdAt == this.createdAt &&
+          other.sharedAt == this.sharedAt);
+}
+
+class ChallengesCompanion extends UpdateCompanion<ChallengeRow> {
+  final Value<String> code;
+  final Value<String> role;
+  final Value<int> bankMajor;
+  final Value<int> seed;
+  final Value<int?> claimedScore;
+  final Value<int?> sessionId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> sharedAt;
+  final Value<int> rowid;
+  const ChallengesCompanion({
+    this.code = const Value.absent(),
+    this.role = const Value.absent(),
+    this.bankMajor = const Value.absent(),
+    this.seed = const Value.absent(),
+    this.claimedScore = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.sharedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChallengesCompanion.insert({
+    required String code,
+    required String role,
+    required int bankMajor,
+    required int seed,
+    this.claimedScore = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    required DateTime createdAt,
+    this.sharedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : code = Value(code),
+       role = Value(role),
+       bankMajor = Value(bankMajor),
+       seed = Value(seed),
+       createdAt = Value(createdAt);
+  static Insertable<ChallengeRow> custom({
+    Expression<String>? code,
+    Expression<String>? role,
+    Expression<int>? bankMajor,
+    Expression<int>? seed,
+    Expression<int>? claimedScore,
+    Expression<int>? sessionId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? sharedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (code != null) 'code': code,
+      if (role != null) 'role': role,
+      if (bankMajor != null) 'bank_major': bankMajor,
+      if (seed != null) 'seed': seed,
+      if (claimedScore != null) 'claimed_score': claimedScore,
+      if (sessionId != null) 'session_id': sessionId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (sharedAt != null) 'shared_at': sharedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChallengesCompanion copyWith({
+    Value<String>? code,
+    Value<String>? role,
+    Value<int>? bankMajor,
+    Value<int>? seed,
+    Value<int?>? claimedScore,
+    Value<int?>? sessionId,
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? sharedAt,
+    Value<int>? rowid,
+  }) {
+    return ChallengesCompanion(
+      code: code ?? this.code,
+      role: role ?? this.role,
+      bankMajor: bankMajor ?? this.bankMajor,
+      seed: seed ?? this.seed,
+      claimedScore: claimedScore ?? this.claimedScore,
+      sessionId: sessionId ?? this.sessionId,
+      createdAt: createdAt ?? this.createdAt,
+      sharedAt: sharedAt ?? this.sharedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (bankMajor.present) {
+      map['bank_major'] = Variable<int>(bankMajor.value);
+    }
+    if (seed.present) {
+      map['seed'] = Variable<int>(seed.value);
+    }
+    if (claimedScore.present) {
+      map['claimed_score'] = Variable<int>(claimedScore.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<int>(sessionId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (sharedAt.present) {
+      map['shared_at'] = Variable<DateTime>(sharedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChallengesCompanion(')
+          ..write('code: $code, ')
+          ..write('role: $role, ')
+          ..write('bankMajor: $bankMajor, ')
+          ..write('seed: $seed, ')
+          ..write('claimedScore: $claimedScore, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('sharedAt: $sharedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AchievementsTable extends Achievements with TableInfo<$AchievementsTable, AchievementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AchievementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unlockedAtMeta = const VerificationMeta('unlockedAt');
+  @override
+  late final GeneratedColumn<DateTime> unlockedAt = GeneratedColumn<DateTime>(
+    'unlocked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _syncedAtMeta = const VerificationMeta('syncedAt');
+  @override
+  late final GeneratedColumn<DateTime> syncedAt = GeneratedColumn<DateTime>(
+    'synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, unlockedAt, syncedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'achievements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AchievementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('unlocked_at')) {
+      context.handle(
+        _unlockedAtMeta,
+        unlockedAt.isAcceptableOrUnknown(data['unlocked_at']!, _unlockedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unlockedAtMeta);
+    }
+    if (data.containsKey('synced_at')) {
+      context.handle(
+        _syncedAtMeta,
+        syncedAt.isAcceptableOrUnknown(data['synced_at']!, _syncedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AchievementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AchievementRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      unlockedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}unlocked_at'],
+      )!,
+      syncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}synced_at'],
+      ),
+    );
+  }
+
+  @override
+  $AchievementsTable createAlias(String alias) {
+    return $AchievementsTable(attachedDatabase, alias);
+  }
+}
+
+class AchievementRow extends DataClass implements Insertable<AchievementRow> {
+  /// Stable id from `Achievement.id`.
+  final String id;
+  final DateTime unlockedAt;
+
+  /// Set when synced to the server (Phase 3). Null = local only.
+  final DateTime? syncedAt;
+  const AchievementRow({required this.id, required this.unlockedAt, this.syncedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['unlocked_at'] = Variable<DateTime>(unlockedAt);
+    if (!nullToAbsent || syncedAt != null) {
+      map['synced_at'] = Variable<DateTime>(syncedAt);
+    }
+    return map;
+  }
+
+  AchievementsCompanion toCompanion(bool nullToAbsent) {
+    return AchievementsCompanion(
+      id: Value(id),
+      unlockedAt: Value(unlockedAt),
+      syncedAt: syncedAt == null && nullToAbsent ? const Value.absent() : Value(syncedAt),
+    );
+  }
+
+  factory AchievementRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AchievementRow(
+      id: serializer.fromJson<String>(json['id']),
+      unlockedAt: serializer.fromJson<DateTime>(json['unlockedAt']),
+      syncedAt: serializer.fromJson<DateTime?>(json['syncedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'unlockedAt': serializer.toJson<DateTime>(unlockedAt),
+      'syncedAt': serializer.toJson<DateTime?>(syncedAt),
+    };
+  }
+
+  AchievementRow copyWith({
+    String? id,
+    DateTime? unlockedAt,
+    Value<DateTime?> syncedAt = const Value.absent(),
+  }) => AchievementRow(
+    id: id ?? this.id,
+    unlockedAt: unlockedAt ?? this.unlockedAt,
+    syncedAt: syncedAt.present ? syncedAt.value : this.syncedAt,
+  );
+  AchievementRow copyWithCompanion(AchievementsCompanion data) {
+    return AchievementRow(
+      id: data.id.present ? data.id.value : this.id,
+      unlockedAt: data.unlockedAt.present ? data.unlockedAt.value : this.unlockedAt,
+      syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementRow(')
+          ..write('id: $id, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('syncedAt: $syncedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, unlockedAt, syncedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AchievementRow &&
+          other.id == this.id &&
+          other.unlockedAt == this.unlockedAt &&
+          other.syncedAt == this.syncedAt);
+}
+
+class AchievementsCompanion extends UpdateCompanion<AchievementRow> {
+  final Value<String> id;
+  final Value<DateTime> unlockedAt;
+  final Value<DateTime?> syncedAt;
+  final Value<int> rowid;
+  const AchievementsCompanion({
+    this.id = const Value.absent(),
+    this.unlockedAt = const Value.absent(),
+    this.syncedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AchievementsCompanion.insert({
+    required String id,
+    required DateTime unlockedAt,
+    this.syncedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       unlockedAt = Value(unlockedAt);
+  static Insertable<AchievementRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? unlockedAt,
+    Expression<DateTime>? syncedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (unlockedAt != null) 'unlocked_at': unlockedAt,
+      if (syncedAt != null) 'synced_at': syncedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AchievementsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? unlockedAt,
+    Value<DateTime?>? syncedAt,
+    Value<int>? rowid,
+  }) {
+    return AchievementsCompanion(
+      id: id ?? this.id,
+      unlockedAt: unlockedAt ?? this.unlockedAt,
+      syncedAt: syncedAt ?? this.syncedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (unlockedAt.present) {
+      map['unlocked_at'] = Variable<DateTime>(unlockedAt.value);
+    }
+    if (syncedAt.present) {
+      map['synced_at'] = Variable<DateTime>(syncedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementsCompanion(')
+          ..write('id: $id, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('syncedAt: $syncedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $DailySessionsTable dailySessions = $DailySessionsTable(this);
   late final $PuzzleResultsTable puzzleResults = $PuzzleResultsTable(this);
+  late final $PlaySessionsTable playSessions = $PlaySessionsTable(this);
+  late final $PlayResultsTable playResults = $PlayResultsTable(this);
+  late final $ChallengesTable challenges = $ChallengesTable(this);
+  late final $AchievementsTable achievements = $AchievementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [dailySessions, puzzleResults];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    dailySessions,
+    puzzleResults,
+    playSessions,
+    playResults,
+    challenges,
+    achievements,
+  ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
       on: TableUpdateQuery.onTableName('daily_sessions', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('puzzle_results', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('play_sessions', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('play_results', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -2059,6 +4366,1359 @@ typedef $$PuzzleResultsTableProcessedTableManager =
       PuzzleResultRow,
       PrefetchHooks Function({bool dateKey})
     >;
+typedef $$PlaySessionsTableCreateCompanionBuilder = PlaySessionsCompanion Function({
+  Value<int> id,
+  required String kind,
+  Value<String?> category,
+  Value<String?> challengeCode,
+  required String bankVersion,
+  required int scoringVersion,
+  required String puzzleIds,
+  Value<int> currentIndex,
+  Value<int> currentElapsedMs,
+  required String status,
+  Value<int?> totalScore,
+  required DateTime startedAt,
+  Value<DateTime?> completedAt,
+});
+typedef $$PlaySessionsTableUpdateCompanionBuilder = PlaySessionsCompanion Function({
+  Value<int> id,
+  Value<String> kind,
+  Value<String?> category,
+  Value<String?> challengeCode,
+  Value<String> bankVersion,
+  Value<int> scoringVersion,
+  Value<String> puzzleIds,
+  Value<int> currentIndex,
+  Value<int> currentElapsedMs,
+  Value<String> status,
+  Value<int?> totalScore,
+  Value<DateTime> startedAt,
+  Value<DateTime?> completedAt,
+});
+
+final class $$PlaySessionsTableReferences
+    extends BaseReferences<_$AppDatabase, $PlaySessionsTable, PlaySessionRow> {
+  $$PlaySessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$PlayResultsTable, List<PlayResultRow>> _playResultsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.playResults,
+    aliasName: 'play_sessions__id__play_results__session_id',
+  );
+
+  $$PlayResultsTableProcessedTableManager get playResultsRefs {
+    final manager = $$PlayResultsTableTableManager(
+      $_db,
+      $_db.playResults,
+    ).filter((f) => f.sessionId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_playResultsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$ChallengesTable, List<ChallengeRow>> _challengesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.challenges,
+    aliasName: 'play_sessions__id__challenges__session_id',
+  );
+
+  $$ChallengesTableProcessedTableManager get challengesRefs {
+    final manager = $$ChallengesTableTableManager(
+      $_db,
+      $_db.challenges,
+    ).filter((f) => f.sessionId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_challengesRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PlaySessionsTableFilterComposer extends Composer<_$AppDatabase, $PlaySessionsTable> {
+  $$PlaySessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get challengeCode =>
+      $composableBuilder(column: $table.challengeCode, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get bankVersion =>
+      $composableBuilder(column: $table.bankVersion, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get scoringVersion =>
+      $composableBuilder(column: $table.scoringVersion, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get puzzleIds =>
+      $composableBuilder(column: $table.puzzleIds, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get currentIndex =>
+      $composableBuilder(column: $table.currentIndex, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get currentElapsedMs => $composableBuilder(
+    column: $table.currentElapsedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get totalScore =>
+      $composableBuilder(column: $table.totalScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> playResultsRefs(
+    Expression<bool> Function($$PlayResultsTableFilterComposer f) f,
+  ) {
+    final $$PlayResultsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.playResults,
+      getReferencedColumn: (t) => t.sessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlayResultsTableFilterComposer(
+            $db: $db,
+            $table: $db.playResults,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> challengesRefs(Expression<bool> Function($$ChallengesTableFilterComposer f) f) {
+    final $$ChallengesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.challenges,
+      getReferencedColumn: (t) => t.sessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ChallengesTableFilterComposer(
+            $db: $db,
+            $table: $db.challenges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlaySessionsTableOrderingComposer extends Composer<_$AppDatabase, $PlaySessionsTable> {
+  $$PlaySessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get challengeCode => $composableBuilder(
+    column: $table.challengeCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bankVersion =>
+      $composableBuilder(column: $table.bankVersion, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get scoringVersion => $composableBuilder(
+    column: $table.scoringVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get puzzleIds =>
+      $composableBuilder(column: $table.puzzleIds, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get currentIndex =>
+      $composableBuilder(column: $table.currentIndex, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get currentElapsedMs => $composableBuilder(
+    column: $table.currentElapsedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get totalScore =>
+      $composableBuilder(column: $table.totalScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$PlaySessionsTableAnnotationComposer extends Composer<_$AppDatabase, $PlaySessionsTable> {
+  $$PlaySessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get challengeCode =>
+      $composableBuilder(column: $table.challengeCode, builder: (column) => column);
+
+  GeneratedColumn<String> get bankVersion =>
+      $composableBuilder(column: $table.bankVersion, builder: (column) => column);
+
+  GeneratedColumn<int> get scoringVersion =>
+      $composableBuilder(column: $table.scoringVersion, builder: (column) => column);
+
+  GeneratedColumn<String> get puzzleIds =>
+      $composableBuilder(column: $table.puzzleIds, builder: (column) => column);
+
+  GeneratedColumn<int> get currentIndex =>
+      $composableBuilder(column: $table.currentIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get currentElapsedMs =>
+      $composableBuilder(column: $table.currentElapsedMs, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get totalScore =>
+      $composableBuilder(column: $table.totalScore, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => column);
+
+  Expression<T> playResultsRefs<T extends Object>(
+    Expression<T> Function($$PlayResultsTableAnnotationComposer a) f,
+  ) {
+    final $$PlayResultsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.playResults,
+      getReferencedColumn: (t) => t.sessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlayResultsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.playResults,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> challengesRefs<T extends Object>(
+    Expression<T> Function($$ChallengesTableAnnotationComposer a) f,
+  ) {
+    final $$ChallengesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.challenges,
+      getReferencedColumn: (t) => t.sessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ChallengesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.challenges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlaySessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlaySessionsTable,
+          PlaySessionRow,
+          $$PlaySessionsTableFilterComposer,
+          $$PlaySessionsTableOrderingComposer,
+          $$PlaySessionsTableAnnotationComposer,
+          $$PlaySessionsTableCreateCompanionBuilder,
+          $$PlaySessionsTableUpdateCompanionBuilder,
+          (PlaySessionRow, $$PlaySessionsTableReferences),
+          PlaySessionRow,
+          PrefetchHooks Function({bool playResultsRefs, bool challengesRefs})
+        > {
+  $$PlaySessionsTableTableManager(_$AppDatabase db, $PlaySessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$PlaySessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlaySessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlaySessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> category = const Value.absent(),
+                Value<String?> challengeCode = const Value.absent(),
+                Value<String> bankVersion = const Value.absent(),
+                Value<int> scoringVersion = const Value.absent(),
+                Value<String> puzzleIds = const Value.absent(),
+                Value<int> currentIndex = const Value.absent(),
+                Value<int> currentElapsedMs = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int?> totalScore = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+              }) => PlaySessionsCompanion(
+                id: id,
+                kind: kind,
+                category: category,
+                challengeCode: challengeCode,
+                bankVersion: bankVersion,
+                scoringVersion: scoringVersion,
+                puzzleIds: puzzleIds,
+                currentIndex: currentIndex,
+                currentElapsedMs: currentElapsedMs,
+                status: status,
+                totalScore: totalScore,
+                startedAt: startedAt,
+                completedAt: completedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kind,
+                Value<String?> category = const Value.absent(),
+                Value<String?> challengeCode = const Value.absent(),
+                required String bankVersion,
+                required int scoringVersion,
+                required String puzzleIds,
+                Value<int> currentIndex = const Value.absent(),
+                Value<int> currentElapsedMs = const Value.absent(),
+                required String status,
+                Value<int?> totalScore = const Value.absent(),
+                required DateTime startedAt,
+                Value<DateTime?> completedAt = const Value.absent(),
+              }) => PlaySessionsCompanion.insert(
+                id: id,
+                kind: kind,
+                category: category,
+                challengeCode: challengeCode,
+                bankVersion: bankVersion,
+                scoringVersion: scoringVersion,
+                puzzleIds: puzzleIds,
+                currentIndex: currentIndex,
+                currentElapsedMs: currentElapsedMs,
+                status: status,
+                totalScore: totalScore,
+                startedAt: startedAt,
+                completedAt: completedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlaySessionsTable, PlaySessionRow>(table),
+                  $$PlaySessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({playResultsRefs = false, challengesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (playResultsRefs) db.playResults,
+                if (challengesRefs) db.challenges,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (playResultsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      PlaySessionRow,
+                      $PlaySessionsTable,
+                      PlayResultRow,
+                      $PlayResultsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$PlaySessionsTableReferences._playResultsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlaySessionsTableReferences(db, table, p0).playResultsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'session_id',
+                      typedResults: items,
+                    ),
+                  if (challengesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      PlaySessionRow,
+                      $PlaySessionsTable,
+                      ChallengeRow,
+                      $ChallengesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$PlaySessionsTableReferences._challengesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlaySessionsTableReferences(db, table, p0).challengesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'session_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlaySessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlaySessionsTable,
+      PlaySessionRow,
+      $$PlaySessionsTableFilterComposer,
+      $$PlaySessionsTableOrderingComposer,
+      $$PlaySessionsTableAnnotationComposer,
+      $$PlaySessionsTableCreateCompanionBuilder,
+      $$PlaySessionsTableUpdateCompanionBuilder,
+      (PlaySessionRow, $$PlaySessionsTableReferences),
+      PlaySessionRow,
+      PrefetchHooks Function({bool playResultsRefs, bool challengesRefs})
+    >;
+typedef $$PlayResultsTableCreateCompanionBuilder = PlayResultsCompanion Function({
+  required int sessionId,
+  required int position,
+  required String puzzleId,
+  required String category,
+  required int cNum,
+  required int cDen,
+  required int timeMs,
+  required bool timedOut,
+  required int baseScore,
+  required int speedScore,
+  Value<bool> hintUsed,
+  Value<bool> retried,
+  required bool firstTryCorrect,
+  Value<String?> answerJson,
+  required String dayKey,
+  required DateTime answeredAt,
+  Value<int> rowid,
+});
+typedef $$PlayResultsTableUpdateCompanionBuilder = PlayResultsCompanion Function({
+  Value<int> sessionId,
+  Value<int> position,
+  Value<String> puzzleId,
+  Value<String> category,
+  Value<int> cNum,
+  Value<int> cDen,
+  Value<int> timeMs,
+  Value<bool> timedOut,
+  Value<int> baseScore,
+  Value<int> speedScore,
+  Value<bool> hintUsed,
+  Value<bool> retried,
+  Value<bool> firstTryCorrect,
+  Value<String?> answerJson,
+  Value<String> dayKey,
+  Value<DateTime> answeredAt,
+  Value<int> rowid,
+});
+
+final class $$PlayResultsTableReferences
+    extends BaseReferences<_$AppDatabase, $PlayResultsTable, PlayResultRow> {
+  $$PlayResultsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlaySessionsTable _sessionIdTable(_$AppDatabase db) =>
+      db.playSessions.createAlias('play_results__session_id__play_sessions__id');
+
+  $$PlaySessionsTableProcessedTableManager get sessionId {
+    final $_column = $_itemColumn<int>('session_id')!;
+
+    final manager = $$PlaySessionsTableTableManager(
+      $_db,
+      $_db.playSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PlayResultsTableFilterComposer extends Composer<_$AppDatabase, $PlayResultsTable> {
+  $$PlayResultsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get puzzleId =>
+      $composableBuilder(column: $table.puzzleId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get cNum =>
+      $composableBuilder(column: $table.cNum, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get cDen =>
+      $composableBuilder(column: $table.cDen, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get timeMs =>
+      $composableBuilder(column: $table.timeMs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get timedOut =>
+      $composableBuilder(column: $table.timedOut, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get baseScore =>
+      $composableBuilder(column: $table.baseScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get speedScore =>
+      $composableBuilder(column: $table.speedScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get hintUsed =>
+      $composableBuilder(column: $table.hintUsed, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get retried =>
+      $composableBuilder(column: $table.retried, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get firstTryCorrect => $composableBuilder(
+    column: $table.firstTryCorrect,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get answerJson =>
+      $composableBuilder(column: $table.answerJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dayKey =>
+      $composableBuilder(column: $table.dayKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get answeredAt =>
+      $composableBuilder(column: $table.answeredAt, builder: (column) => ColumnFilters(column));
+
+  $$PlaySessionsTableFilterComposer get sessionId {
+    final $$PlaySessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayResultsTableOrderingComposer extends Composer<_$AppDatabase, $PlayResultsTable> {
+  $$PlayResultsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get puzzleId =>
+      $composableBuilder(column: $table.puzzleId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get cNum =>
+      $composableBuilder(column: $table.cNum, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get cDen =>
+      $composableBuilder(column: $table.cDen, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get timeMs =>
+      $composableBuilder(column: $table.timeMs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get timedOut =>
+      $composableBuilder(column: $table.timedOut, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get baseScore =>
+      $composableBuilder(column: $table.baseScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get speedScore =>
+      $composableBuilder(column: $table.speedScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get hintUsed =>
+      $composableBuilder(column: $table.hintUsed, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get retried =>
+      $composableBuilder(column: $table.retried, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get firstTryCorrect => $composableBuilder(
+    column: $table.firstTryCorrect,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get answerJson =>
+      $composableBuilder(column: $table.answerJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dayKey =>
+      $composableBuilder(column: $table.dayKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get answeredAt =>
+      $composableBuilder(column: $table.answeredAt, builder: (column) => ColumnOrderings(column));
+
+  $$PlaySessionsTableOrderingComposer get sessionId {
+    final $$PlaySessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayResultsTableAnnotationComposer extends Composer<_$AppDatabase, $PlayResultsTable> {
+  $$PlayResultsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get puzzleId =>
+      $composableBuilder(column: $table.puzzleId, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<int> get cNum =>
+      $composableBuilder(column: $table.cNum, builder: (column) => column);
+
+  GeneratedColumn<int> get cDen =>
+      $composableBuilder(column: $table.cDen, builder: (column) => column);
+
+  GeneratedColumn<int> get timeMs =>
+      $composableBuilder(column: $table.timeMs, builder: (column) => column);
+
+  GeneratedColumn<bool> get timedOut =>
+      $composableBuilder(column: $table.timedOut, builder: (column) => column);
+
+  GeneratedColumn<int> get baseScore =>
+      $composableBuilder(column: $table.baseScore, builder: (column) => column);
+
+  GeneratedColumn<int> get speedScore =>
+      $composableBuilder(column: $table.speedScore, builder: (column) => column);
+
+  GeneratedColumn<bool> get hintUsed =>
+      $composableBuilder(column: $table.hintUsed, builder: (column) => column);
+
+  GeneratedColumn<bool> get retried =>
+      $composableBuilder(column: $table.retried, builder: (column) => column);
+
+  GeneratedColumn<bool> get firstTryCorrect =>
+      $composableBuilder(column: $table.firstTryCorrect, builder: (column) => column);
+
+  GeneratedColumn<String> get answerJson =>
+      $composableBuilder(column: $table.answerJson, builder: (column) => column);
+
+  GeneratedColumn<String> get dayKey =>
+      $composableBuilder(column: $table.dayKey, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get answeredAt =>
+      $composableBuilder(column: $table.answeredAt, builder: (column) => column);
+
+  $$PlaySessionsTableAnnotationComposer get sessionId {
+    final $$PlaySessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayResultsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlayResultsTable,
+          PlayResultRow,
+          $$PlayResultsTableFilterComposer,
+          $$PlayResultsTableOrderingComposer,
+          $$PlayResultsTableAnnotationComposer,
+          $$PlayResultsTableCreateCompanionBuilder,
+          $$PlayResultsTableUpdateCompanionBuilder,
+          (PlayResultRow, $$PlayResultsTableReferences),
+          PlayResultRow,
+          PrefetchHooks Function({bool sessionId})
+        > {
+  $$PlayResultsTableTableManager(_$AppDatabase db, $PlayResultsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$PlayResultsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlayResultsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlayResultsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> sessionId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> puzzleId = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<int> cNum = const Value.absent(),
+                Value<int> cDen = const Value.absent(),
+                Value<int> timeMs = const Value.absent(),
+                Value<bool> timedOut = const Value.absent(),
+                Value<int> baseScore = const Value.absent(),
+                Value<int> speedScore = const Value.absent(),
+                Value<bool> hintUsed = const Value.absent(),
+                Value<bool> retried = const Value.absent(),
+                Value<bool> firstTryCorrect = const Value.absent(),
+                Value<String?> answerJson = const Value.absent(),
+                Value<String> dayKey = const Value.absent(),
+                Value<DateTime> answeredAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlayResultsCompanion(
+                sessionId: sessionId,
+                position: position,
+                puzzleId: puzzleId,
+                category: category,
+                cNum: cNum,
+                cDen: cDen,
+                timeMs: timeMs,
+                timedOut: timedOut,
+                baseScore: baseScore,
+                speedScore: speedScore,
+                hintUsed: hintUsed,
+                retried: retried,
+                firstTryCorrect: firstTryCorrect,
+                answerJson: answerJson,
+                dayKey: dayKey,
+                answeredAt: answeredAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int sessionId,
+                required int position,
+                required String puzzleId,
+                required String category,
+                required int cNum,
+                required int cDen,
+                required int timeMs,
+                required bool timedOut,
+                required int baseScore,
+                required int speedScore,
+                Value<bool> hintUsed = const Value.absent(),
+                Value<bool> retried = const Value.absent(),
+                required bool firstTryCorrect,
+                Value<String?> answerJson = const Value.absent(),
+                required String dayKey,
+                required DateTime answeredAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PlayResultsCompanion.insert(
+                sessionId: sessionId,
+                position: position,
+                puzzleId: puzzleId,
+                category: category,
+                cNum: cNum,
+                cDen: cDen,
+                timeMs: timeMs,
+                timedOut: timedOut,
+                baseScore: baseScore,
+                speedScore: speedScore,
+                hintUsed: hintUsed,
+                retried: retried,
+                firstTryCorrect: firstTryCorrect,
+                answerJson: answerJson,
+                dayKey: dayKey,
+                answeredAt: answeredAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlayResultsTable, PlayResultRow>(table),
+                  $$PlayResultsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({sessionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (sessionId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.sessionId,
+                        referencedTable: $$PlayResultsTableReferences._sessionIdTable(db),
+                        referencedColumn: $$PlayResultsTableReferences._sessionIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlayResultsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlayResultsTable,
+      PlayResultRow,
+      $$PlayResultsTableFilterComposer,
+      $$PlayResultsTableOrderingComposer,
+      $$PlayResultsTableAnnotationComposer,
+      $$PlayResultsTableCreateCompanionBuilder,
+      $$PlayResultsTableUpdateCompanionBuilder,
+      (PlayResultRow, $$PlayResultsTableReferences),
+      PlayResultRow,
+      PrefetchHooks Function({bool sessionId})
+    >;
+typedef $$ChallengesTableCreateCompanionBuilder = ChallengesCompanion Function({
+  required String code,
+  required String role,
+  required int bankMajor,
+  required int seed,
+  Value<int?> claimedScore,
+  Value<int?> sessionId,
+  required DateTime createdAt,
+  Value<DateTime?> sharedAt,
+  Value<int> rowid,
+});
+typedef $$ChallengesTableUpdateCompanionBuilder = ChallengesCompanion Function({
+  Value<String> code,
+  Value<String> role,
+  Value<int> bankMajor,
+  Value<int> seed,
+  Value<int?> claimedScore,
+  Value<int?> sessionId,
+  Value<DateTime> createdAt,
+  Value<DateTime?> sharedAt,
+  Value<int> rowid,
+});
+
+final class $$ChallengesTableReferences
+    extends BaseReferences<_$AppDatabase, $ChallengesTable, ChallengeRow> {
+  $$ChallengesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlaySessionsTable _sessionIdTable(_$AppDatabase db) =>
+      db.playSessions.createAlias('challenges__session_id__play_sessions__id');
+
+  $$PlaySessionsTableProcessedTableManager? get sessionId {
+    final $_column = $_itemColumn<int>('session_id');
+    if ($_column == null) return null;
+    final manager = $$PlaySessionsTableTableManager(
+      $_db,
+      $_db.playSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$ChallengesTableFilterComposer extends Composer<_$AppDatabase, $ChallengesTable> {
+  $$ChallengesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get bankMajor =>
+      $composableBuilder(column: $table.bankMajor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get seed =>
+      $composableBuilder(column: $table.seed, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get claimedScore =>
+      $composableBuilder(column: $table.claimedScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => ColumnFilters(column));
+
+  $$PlaySessionsTableFilterComposer get sessionId {
+    final $$PlaySessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChallengesTableOrderingComposer extends Composer<_$AppDatabase, $ChallengesTable> {
+  $$ChallengesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get bankMajor =>
+      $composableBuilder(column: $table.bankMajor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get seed =>
+      $composableBuilder(column: $table.seed, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get claimedScore =>
+      $composableBuilder(column: $table.claimedScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => ColumnOrderings(column));
+
+  $$PlaySessionsTableOrderingComposer get sessionId {
+    final $$PlaySessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChallengesTableAnnotationComposer extends Composer<_$AppDatabase, $ChallengesTable> {
+  $$ChallengesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<int> get bankMajor =>
+      $composableBuilder(column: $table.bankMajor, builder: (column) => column);
+
+  GeneratedColumn<int> get seed =>
+      $composableBuilder(column: $table.seed, builder: (column) => column);
+
+  GeneratedColumn<int> get claimedScore =>
+      $composableBuilder(column: $table.claimedScore, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => column);
+
+  $$PlaySessionsTableAnnotationComposer get sessionId {
+    final $$PlaySessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.playSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlaySessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.playSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ChallengesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ChallengesTable,
+          ChallengeRow,
+          $$ChallengesTableFilterComposer,
+          $$ChallengesTableOrderingComposer,
+          $$ChallengesTableAnnotationComposer,
+          $$ChallengesTableCreateCompanionBuilder,
+          $$ChallengesTableUpdateCompanionBuilder,
+          (ChallengeRow, $$ChallengesTableReferences),
+          ChallengeRow,
+          PrefetchHooks Function({bool sessionId})
+        > {
+  $$ChallengesTableTableManager(_$AppDatabase db, $ChallengesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$ChallengesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$ChallengesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChallengesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> code = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<int> bankMajor = const Value.absent(),
+                Value<int> seed = const Value.absent(),
+                Value<int?> claimedScore = const Value.absent(),
+                Value<int?> sessionId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> sharedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChallengesCompanion(
+                code: code,
+                role: role,
+                bankMajor: bankMajor,
+                seed: seed,
+                claimedScore: claimedScore,
+                sessionId: sessionId,
+                createdAt: createdAt,
+                sharedAt: sharedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String code,
+                required String role,
+                required int bankMajor,
+                required int seed,
+                Value<int?> claimedScore = const Value.absent(),
+                Value<int?> sessionId = const Value.absent(),
+                required DateTime createdAt,
+                Value<DateTime?> sharedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChallengesCompanion.insert(
+                code: code,
+                role: role,
+                bankMajor: bankMajor,
+                seed: seed,
+                claimedScore: claimedScore,
+                sessionId: sessionId,
+                createdAt: createdAt,
+                sharedAt: sharedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChallengesTable, ChallengeRow>(table),
+                  $$ChallengesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({sessionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (sessionId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.sessionId,
+                        referencedTable: $$ChallengesTableReferences._sessionIdTable(db),
+                        referencedColumn: $$ChallengesTableReferences._sessionIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ChallengesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ChallengesTable,
+      ChallengeRow,
+      $$ChallengesTableFilterComposer,
+      $$ChallengesTableOrderingComposer,
+      $$ChallengesTableAnnotationComposer,
+      $$ChallengesTableCreateCompanionBuilder,
+      $$ChallengesTableUpdateCompanionBuilder,
+      (ChallengeRow, $$ChallengesTableReferences),
+      ChallengeRow,
+      PrefetchHooks Function({bool sessionId})
+    >;
+typedef $$AchievementsTableCreateCompanionBuilder = AchievementsCompanion Function({
+  required String id,
+  required DateTime unlockedAt,
+  Value<DateTime?> syncedAt,
+  Value<int> rowid,
+});
+typedef $$AchievementsTableUpdateCompanionBuilder = AchievementsCompanion Function({
+  Value<String> id,
+  Value<DateTime> unlockedAt,
+  Value<DateTime?> syncedAt,
+  Value<int> rowid,
+});
+
+class $$AchievementsTableFilterComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$AchievementsTableOrderingComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AchievementsTableAnnotationComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => column);
+}
+
+class $$AchievementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AchievementsTable,
+          AchievementRow,
+          $$AchievementsTableFilterComposer,
+          $$AchievementsTableOrderingComposer,
+          $$AchievementsTableAnnotationComposer,
+          $$AchievementsTableCreateCompanionBuilder,
+          $$AchievementsTableUpdateCompanionBuilder,
+          (AchievementRow, BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow>),
+          AchievementRow,
+          PrefetchHooks Function()
+        > {
+  $$AchievementsTableTableManager(_$AppDatabase db, $AchievementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$AchievementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AchievementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AchievementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> unlockedAt = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion(
+                id: id,
+                unlockedAt: unlockedAt,
+                syncedAt: syncedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime unlockedAt,
+                Value<DateTime?> syncedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion.insert(
+                id: id,
+                unlockedAt: unlockedAt,
+                syncedAt: syncedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AchievementsTable, AchievementRow>(table),
+                  BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AchievementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AchievementsTable,
+      AchievementRow,
+      $$AchievementsTableFilterComposer,
+      $$AchievementsTableOrderingComposer,
+      $$AchievementsTableAnnotationComposer,
+      $$AchievementsTableCreateCompanionBuilder,
+      $$AchievementsTableUpdateCompanionBuilder,
+      (AchievementRow, BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow>),
+      AchievementRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2067,4 +5727,12 @@ class $AppDatabaseManager {
       $$DailySessionsTableTableManager(_db, _db.dailySessions);
   $$PuzzleResultsTableTableManager get puzzleResults =>
       $$PuzzleResultsTableTableManager(_db, _db.puzzleResults);
+  $$PlaySessionsTableTableManager get playSessions =>
+      $$PlaySessionsTableTableManager(_db, _db.playSessions);
+  $$PlayResultsTableTableManager get playResults =>
+      $$PlayResultsTableTableManager(_db, _db.playResults);
+  $$ChallengesTableTableManager get challenges =>
+      $$ChallengesTableTableManager(_db, _db.challenges);
+  $$AchievementsTableTableManager get achievements =>
+      $$AchievementsTableTableManager(_db, _db.achievements);
 }
