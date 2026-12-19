@@ -1,0 +1,173 @@
+{
+  "formatVersion": 1,
+  "practiceBankVersion": "practice-1.0",
+  "practiceMajorVersion": 1,
+  "codes": [
+    {
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 0,
+      "checksum": 2,
+      "code": "20200002",
+      "display": "BB-2020-0002"
+    },
+    {
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 1,
+      "checksum": 1,
+      "code": "2020000H",
+      "display": "BB-2020-000H"
+    },
+    {
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 123456,
+      "checksum": 1,
+      "code": "2021W901",
+      "display": "BB-2021-W901"
+    },
+    {
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 4194303,
+      "checksum": 8,
+      "code": "203ZZZZR",
+      "display": "BB-203Z-ZZZR"
+    },
+    {
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 2097152,
+      "checksum": 5,
+      "code": "20300005",
+      "display": "BB-2030-0005"
+    },
+    {
+      "version": 1,
+      "bankMajor": 2,
+      "seed": 42,
+      "checksum": 4,
+      "code": "204000N4",
+      "display": "BB-2040-00N4"
+    },
+    {
+      "version": 1,
+      "bankMajor": 1023,
+      "seed": 4194303,
+      "checksum": 9,
+      "code": "3ZZZZZZS",
+      "display": "BB-3ZZZ-ZZZS"
+    },
+    {
+      "version": 1,
+      "bankMajor": 7,
+      "seed": 987654,
+      "checksum": 1,
+      "code": "20EF2831",
+      "display": "BB-20EF-2831"
+    }
+  ],
+  "parse": [
+    {
+      "input": "BB-2021-W901",
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": "2021w901",
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": " bb 2021 W901 ",
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": "2O2IW9OI",
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": "",
+      "error": "empty"
+    },
+    {
+      "input": "BB-1234",
+      "error": "wrongLength"
+    },
+    {
+      "input": "2021W9010",
+      "error": "wrongLength"
+    },
+    {
+      "input": "2021W90U",
+      "error": "invalidCharacter"
+    },
+    {
+      "input": "2022W901",
+      "error": "checksum"
+    },
+    {
+      "input": "4020002T",
+      "error": "unsupportedVersion"
+    }
+  ],
+  "selection": [
+    {
+      "code": "20200002",
+      "puzzleIds": [
+        "pmem-000009",
+        "pnum-000037",
+        "podd-000046",
+        "plog-000029",
+        "prea-000007"
+      ]
+    },
+    {
+      "code": "2020000H",
+      "puzzleIds": [
+        "pmem-000050",
+        "pnum-000035",
+        "podd-000045",
+        "plog-000037",
+        "prea-000032"
+      ]
+    },
+    {
+      "code": "2021W901",
+      "puzzleIds": [
+        "pmem-000026",
+        "pnum-000044",
+        "podd-000024",
+        "plog-000016",
+        "prea-000026"
+      ]
+    },
+    {
+      "code": "203ZZZZR",
+      "puzzleIds": [
+        "pmem-000037",
+        "pnum-000054",
+        "podd-000043",
+        "plog-000048",
+        "prea-000045"
+      ]
+    },
+    {
+      "code": "20300005",
+      "puzzleIds": [
+        "pmem-000004",
+        "pnum-000015",
+        "podd-000030",
+        "plog-000060",
+        "prea-000024"
+      ]
+    }
+  ]
+}

@@ -103,6 +103,106 @@ def select(bank, date):
     return ids
 
 
+# --- Offline friend challenges (GDD §8.1) ---------------------------------
+CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+
+def crc4(data36):
+    """CRC-4, polynomial x^4 + x + 1, init 0, MSB first over 36 bits."""
+    reg = 0
+    for i in range(35, -1, -1):
+        bit = (data36 >> i) & 1
+        top = (reg >> 3) & 1
+        reg = (reg << 1) & 0xF
+        if top ^ bit:
+            reg ^= 0x3
+    return reg
+
+
+def encode_code(version, major, seed):
+    data = (version << 32) | (major << 22) | seed
+    payload = (data << 4) | crc4(data)
+    return "".join(CROCKFORD[(payload >> (35 - 5 * i)) & 31] for i in range(8))
+
+
+def decode_code(text):
+    """Returns (version, major, seed) or an error name, like the Dart parser."""
+    s = text.upper()
+    for ch in " -_\t\n":
+        s = s.replace(ch, "")
+    if not s:
+        return "empty"
+    if len(s) == 10 and s.startswith("BB"):
+        s = s[2:]
+    if len(s) != 8:
+        return "wrongLength"
+    v = 0
+    for ch in s:
+        ch = {"I": "1", "L": "1", "O": "0"}.get(ch, ch)
+        if ch not in CROCKFORD:
+            return "invalidCharacter"
+        v = v * 32 + CROCKFORD.index(ch)
+    data, check = v >> 4, v & 0xF
+    if crc4(data) != check:
+        return "checksum"
+    if data >> 32 != 1:
+        return "unsupportedVersion"
+    return (data >> 32, (data >> 22) & 0x3FF, data & 0x3FFFFF)
+
+
+def select_challenge(practice, major, seed):
+    rng = mulberry32(fnv1a32("bb-ch-v1|%d|%d" % (major, seed)))
+    ids = []
+    for cat in ORDER:
+        pool = sorted(
+            (p for p in practice["puzzles"]
+             if p["category"] == cat and p["pool"] == "practice" and p["status"] == "approved"
+             and p.get("sinceMajor", 1) <= major),
+            key=lambda p: p["id"],
+        )
+        ids.append(pool[next(rng) % len(pool)]["id"])
+    return ids
+
+
+def challenge_vectors():
+    with open(os.path.join(ROOT, "app/assets/puzzles/practice_v1.json")) as f:
+        practice = json.load(f)
+    triples = [(1, 1, 0), (1, 1, 1), (1, 1, 123456), (1, 1, 0x3FFFFF), (1, 1, 2097152),
+               (1, 2, 42), (1, 1023, 0x3FFFFF), (1, 7, 987654)]
+    codes = []
+    for version, major, seed in triples:
+        c = encode_code(version, major, seed)
+        codes.append({"version": version, "bankMajor": major, "seed": seed,
+                      "checksum": crc4((version << 32) | (major << 22) | seed),
+                      "code": c, "display": "BB-%s-%s" % (c[:4], c[4:])})
+    good = codes[2]["code"]
+    flipped = good[:3] + CROCKFORD[(CROCKFORD.index(good[3]) + 1) % 32] + good[4:]
+    v2 = encode_code(2, 1, 5)
+    parse_inputs = [
+        "BB-%s-%s" % (good[:4], good[4:]), good.lower(), " bb %s %s " % (good[:4], good[4:]),
+        good.replace("1", "I").replace("0", "O"), "", "BB-1234", good + "0",
+        good[:7] + "U", flipped, v2,
+    ]
+    parse = []
+    for text in parse_inputs:
+        r = decode_code(text)
+        if isinstance(r, str):
+            parse.append({"input": text, "error": r})
+        else:
+            parse.append({"input": text, "bankMajor": r[1], "seed": r[2],
+                          "code": encode_code(*r)})
+    selection = [{"code": c["code"], "puzzleIds": select_challenge(practice, 1, c["seed"])}
+                 for c in codes if c["bankMajor"] == 1]
+    return {
+        "formatVersion": 1,
+        "practiceBankVersion": practice["bankVersion"],
+        "practiceMajorVersion": practice.get("majorVersion", 1),
+        "codes": codes,
+        "parse": parse,
+        "selection": selection,
+    }
+
+
 def main():
     hashing = {
         "fnv1a32": [{"input": s, "hash": fnv1a32(s)} for s in
@@ -143,7 +243,8 @@ def main():
                   for k in dates],
     }
     for name, data in [("hashing_v1.json", hashing), ("scoring_v1.json", {"scoringVersion": 1, "cases": scoring}),
-                       ("daily_selection_v1.json", selection)]:
+                       ("daily_selection_v1.json", selection),
+                       ("challenge_codes_v1.json", challenge_vectors())]:
         with open(os.path.join(ROOT, "shared-test-vectors", name), "w") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
             f.write("\n")
