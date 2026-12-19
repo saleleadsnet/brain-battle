@@ -1,0 +1,26 @@
+# Flutter/Dart
+.dart_tool/
+build/
+.flutter-plugins*
+.packages
+*.iml
+.idea/
+.vscode/
+# Android
+**/android/local.properties
+**/android/key.properties
+*.jks
+*.keystore
+# Config with real IDs/keys
+config/*.json
+!config/example.json
+# Firebase
+**/functions/node_modules/
+**/functions/lib/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+service-account*.json
+# OS
+.DS_Store
