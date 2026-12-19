@@ -325,4 +325,38 @@ void main() {
       expect(find.text('No practice yet.'), findsOneWidget);
     });
   });
+
+  testWidgets('the app going to the background pauses Daily and Practice puzzles', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await tapKey(tester, 'play');
+      await settle(tester);
+      await tapKey(tester, 'start');
+      await settle(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await settle(tester);
+      expect(find.text('Paused'), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester);
+      await tapKey(tester, 'resume');
+      await settle(tester);
+      expect(find.text('Paused'), findsNothing);
+
+      await h.kill(tester);
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'practice-number_logic');
+      await settle(tester);
+      await tapKey(tester, 'start');
+      await settle(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await settle(tester);
+      expect(find.text('Paused'), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester);
+    });
+  });
 }
