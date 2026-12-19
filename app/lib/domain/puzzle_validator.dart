@@ -40,6 +40,7 @@ class PuzzleValidator {
     final issues = <ValidationIssue>[];
     final seen = <String>{};
     final contentOwner = <String, String>{};
+    final tilesOwner = <String, String>{};
     for (final p in bank.puzzles) {
       if (!seen.add(p.id)) {
         issues.add(ValidationIssue(p.id, 'duplicate id'));
@@ -56,6 +57,16 @@ class PuzzleValidator {
       }
       if (p.sinceMajor < 1 || p.sinceMajor > bank.majorVersion) {
         issues.add(ValidationIssue(p.id, 'sinceMajor must be 1–${bank.majorVersion}'));
+      }
+      // Daily only: the same odd-one-out tiles with the odd tile moved look
+      // like a repeat to players. (Practice has known near-repeats among its
+      // rotation items; see PHASE2_REPORT.md, so the rule is not applied there.)
+      final tiles = requiredPool == PuzzlePool.daily ? oddOneOutTilesKey(p) : null;
+      if (tiles != null) {
+        final twin = tilesOwner.putIfAbsent(tiles, () => p.id);
+        if (twin != p.id) {
+          issues.add(ValidationIssue(p.id, 'same tiles as $twin (only the odd tile moved)'));
+        }
       }
     }
     for (final category in PuzzleCategory.values) {
@@ -84,6 +95,18 @@ class PuzzleValidator {
       }
     }
     return issues;
+  }
+
+  /// For an odd-one-out puzzle: its grid size, the common tile and the odd
+  /// tile, ignoring where the odd tile sits. Null for other puzzles or a grid
+  /// without exactly one odd tile.
+  static String? oddOneOutTilesKey(Puzzle p) {
+    final c = p.content;
+    if (c is! OddOneOutContent) return null;
+    final odd = c.computeOddIndex();
+    if (odd == null) return null;
+    final common = c.cells[odd == 0 ? 1 : 0];
+    return jsonEncode([c.size, common.toJson(), c.cells[odd].toJson()]);
   }
 
   /// What makes two puzzles "the same" for players: category, prompt,

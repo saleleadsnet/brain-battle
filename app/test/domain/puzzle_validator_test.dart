@@ -86,6 +86,42 @@ void main() {
     expect(issues.where((i) => i.puzzleId == 'mem-000003'), isEmpty);
   });
 
+  test('Daily: the same odd-one-out tiles with the odd tile moved fail', () {
+    List<Map<String, Object?>> grid(int odd, String oddShape) => [
+      for (var i = 0; i < 9; i++)
+        {'shape': i == odd ? oddShape : 'circle', 'rotation': 0, 'fill': 'solid', 'count': 1},
+    ];
+    Map<String, Object?> puzzle(String id, int odd, String shape, String pool) => {
+      ...oddJson(cells: grid(odd, shape), accepted: ['$odd']),
+      'id': id,
+      'pool': pool,
+    };
+    PuzzleBank bank(String pool) => PuzzleBank.fromJson({
+      'schemaVersion': 1,
+      'bankVersion': 't',
+      'puzzles': [
+        puzzle('odd-000001', 4, 'star', pool),
+        puzzle('odd-000002', 7, 'star', pool), // same tiles, odd tile moved
+        puzzle('odd-000003', 2, 'heart', pool), // different odd tile: fine
+      ],
+    });
+    final daily = v.validateBank(bank('daily')).map((i) => (i.puzzleId, i.message)).toList();
+    expect(daily, contains(('odd-000002', 'same tiles as odd-000001 (only the odd tile moved)')));
+    expect(daily.where((i) => i.$1 == 'odd-000003'), isEmpty);
+    // Not applied to the Practice bank (documented near-repeats there).
+    final practice = v.validateBank(bank('practice'), requiredPool: PuzzlePool.practice);
+    expect(practice.where((i) => i.message.startsWith('same tiles')), isEmpty);
+  });
+
+  test('the shipped Daily bank has no odd-one-out near-repeats', () {
+    final keys = <String>{};
+    for (final p in loadBundledBank().puzzles) {
+      final k = PuzzleValidator.oddOneOutTilesKey(p);
+      if (k != null) expect(keys.add(k), isTrue, reason: p.id);
+    }
+    expect(keys, hasLength(30));
+  });
+
   test('valid fixtures pass', () {
     expect(issuesFor(mcqJson()), isEmpty);
     expect(issuesFor(oddJson()), isEmpty);

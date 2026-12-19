@@ -207,6 +207,16 @@ const _memoryGridOverrides = <String, List<int>>{
   'mem-000008': [0, 5, 7],
 };
 
+/// Faiz's puzzle decisions (Phase 2 final review): these sequences asked for
+/// the 1st symbol, which is easier than their label. They now ask a middle
+/// position. The draw is unchanged, so no other item moves; each bumps `rev`.
+const _memoryAskOverrides = <String, int>{
+  'mem-000014': 3,
+  'mem-000017': 4,
+  'mem-000022': 3,
+  'mem-000029': 4,
+};
+
 List<Map<String, Object?>> _memory(_Pool g) {
   final rng = Mulberry32(g.seed('memory'));
   final result = <Map<String, Object?>>[];
@@ -218,7 +228,9 @@ List<Map<String, Object?>> _memory(_Pool g) {
       final length = 3 + d; // 4, 5, 6
       final pool = deterministicShuffle(_memorySymbols, rng.nextUint32());
       final items = pool.take(length).toList();
-      final ask = 1 + rng.nextInt(length);
+      final drawnAsk = 1 + rng.nextInt(length);
+      final askOverride = g.pool == 'daily' ? _memoryAskOverrides[id] : null;
+      final ask = askOverride ?? drawnAsk;
       final answer = items[ask - 1];
       final distractors = [
         ...items.where((s) => s != answer),
@@ -247,6 +259,7 @@ List<Map<String, Object?>> _memory(_Pool g) {
           explanation: 'The order was: ${items.map((s) => s.id).join(', ')}.',
           timeLimitMs: 30000,
           parMs: 8000,
+          rev: askOverride == null ? 1 : 2,
         ),
       );
       if (g.dedupe && !_seenContent.add(_key(result.last))) {
@@ -301,6 +314,16 @@ List<Map<String, Object?>> _memory(_Pool g) {
 }
 
 // ---------------------------------------------------------- Number Logic --
+
+/// Faiz's puzzle decisions (Phase 2 final review): difficulty labels only.
+/// The draw still uses the original difficulty, so the numbers (and every
+/// other item) stay the same; each bumps `rev`.
+const _numberDifficultyOverrides = <String, int>{
+  'num-000013': 1, // 2, 4, 8, 16: doubling is easy.
+  'num-000027': 1, // 7 ? 4 = 28: one times-table fact, like num-000009.
+  'num-000005': 2, // 9, 16, 25, 36: squares with larger numbers...
+  'num-000011': 1, // ...than 4, 9, 16, 25 (labels swapped).
+};
 
 List<Map<String, Object?>> _numberLogic(_Pool g) {
   final rng = Mulberry32(g.seed('number'));
@@ -444,6 +467,7 @@ List<Map<String, Object?>> _numberLogic(_Pool g) {
     }
     late List<String> options;
     late String accepted;
+    final labelOverride = g.pool == 'daily' ? _numberDifficultyOverrides[id] : null;
     if (operatorAnswer != null) {
       options = operatorOptions;
       accepted = operatorAnswer;
@@ -468,7 +492,7 @@ List<Map<String, Object?>> _numberLogic(_Pool g) {
         id: id,
         pool: g.pool,
         category: 'number_logic',
-        difficulty: d,
+        difficulty: labelOverride ?? d,
         prompt: prompt,
         content: {'type': type},
         answerFormat: 'mcq',
@@ -477,6 +501,7 @@ List<Map<String, Object?>> _numberLogic(_Pool g) {
         explanation: explanation,
         timeLimitMs: 45000,
         parMs: 10000,
+        rev: labelOverride == null ? 1 : 2,
       ),
     );
     if (g.dedupe && !_seenContent.add(_key(result.last))) {
@@ -506,6 +531,26 @@ int? _apply(int x, int y, String op) => switch (op) {
 };
 
 // ----------------------------------------------------------- Odd One Out --
+
+/// Faiz's puzzle decisions (Phase 2 final review): odd-000010 repeated
+/// odd-000004 (a circle among arrows) and odd-000020 repeated odd-000016
+/// (3 plus signs among 2s), only with the odd tile elsewhere. They get new
+/// tiles of the same kind and difficulty. Applied after the draw so no other
+/// item moves; each bumps `rev`.
+const _oddOverrides = <String, (ShapeSpec, ShapeSpec, int, String)>{
+  'odd-000010': (
+    ShapeSpec(kind: ShapeKind.hexagon),
+    ShapeSpec(kind: ShapeKind.heart),
+    6,
+    'is a heart; the others are hexagons',
+  ),
+  'odd-000020': (
+    ShapeSpec(kind: ShapeKind.heart, count: 3),
+    ShapeSpec(kind: ShapeKind.heart, count: 2),
+    5,
+    'has 2 shapes; the others have 3',
+  ),
+};
 
 List<Map<String, Object?>> _oddOneOut(_Pool g) {
   final rng = Mulberry32(g.seed('odd'));
@@ -550,7 +595,9 @@ List<Map<String, Object?>> _oddOneOut(_Pool g) {
         odd = ShapeSpec(kind: kind, rotation: oddRot);
         how = 'points ${_dir(oddRot)}; the others point ${_dir(baseRot)}';
     }
-    final oddIndex = rng.nextInt(size * size);
+    var oddIndex = rng.nextInt(size * size);
+    final override = g.pool == 'daily' ? _oddOverrides[id] : null;
+    if (override != null) (base, odd, oddIndex, how) = override;
     final cells = [for (var c = 0; c < size * size; c++) (c == oddIndex ? odd : base).toJson()];
     result.add(
       _record(
@@ -565,6 +612,7 @@ List<Map<String, Object?>> _oddOneOut(_Pool g) {
         explanation: 'Tile ${oddIndex + 1} $how.',
         timeLimitMs: 30000,
         parMs: 6000,
+        rev: override == null ? 1 : 2,
       ),
     );
     if (g.dedupe && !_seenContent.add(_key(result.last))) {
