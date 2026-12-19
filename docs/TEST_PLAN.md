@@ -63,3 +63,7 @@ Every puzzle reviewed by a human for: one unambiguous correct answer, clear word
 - All tests green; no skipped tests to get green.
 - Validator passes on the shipped bank.
 - Phase 5 release gate: no open critical crash, data-loss, security or scoring defects; crash-free rate in closed test ≥ 99.5% (hypothesis target).
+
+## Phase 2 additions (2026-12-19)
+Unit: challenge codes (vectors, round trip, single-bit errors, parsing), challenge selection (vectors, determinism, Practice-only, outdated bank, `sinceMajor`), Practice selection and XP cap, hints, achievements, progression (best streak, freezes, levels). Data: Phase 2 repositories, Practice/Daily isolation, v1 → v2 migration with `SchemaVerifier` and seeded Phase 1 data. Widget: Practice (hint, retry, resume), challenges (create, copy, enter, errors, unverified score), share (success, cancel, failure, save), result card PNG (light/dark), achievements/profile, background → pause. Every Practice puzzle is played through the UI like the Daily ones. Integration (device): Mixed Practice flow added to `integration_test/app_test.dart`.
+
