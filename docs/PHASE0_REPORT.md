@@ -12,10 +12,10 @@ Date: 2026-12-19 · Status: **Delivered, awaiting Faiz's approval.** Phase 1 has
 **What is missing**
 - Flutter SDK, Android SDK, Firebase CLI (installable in Phase 1/3).
 - No KVM in the container, so no Android emulator here. Device and integration testing needs Faiz's machine/phone.
-- The GitHub repo: creating `saleleadsnet/brain-battle` was refused (the Claude GitHub App lacks repo-creation permission).
+- The GitHub repo: Claude could not create it (GitHub App lacks repo-creation permission); Faiz created `saleleadsnet/brain-battle` and the docs were pushed on branch `phase-0-docs`.
 
 **Blockers**
-- None for Phase 0. For pushing to GitHub: Faiz creates an empty private repo `saleleadsnet/brain-battle` and gives the Claude GitHub App access.
+- None.
 
 **Notable current facts (verified 2026-12-19)**
 - Flutter stable 3.50.3 / Dart 3.14.3; bundled Material library deprecated in 3.50 → use `material_ui`.
@@ -35,13 +35,12 @@ See DECISIONS.md D-1 … D-17. Headline: offline-first Flutter app with pure-Dar
 - Converted the brief with `pandoc` to read it.
 - Queried pub.dev and npm registries for current package versions; read the Flutter release index for the current stable.
 - `gh api` repo creation (refused, see Blockers).
-- `git init` and a local commit of the docs.
+- `git init`, initial commit pushed to `main`, docs pushed to `phase-0-docs` with a PR.
 
 ## 4. Tests and results
 None. Phase 0 has no code, so no tests were run.
 
 ## 5. Known issues
-- GitHub repo not yet created (needs Faiz).
 - `google_sign_in` 7.2.0 was last published 2025-09; compatibility with Flutter 3.50 to be confirmed in Phase 3.
 - Firestore per-operation prices for the chosen region not yet confirmed (estimates in COST_AND_RELEASE_PLAN.md are assumption-based).
 - Reaction/Speed timing can only be bounded, not proven, server-side (accepted residual risk, ARCHITECTURE.md T3).
@@ -53,7 +52,7 @@ No services created, no spend. Phase 3 moves Firebase to Blaze (pay-as-you-go): 
 1. Read DECISIONS.md and answer or accept defaults for Q1–Q6 (Q1 package name and Q2 UTC reset matter most).
 2. Skim GDD.md §5 (scoring) and §8 (friend codes): these are the rules everything else is built on.
 3. Check ADMOB_PLAN.md §2–3 match how aggressive you want ads to be.
-4. Create the empty `saleleadsnet/brain-battle` repo so the docs can be pushed.
+4. Review and merge the Phase 0 PR.
 
 ## 8. Acceptance checklist
 - [x] Repository and environment inspected; findings reported
@@ -67,7 +66,7 @@ No services created, no spend. Phase 3 moves Firebase to Blaze (pay-as-you-go): 
 - [x] Test strategy for all levels
 - [x] Cost plan, Firebase controls, Play checklist, milestones
 - [x] Decisions, assumptions, open questions, deferred features
-- [ ] Docs pushed to GitHub (waiting on repo)
+- [x] Docs pushed to GitHub (PR open)
 - [ ] Faiz's approval
 
 ## 9. Handover note for a fresh chat
@@ -75,12 +74,12 @@ No services created, no spend. Phase 3 moves Firebase to Blaze (pay-as-you-go): 
 PROJECT: Brain Battle – Daily Mind Arena
 CURRENT PHASE: 0
 PHASE STATUS: Delivered – awaiting approval
-REPOSITORY / BRANCH: saleleadsnet/brain-battle (to be created by Faiz); docs also in project files /brain-battle/
-LATEST COMMIT: local only (Phase 0 docs)
+REPOSITORY / BRANCH: saleleadsnet/brain-battle, branch phase-0-docs (PR to main); docs also in project files /brain-battle/
+LATEST COMMIT: see phase-0-docs branch
 WHAT HAS BEEN COMPLETED: 9 Phase 0 docs + report
 FILES / MODULES CHANGED: README.md, .gitignore, docs/*.md
 TESTS RUN AND EXACT RESULTS: none (no code)
-KNOWN BUGS / BLOCKERS: repo creation needs Faiz; no emulator in cloud container
+KNOWN BUGS / BLOCKERS: no emulator in cloud container
 DECISIONS APPROVED: none yet (D-1..D-17 proposed)
 OPEN QUESTIONS: DECISIONS.md Q1–Q6
 NEXT AUTHORIZED TASK: none until Faiz approves Phase 0; then Phase 1 (Flutter foundation + offline Daily 5)

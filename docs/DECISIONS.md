@@ -32,7 +32,7 @@ Each decision is "proposed" until Faiz approves Phase 0; approval of Phase 0 app
 - A4. English (en) only at launch; spelling uses neutral/US English and avoids region-specific idioms and units.
 - A5. KPI targets in PRD §6 are hypotheses.
 - A6. Faiz (or someone Faiz chooses) reviews puzzle content; Claude can draft puzzles for review.
-- A7. The GitHub repo is `saleleadsnet/brain-battle` (private), pending creation by Faiz because the GitHub App could not create it.
+- A7. The GitHub repo is `saleleadsnet/brain-battle` (private), created by Faiz on 2026-12-19.
 
 ## Open questions
 Not blocking Phase 0. Q1 must be answered before Phase 1 ends; others by the phase noted.
