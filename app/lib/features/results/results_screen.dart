@@ -46,7 +46,7 @@ final resultsProvider = FutureProvider.autoDispose.family<ResultsData, String>((
     summary: DailySummary(session.outcomes),
     streakNow: withDay,
     streakBefore: withoutDay,
-    brainScore: computeBrainScore(scores),
+    brainScore: computeBrainScore(scores, upTo: today),
   );
 });
 

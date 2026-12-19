@@ -59,8 +59,15 @@ class BrainScore {
   final bool provisional;
 }
 
-/// [scoresByDay] maps completed day keys to Daily 5 scores.
-BrainScore computeBrainScore(Map<String, int> scoresByDay) {
+/// [scoresByDay] maps completed day keys to Daily 5 scores. With [upTo],
+/// days after it (device clock moved back) are ignored, like the streak.
+BrainScore computeBrainScore(Map<String, int> scoresByDay, {String? upTo}) {
+  if (upTo != null) {
+    scoresByDay = {
+      for (final e in scoresByDay.entries)
+        if (e.key.compareTo(upTo) <= 0) e.key: e.value,
+    };
+  }
   if (scoresByDay.isEmpty) return const BrainScore(value: null, provisional: true);
   final keys = scoresByDay.keys.toList()..sort();
   final last = keys.reversed.take(7).map((k) => scoresByDay[k]!).toList();

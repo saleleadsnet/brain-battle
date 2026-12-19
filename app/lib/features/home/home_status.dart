@@ -50,6 +50,6 @@ final homeStatusProvider = FutureProvider.autoDispose<HomeStatus>((ref) async {
     nextIndex: session?.currentIndex ?? 0,
     todayScore: session?.totalScore,
     streak: computeStreak(scores.keys, key),
-    brainScore: computeBrainScore(scores),
+    brainScore: computeBrainScore(scores, upTo: key),
   );
 });

@@ -65,6 +65,15 @@ void main() {
       final b = computeBrainScore(scores);
       expect((b.value, b.provisional), (700, false));
     });
+
+    test('ignores days after today (clock moved back)', () {
+      final b = computeBrainScore({
+        '2027-01-01': 600,
+        '2027-01-02': 700,
+        '2027-01-09': 100,
+      }, upTo: '2027-01-02');
+      expect((b.value, b.provisional), (650, true));
+    });
   });
 
   test('clock-behind guard', () {
