@@ -1,0 +1,450 @@
+{
+  "note": "Hand-written Logical Reasoning items (GDD §2). Edit here, then run tool/generate_bank.dart. Status stays 'approved' only after human review.",
+  "items": [
+    {
+      "id": "log-000001",
+      "difficulty": 1,
+      "prompt": "Anna is taller than Ben. Ben is taller than Cara. Who is the shortest?",
+      "options": [
+        "Anna",
+        "Ben",
+        "Cara"
+      ],
+      "accepted": [
+        "Cara"
+      ],
+      "explanation": "Anna > Ben > Cara, so Cara is the shortest."
+    },
+    {
+      "id": "log-000002",
+      "difficulty": 1,
+      "prompt": "All blims are plons. Tok is a blim. Which statement must be true?",
+      "options": [
+        "Tok is a plon",
+        "Tok is not a plon",
+        "All plons are blims",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Tok is a plon"
+      ],
+      "explanation": "Every blim is a plon, and Tok is a blim, so Tok is a plon."
+    },
+    {
+      "id": "log-000003",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: apple, banana, carrot, cherry?",
+      "options": [
+        "apple",
+        "banana",
+        "carrot",
+        "cherry"
+      ],
+      "accepted": [
+        "carrot"
+      ],
+      "explanation": "A carrot is a vegetable; the others are fruits."
+    },
+    {
+      "id": "log-000004",
+      "difficulty": 1,
+      "prompt": "If it rains, the street gets wet. It is raining. What follows?",
+      "options": [
+        "The street is wet",
+        "The street is dry",
+        "It will stop raining",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "The street is wet"
+      ],
+      "explanation": "The condition (rain) is met, so the result (a wet street) follows."
+    },
+    {
+      "id": "log-000005",
+      "difficulty": 1,
+      "prompt": "Sam is older than Lee. Lee is older than Max. Who is the oldest?",
+      "options": [
+        "Sam",
+        "Lee",
+        "Max"
+      ],
+      "accepted": [
+        "Sam"
+      ],
+      "explanation": "Sam > Lee > Max, so Sam is the oldest."
+    },
+    {
+      "id": "log-000006",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: circle, square, triangle, blue?",
+      "options": [
+        "circle",
+        "square",
+        "triangle",
+        "blue"
+      ],
+      "accepted": [
+        "blue"
+      ],
+      "explanation": "Blue is a colour; the others are shapes."
+    },
+    {
+      "id": "log-000007",
+      "difficulty": 1,
+      "prompt": "Five friends stand in a line. Mia is first, Leo is last, and Ava stands exactly in the middle. In which position is Ava?",
+      "options": [
+        "2nd",
+        "3rd",
+        "4th"
+      ],
+      "accepted": [
+        "3rd"
+      ],
+      "explanation": "The middle of five positions is the 3rd."
+    },
+    {
+      "id": "log-000008",
+      "difficulty": 1,
+      "prompt": "No fish can fly. A trout is a fish. Which statement must be true?",
+      "options": [
+        "A trout cannot fly",
+        "A trout can fly",
+        "Some fish can fly",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "A trout cannot fly"
+      ],
+      "explanation": "No fish can fly and a trout is a fish, so a trout cannot fly."
+    },
+    {
+      "id": "log-000009",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: run, jump, swim, chair?",
+      "options": [
+        "run",
+        "jump",
+        "swim",
+        "chair"
+      ],
+      "accepted": [
+        "chair"
+      ],
+      "explanation": "A chair is an object; the others are actions."
+    },
+    {
+      "id": "log-000010",
+      "difficulty": 1,
+      "prompt": "A box is heavier than a bag. The bag is heavier than a book. Which is the lightest?",
+      "options": [
+        "box",
+        "bag",
+        "book"
+      ],
+      "accepted": [
+        "book"
+      ],
+      "explanation": "Box > bag > book, so the book is the lightest."
+    },
+    {
+      "id": "log-000011",
+      "difficulty": 2,
+      "prompt": "All zips are zaps. Some zaps are zops. Which statement must be true?",
+      "options": [
+        "All zips are zops",
+        "Some zips are zops",
+        "No zips are zops",
+        "None of these must be true"
+      ],
+      "accepted": [
+        "None of these must be true"
+      ],
+      "explanation": "The zaps that are zops may or may not include any zips, so nothing about zips and zops is certain."
+    },
+    {
+      "id": "log-000012",
+      "difficulty": 2,
+      "prompt": "Tom finished before Ivy but after Raj. Ivy finished before Kim. Who finished first?",
+      "options": [
+        "Tom",
+        "Ivy",
+        "Raj",
+        "Kim"
+      ],
+      "accepted": [
+        "Raj"
+      ],
+      "explanation": "The order is Raj, Tom, Ivy, Kim."
+    },
+    {
+      "id": "log-000013",
+      "difficulty": 2,
+      "prompt": "If a shape is a square, it has four sides. This shape has four sides. What follows?",
+      "options": [
+        "It is a square",
+        "It is not a square",
+        "It may or may not be a square",
+        "It has five sides"
+      ],
+      "accepted": [
+        "It may or may not be a square"
+      ],
+      "explanation": "Other shapes, like rectangles, also have four sides, so we cannot tell."
+    },
+    {
+      "id": "log-000014",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: violin, guitar, flute, cello?",
+      "options": [
+        "violin",
+        "guitar",
+        "flute",
+        "cello"
+      ],
+      "accepted": [
+        "flute"
+      ],
+      "explanation": "A flute is a wind instrument; the others have strings."
+    },
+    {
+      "id": "log-000015",
+      "difficulty": 2,
+      "prompt": "Four people sit in a row. Di sits at the far left. Ana sits somewhere left of Bo, and Cy sits somewhere right of Bo. Who sits at the far right?",
+      "options": [
+        "Ana",
+        "Bo",
+        "Cy",
+        "Di"
+      ],
+      "accepted": [
+        "Cy"
+      ],
+      "explanation": "Di is first, and Ana, Bo, Cy must fill the other seats in that order, so Cy is last."
+    },
+    {
+      "id": "log-000016",
+      "difficulty": 2,
+      "prompt": "Every member of the chess club plays piano. Rosa does not play piano. Which statement must be true?",
+      "options": [
+        "Rosa is in the chess club",
+        "Rosa is not in the chess club",
+        "Rosa plays chess",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Rosa is not in the chess club"
+      ],
+      "explanation": "If Rosa were in the club she would play piano, but she does not."
+    },
+    {
+      "id": "log-000017",
+      "difficulty": 2,
+      "prompt": "A is the brother of B. B is the sister of C. C is the son of D. How is A related to D?",
+      "options": [
+        "Son",
+        "Daughter",
+        "Father",
+        "Uncle"
+      ],
+      "accepted": [
+        "Son"
+      ],
+      "explanation": "A, B and C are siblings and C is D's son, so A, a brother, is also D's son."
+    },
+    {
+      "id": "log-000018",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: Monday, Friday, April, Sunday?",
+      "options": [
+        "Monday",
+        "Friday",
+        "April",
+        "Sunday"
+      ],
+      "accepted": [
+        "April"
+      ],
+      "explanation": "April is a month; the others are days of the week."
+    },
+    {
+      "id": "log-000019",
+      "difficulty": 2,
+      "prompt": "If the light is green, cars may go. Cars may not go. What follows?",
+      "options": [
+        "The light is green",
+        "The light is not green",
+        "The light is broken",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "The light is not green"
+      ],
+      "explanation": "If the light were green, cars could go. They cannot, so it is not green."
+    },
+    {
+      "id": "log-000020",
+      "difficulty": 2,
+      "prompt": "Noor has more coins than Zed but fewer than Kai. Kai has fewer coins than Pia. Who has the most coins?",
+      "options": [
+        "Kai",
+        "Noor",
+        "Zed",
+        "Pia"
+      ],
+      "accepted": [
+        "Pia"
+      ],
+      "explanation": "Pia > Kai > Noor > Zed."
+    },
+    {
+      "id": "log-000021",
+      "difficulty": 3,
+      "prompt": "Some painters are poets. All poets are readers. Which statement must be true?",
+      "options": [
+        "Some painters are readers",
+        "All painters are readers",
+        "All readers are poets",
+        "No painters are readers"
+      ],
+      "accepted": [
+        "Some painters are readers"
+      ],
+      "explanation": "The painters who are poets are also readers, so some painters are readers."
+    },
+    {
+      "id": "log-000022",
+      "difficulty": 3,
+      "prompt": "Five runners finish a race. P beats Q. R beats P. S finishes right after Q. T finishes last. Who finishes second?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "accepted": [
+        "P"
+      ],
+      "explanation": "The only order that fits is R, P, Q, S, T."
+    },
+    {
+      "id": "log-000023",
+      "difficulty": 3,
+      "prompt": "If Ali goes to the party, Bea goes too. If Bea goes, Cal stays home. Cal went to the party. What follows?",
+      "options": [
+        "Ali went",
+        "Ali did not go",
+        "Bea went",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "Ali did not go"
+      ],
+      "explanation": "Cal went, so Bea did not go; if Ali had gone, Bea would have gone, so Ali did not go."
+    },
+    {
+      "id": "log-000024",
+      "difficulty": 3,
+      "prompt": "No reptiles have fur. Some pets are reptiles. Which statement must be true?",
+      "options": [
+        "Some pets do not have fur",
+        "No pets have fur",
+        "All pets have fur",
+        "Some reptiles have fur"
+      ],
+      "accepted": [
+        "Some pets do not have fur"
+      ],
+      "explanation": "The pets that are reptiles have no fur."
+    },
+    {
+      "id": "log-000025",
+      "difficulty": 3,
+      "prompt": "Four books stand on a shelf. Red is left of Blue. Green is right of Blue. Yellow is between Red and Blue. Which book is second from the left?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+      ],
+      "accepted": [
+        "Yellow"
+      ],
+      "explanation": "The order from the left is Red, Yellow, Blue, Green."
+    },
+    {
+      "id": "log-000026",
+      "difficulty": 3,
+      "prompt": "Which word does not belong: oak, pine, maple, fern?",
+      "options": [
+        "oak",
+        "pine",
+        "maple",
+        "fern"
+      ],
+      "accepted": [
+        "fern"
+      ],
+      "explanation": "A fern is not a tree; oak, pine and maple are trees."
+    },
+    {
+      "id": "log-000027",
+      "difficulty": 3,
+      "prompt": "Every square is a rectangle. Every rectangle has four right angles. Shape X does not have four right angles. Which statement must be true?",
+      "options": [
+        "X is a square",
+        "X is a rectangle",
+        "X is not a square",
+        "X is a rectangle but not a square"
+      ],
+      "accepted": [
+        "X is not a square"
+      ],
+      "explanation": "Without four right angles X is not a rectangle, so it cannot be a square."
+    },
+    {
+      "id": "log-000028",
+      "difficulty": 3,
+      "prompt": "Five friends each host dinner on a different weekday, Monday to Friday. Ivo hosts Monday and Eva hosts Wednesday. Finn hosts the day after Gus. Hana hosts before Gus. On which day does Finn host?",
+      "options": [
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "accepted": [
+        "Friday"
+      ],
+      "explanation": "Gus cannot be Tuesday (Wednesday is taken), so Gus is Thursday, Finn Friday and Hana Tuesday."
+    },
+    {
+      "id": "log-000029",
+      "difficulty": 3,
+      "prompt": "If today is Thursday, what day was it three days before tomorrow?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "accepted": [
+        "Tuesday"
+      ],
+      "explanation": "Tomorrow is Friday; three days before Friday is Tuesday."
+    },
+    {
+      "id": "log-000030",
+      "difficulty": 3,
+      "prompt": "In a code, each letter moves one place forward in the alphabet, so CAT is written DBU. How is DOG written?",
+      "options": [
+        "EPH",
+        "DPH",
+        "EOG",
+        "FQI"
+      ],
+      "accepted": [
+        "EPH"
+      ],
+      "explanation": "D→E, O→P, G→H gives EPH."
+    }
+  ]
+}

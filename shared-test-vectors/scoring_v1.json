@@ -1,0 +1,135 @@
+{
+  "scoringVersion": 1,
+  "cases": [
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 17500,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 78
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 10000,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 100
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 3000,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 100
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 45000,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 0
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 50000,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 0
+    },
+    {
+      "cNum": 0,
+      "cDen": 1,
+      "timeMs": 5000,
+      "limitMs": 45000,
+      "parMs": 10000,
+      "timedOut": false,
+      "base": 0,
+      "speed": 0
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 5000,
+      "limitMs": 30000,
+      "parMs": 6000,
+      "timedOut": true,
+      "base": 0,
+      "speed": 0
+    },
+    {
+      "cNum": 3,
+      "cDen": 5,
+      "timeMs": 12000,
+      "limitMs": 30000,
+      "parMs": 8000,
+      "timedOut": false,
+      "base": 60,
+      "speed": 49
+    },
+    {
+      "cNum": 2,
+      "cDen": 3,
+      "timeMs": 9000,
+      "limitMs": 30000,
+      "parMs": 8000,
+      "timedOut": false,
+      "base": 66,
+      "speed": 63
+    },
+    {
+      "cNum": 4,
+      "cDen": 5,
+      "timeMs": 312,
+      "limitMs": 800,
+      "parMs": 250,
+      "timedOut": false,
+      "base": 80,
+      "speed": 70
+    },
+    {
+      "cNum": 5,
+      "cDen": 5,
+      "timeMs": 250,
+      "limitMs": 800,
+      "parMs": 250,
+      "timedOut": false,
+      "base": 100,
+      "speed": 100
+    },
+    {
+      "cNum": 1,
+      "cDen": 5,
+      "timeMs": 799,
+      "limitMs": 800,
+      "parMs": 250,
+      "timedOut": false,
+      "base": 20,
+      "speed": 0
+    },
+    {
+      "cNum": 1,
+      "cDen": 1,
+      "timeMs": 59999,
+      "limitMs": 60000,
+      "parMs": 15000,
+      "timedOut": false,
+      "base": 100,
+      "speed": 0
+    }
+  ]
+}
