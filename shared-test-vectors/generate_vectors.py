@@ -65,8 +65,28 @@ def band(date):
     return {2, 3}
 
 
+GROUP_SIZES = [2, 2, 3]
+GROUP_DIFFICULTY = [1, 2, 3]
+
+
+def group_of(iso_weekday):
+    return 0 if iso_weekday in (1, 2) else (1 if iso_weekday in (3, 4) else 2)
+
+
+def weekday_of_day_index(d):
+    return (d + 4) % 7 + 1  # day 0 = 2027-01-01, a Friday
+
+
+def group_ordinal(d):
+    week, r = d // 7, d % 7  # Python floors, like the Dart code
+    g = group_of(weekday_of_day_index(d))
+    return week * GROUP_SIZES[g] + sum(1 for j in range(r) if group_of(weekday_of_day_index(j)) == g)
+
+
 def select(bank, date):
     d = (date - EPOCH).days
+    g = group_of(date.isoweekday())
+    ordinal = group_ordinal(d)
     ids = []
     for cat in ORDER:
         pool = sorted(
@@ -76,8 +96,10 @@ def select(bank, date):
         )
         seed = fnv1a32("bb-v1|%s|%s" % (bank["bankVersion"], cat))
         shuffled = shuffle(pool, seed)
-        filtered = [p for p in shuffled if p["difficulty"] in band(date)] or shuffled
-        ids.append(filtered[d % len(filtered)]["id"])
+        exact = [p for p in shuffled if p["difficulty"] == GROUP_DIFFICULTY[g]]
+        in_band = [p for p in shuffled if p["difficulty"] in band(date)]
+        candidates = exact or in_band or shuffled
+        ids.append(candidates[ordinal % len(candidates)]["id"])
     return ids
 
 
