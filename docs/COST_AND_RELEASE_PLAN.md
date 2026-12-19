@@ -10,7 +10,7 @@ Prices and policies below were checked on official pages on 2026-12-19. They cha
 | Google Play developer registration | **25** (one-time) | Play Console Help "Get started with Play Console" (US$25; needs ID + credit card in your legal name; prepaid cards not accepted) |
 | Firebase (Spark during Phases 1–2, Blaze from Phase 3) | **0–5 / month** at MVP scale | Cloud Functions require Blaze (Firebase Functions FAQ). Blaze keeps the no-cost quotas. |
 | Domain for privacy policy / app links / app-ads.txt | 0–15 / year (optional) | Firebase Hosting default `*.web.app` domain is free and acceptable for privacy policy and deletion page; a custom domain looks more trustworthy and is needed if the AdMob developer website must be a domain you own. |
-| GitHub | 0 | Private repo; Actions free-tier minutes for private repos are limited; keep CI lean |
+| GitHub | 0 | Public repo; Actions standard runners free for public repos. Never commit secrets or real ad/Firebase config |
 | Fonts, icons | 0 | Open-licence (OFL/Apache) only |
 | Test devices | 0 (use own phone) | A low-end used Android phone (~40–70) is a useful optional buy |
 | Closed testing (12 testers) | 0 | Friends/family/communities; avoid paid tester services (policy and quality risk) |
@@ -49,7 +49,7 @@ No-cost quotas used (Firebase pricing page, 2026-12-19): Firestore 50k reads / 2
 
 ## 4. Release steps (Phase 5)
 1. Create Play Console account (personal or organization — DECISIONS.md D-15), pay fee, complete identity + device verification.
-2. Create app "Brain Battle – Daily Mind Arena", package `com.<yourdomain>.brainbattle` (permanent — decide before Phase 1 ends).
+2. Create app "Brain Battle – Daily Mind Arena", package `com.inodes.brainbattle` (permanent; chosen 2026-12-19).
 3. Generate upload key locally (`keytool`), store it outside the repo with backups; enrol in Play App Signing.
 4. Build `flutter build appbundle --release --flavor prod` with R8; check size and that demo ad IDs are absent.
 5. Host privacy policy, terms, account-deletion page and `app-ads.txt` on Firebase Hosting (HTTPS).

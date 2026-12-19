@@ -7,7 +7,7 @@ Nothing has been run yet: there is no code. Each phase report will list exact co
 | Where | What can run | Notes |
 |---|---|---|
 | Cloud dev container (this project) | `flutter analyze`, unit + widget tests, content validator, Functions unit tests, Firestore emulator rules tests (needs Java 21 — present) | No Android emulator (no KVM). Flutter SDK must be installed in Phase 1. |
-| GitHub Actions CI (free tier for private repos has monthly minute limits) | Same as above on every PR | Phase 1 |
+| GitHub Actions CI (free standard runners for public repos) | Same as above on every PR | Phase 1 |
 | Faiz's machine / physical Android devices | Integration tests, manual QA, ads, consent, performance | Needs Android Studio + at least one real device; ideally a low-end one |
 | Firebase Test Lab (optional) | Robo/instrumentation on real devices | Spark/Blaze free daily quota; Phase 5 if useful |
 

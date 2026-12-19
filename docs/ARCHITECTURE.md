@@ -67,7 +67,7 @@ brain-battle/
 
 - **State:** Riverpod 3 (`flutter_riverpod`). Controllers are `Notifier`/`AsyncNotifier`; screens watch providers.
 - **Navigation:** `go_router` with typed route constants; deep link path `/c/:code` for friend challenges.
-- **UI library:** Flutter 3.50 deprecates the bundled Material library in favour of the standalone `material_ui` package (verified on docs.flutter.dev, 2026-12-19). New code imports `package:material_ui/material_ui.dart` from day one to avoid a later migration.
+- **UI library:** Flutter 3.50 deprecates the bundled Material library in favour of the standalone `material_ui` package (verified on docs.flutter.dev and pub.dev with a dependency-resolution check, 2026-12-19; evidence in DECISIONS.md "Verification: D-2"). New code imports `package:material_ui/material_ui.dart` from day one to avoid a later migration.
 - **Persistence:**
   - `drift` (SQLite) for attempts, per-puzzle results, streak history, achievements, pending submissions queue. Chosen for typed queries, migrations and in-memory testing.
   - `shared_preferences` for small settings (sound, haptics, reduced motion, onboarding seen, consent-related flags managed by UMP itself are not duplicated).

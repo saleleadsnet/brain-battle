@@ -8,7 +8,7 @@ Each decision is "proposed" until Faiz approves Phase 0; approval of Phase 0 app
 | ID | Decision | Why | Alternatives considered |
 |---|---|---|---|
 | D-1 | Flutter stable **3.50.x** / Dart 3.14 (3.50.3 current on 2026-12-19) | Latest stable; all chosen plugins support it | Older 3.4x: no benefit |
-| D-2 | Use **`material_ui`** package instead of bundled `flutter/material.dart` | Bundled Material is deprecated in Flutter 3.50 (docs.flutter.dev) | Bundled library: works today but needs migration later |
+| D-2 | Use **`material_ui`** package instead of bundled `flutter/material.dart` | Verified 2026-12-19, see "Verification: D-2" below: Flutter 3.50 formally deprecates the bundled Material/Cupertino libraries; `material_ui` is published by flutter.dev; `flutter create` on 3.50.3 now generates `material_ui` imports; all planned packages resolve with it | Bundled library: still works (deprecated, not removed) but would need migration later |
 | D-3 | Riverpod 3 for state, go_router for navigation | Mature, testable, low boilerplate | Bloc (more boilerplate), Provider (less structure) |
 | D-4 | Drift (SQLite) for progress/history + shared_preferences for settings | Typed queries, migrations, in-memory tests | Hive CE (simpler but weaker querying/migrations), Isar (maintenance uncertainty) |
 | D-5 | Daily reset at **00:00 UTC** for everyone; streaks use UTC day keys | Single global daily set is required for fair global leaderboards; UTC has no DST | Local-midnight reset (nicer for users, but needs per-timezone sets or allows previewing) |
@@ -25,6 +25,21 @@ Each decision is "proposed" until Faiz approves Phase 0; approval of Phase 0 app
 | D-16 | Portrait-only, English-only v1; strings externalised (ARB) for later localisation | Scope control | — |
 | D-17 | Content: Logical Reasoning hand-written; Number Logic and Odd-One-Out from authoring-time generators then human review; Memory and Reaction as parameter sets | Scales the bank without runtime AI | All hand-written (slow), runtime generation (brief forbids) |
 
+## Verification: D-2 (`material_ui`), 2026-12-19
+Official sources:
+- docs.flutter.dev "What's new" — *11 November 2026: Release 3.50*: "With the bundled Material and Cupertino libraries formally deprecated in Flutter 3.50, a new migration guide walks you through migrating to the standalone `material_ui` and `cupertino_ui` packages."
+- docs.flutter.dev breaking change "Material and Cupertino libraries moved to packages" (`/release/breaking-changes/material-ui-and-cupertino-ui`): contributions to the in-SDK libraries frozen in 3.44; `material_ui`/`cupertino_ui` 1.0 published with 3.47 matching that frozen code; in-SDK libraries deprecated (not removed) in 3.50; no removal date given; migration via `dart fix --apply --code=migrate_design_widgets`.
+- flutter.dev blog "What's new in Flutter 3.50": projects created with `flutter create` now import `package:material_ui` by default.
+- pub.dev: `material_ui` 1.14.0, verified publisher **flutter.dev**, source `github.com/flutter/packages/tree/main/packages/material_ui`, requires Dart ^3.13 and Flutter ≥ 3.47; supports Android and iOS.
+
+Hands-on check (throwaway project in /tmp, not Phase 1 code) with Flutter 3.50.3 / Dart 3.14.3:
+- `flutter create --platforms=android mui_check` → generated `lib/main.dart` starts with `import 'package:material_ui/material_ui.dart';` and pubspec has `material_ui: ^1.1.0`.
+- `flutter pub add` of every planned package (riverpod, go_router, drift, drift_flutter, shared_preferences, share_plus, app_links, package_info_plus, url_launcher, connectivity_plus, firebase_core/auth/firestore/functions/app_check/analytics/crashlytics/remote_config, google_sign_in, google_mobile_ads) + dev drift_dev/build_runner → resolved, `material_ui` locked at **1.14.0**.
+- `flutter analyze` → "No issues found!"; `flutter test` → "All tests passed!" (template widget test).
+- Not yet checked: an Android build (`flutter build apk`), because the container has no Android SDK. That is the first step of Phase 1; if it fails because of `material_ui`, fall back to the bundled library (still supported in 3.50) and record it here.
+
+Conclusion: claim confirmed and compatible as far as can be checked without an Android build. D-2 stands.
+
 ## Assumptions
 - A1. Faiz will create the Play Console account; account type (personal vs organization) is open (Q3).
 - A2. No Firebase project, AdMob account or Play Console app exists yet (none was found or provided). Nothing in these docs claims otherwise.
@@ -32,14 +47,14 @@ Each decision is "proposed" until Faiz approves Phase 0; approval of Phase 0 app
 - A4. English (en) only at launch; spelling uses neutral/US English and avoids region-specific idioms and units.
 - A5. KPI targets in PRD §6 are hypotheses.
 - A6. Faiz (or someone Faiz chooses) reviews puzzle content; Claude can draft puzzles for review.
-- A7. The GitHub repo is `saleleadsnet/brain-battle` (private), created by Faiz on 2026-12-19.
+- A7. The GitHub repo is `saleleadsnet/brain-battle`, created by Faiz on 2026-12-19, and is **public** (confirmed via GitHub API 2026-12-19). Consequences: everything committed is world-readable, so real AdMob IDs, `config/*.json`, `google-services.json`, signing keys and any credentials must stay out of git (`.gitignore` already covers them; enable GitHub secret scanning and push protection); puzzle content in the repo is visible, which is acceptable because competitive puzzles are server-only (D-7); GitHub Actions standard runners are free for public repos.
 
 ## Open questions
-Not blocking Phase 0. Q1 must be answered before Phase 1 ends; others by the phase noted.
+Not blocking Phase 0. Q1 is answered; others by the phase noted.
 
 | ID | Question | Needed by | Default if no answer |
 |---|---|---|---|
-| Q1 | Android package name / application ID (permanent once published), e.g. `com.saleleads.brainbattle`? Do you own a domain to use? | Phase 1 | `com.saleleads.brainbattle` |
+| Q1 | Android package name / application ID (permanent once published) | **Answered 2026-12-19: `com.inodes.brainbattle`** (dev flavor: `com.inodes.brainbattle.dev`) | — |
 | Q2 | Is a single global UTC reset acceptable? (US East players get new puzzles at 7 PM EST / 8 PM EDT.) | Phase 1 | Yes (D-5) |
 | Q3 | Play Console account: personal (needs 12-tester/14-day closed test) or organization (needs D-U-N-S)? | Phase 5 | Personal |
 | Q4 | Who reviews puzzle content, and is ~600 daily + 300 practice puzzles at launch OK, or start smaller (e.g. 60/category) and grow? | Phase 1 | Start 30/category in Phase 1, reach 120/category by Phase 5 |

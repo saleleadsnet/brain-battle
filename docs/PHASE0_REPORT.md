@@ -18,7 +18,7 @@ Date: 2026-12-19 · Status: **Delivered, awaiting Faiz's approval.** Phase 1 has
 - None.
 
 **Notable current facts (verified 2026-12-19)**
-- Flutter stable 3.50.3 / Dart 3.14.3; bundled Material library deprecated in 3.50 → use `material_ui`.
+- Flutter stable 3.50.3 / Dart 3.14.3; bundled Material library deprecated in 3.50 → use `material_ui` (re-verified after review, with a dependency-resolution check; see DECISIONS.md "Verification: D-2").
 - Google Play requires target API 36 for new apps/updates (since 2026-08-31).
 - Personal Play accounts created after 2023-11-13 need a 12-tester, 14-day closed test before production.
 - Cloud Functions require the Blaze plan; budgets alert but don't cap.
@@ -49,7 +49,7 @@ None. Phase 0 has no code, so no tests were run.
 No services created, no spend. Phase 3 moves Firebase to Blaze (pay-as-you-go): mitigated by budget alerts, function instance caps, App Check, TTL cleanup. Expected launch spend ≈ USD 25–110 of the 300 ceiling.
 
 ## 7. Manual verification steps for Faiz
-1. Read DECISIONS.md and answer or accept defaults for Q1–Q6 (Q1 package name and Q2 UTC reset matter most).
+1. Read DECISIONS.md and answer or accept defaults for Q2–Q6 (Q1 answered: `com.inodes.brainbattle`).
 2. Skim GDD.md §5 (scoring) and §8 (friend codes): these are the rules everything else is built on.
 3. Check ADMOB_PLAN.md §2–3 match how aggressive you want ads to be.
 4. Review and merge the Phase 0 PR.
@@ -69,6 +69,12 @@ No services created, no spend. Phase 3 moves Firebase to Blaze (pay-as-you-go): 
 - [x] Docs pushed to GitHub (PR open)
 - [ ] Faiz's approval
 
+## Review corrections (2026-12-19, after Faiz's review)
+1. `material_ui` / Material deprecation re-verified against docs.flutter.dev, the Flutter 3.50 blog and pub.dev, plus a throwaway `flutter create` + `pub get` + `analyze` + `test` on Flutter 3.50.3. Confirmed; D-2 unchanged. Android build check deferred to Phase 1 start (no Android SDK here).
+2. DECISIONS.md A7: repository is public (verified via GitHub API); added the secret-handling consequences. Cost and test plans updated for public-repo CI.
+3. Q1 answered: package `com.inodes.brainbattle`.
+No other decisions changed.
+
 ## 9. Handover note for a fresh chat
 ```
 PROJECT: Brain Battle – Daily Mind Arena
@@ -81,6 +87,6 @@ FILES / MODULES CHANGED: README.md, .gitignore, docs/*.md
 TESTS RUN AND EXACT RESULTS: none (no code)
 KNOWN BUGS / BLOCKERS: no emulator in cloud container
 DECISIONS APPROVED: none yet (D-1..D-17 proposed)
-OPEN QUESTIONS: DECISIONS.md Q1–Q6
+OPEN QUESTIONS: DECISIONS.md Q2–Q6 (Q1 answered: com.inodes.brainbattle; repo is public)
 NEXT AUTHORIZED TASK: none until Faiz approves Phase 0; then Phase 1 (Flutter foundation + offline Daily 5)
 ```
