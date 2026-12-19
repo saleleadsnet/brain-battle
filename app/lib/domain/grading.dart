@@ -89,6 +89,18 @@ class PuzzleOutcome {
   final PuzzleScore score;
 
   bool get isFullyCorrect => !timedOut && cNum == cDen;
+
+  /// The same outcome with the speed bonus removed: used when a Practice
+  /// hint was taken or for the one Practice retry (GDD §5).
+  PuzzleOutcome withoutSpeedBonus() => PuzzleOutcome(
+    puzzleId: puzzleId,
+    category: category,
+    cNum: cNum,
+    cDen: cDen,
+    timeMs: timeMs,
+    timedOut: timedOut,
+    score: PuzzleScore(base: score.base, speed: 0),
+  );
 }
 
 /// Grades and scores one puzzle. [answerTimeMs] is the measured answer time
