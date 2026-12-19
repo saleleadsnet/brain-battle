@@ -72,7 +72,12 @@ class _ReactionPuzzleViewState extends ConsumerState<ReactionPuzzleView> {
 
   void _startTrial() {
     _timer?.cancel();
-    if (_results.length >= widget.content.trials) return;
+    // Paused while showing the last trial's result: submit on resume
+    // instead of waiting forever.
+    if (_results.length >= widget.content.trials) {
+      widget.onSubmit(ReactionAnswer(List.of(_results)));
+      return;
+    }
     setState(() {
       _phase = _TrialPhase.waiting;
       _message = 'Wait for the ${widget.content.target.id}…';

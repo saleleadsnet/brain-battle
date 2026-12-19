@@ -86,7 +86,9 @@ class ProgressRepository {
   }
 
   /// Stores one puzzle's outcome and advances the session, atomically.
-  /// Recording the same position twice keeps the first result.
+  /// Recording the same position twice keeps the first result. Recording
+  /// the last position also completes the session in the same transaction,
+  /// so closing the app on the last feedback screen cannot lose or replay it.
   Future<void> recordOutcome({
     required String dateKey,
     required int position,
@@ -126,6 +128,20 @@ class ProgressRepository {
               currentElapsedMs: const Value(0),
             ),
           );
+      final row = await (_db.select(
+        _db.dailySessions,
+      )..where((s) => s.dateKey.equals(dateKey))).getSingleOrNull();
+      if (row == null || row.status != 'in_progress') return;
+      final count = (jsonDecode(row.puzzleIds) as List).length;
+      if (row.currentIndex < count) return;
+      final results = await (_db.select(
+        _db.puzzleResults,
+      )..where((r) => r.dateKey.equals(dateKey))).get();
+      await completeSession(
+        dateKey: dateKey,
+        totalScore: results.fold(0, (sum, r) => sum + r.baseScore + r.speedScore),
+        nowUtc: nowUtc,
+      );
     });
   }
 

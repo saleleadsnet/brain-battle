@@ -135,6 +135,18 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
       puzzles.add(p);
     }
 
+    // All five answered but not marked completed (an app closed on the last
+    // feedback screen by a build before the Phase 1 review fix): finish it
+    // now instead of replaying the last puzzle.
+    if (!stored.isCompleted && stored.outcomes.length >= puzzles.length) {
+      await repo.completeSession(
+        dateKey: key,
+        totalScore: DailySummary(stored.outcomes.take(puzzles.length).toList()).totalScore,
+        nowUtc: clock.now().toUtc(),
+      );
+      stored = (await repo.session(key))!;
+    }
+
     if (stored.isCompleted) {
       return _initial(
         DailyPlayState(
@@ -181,7 +193,11 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
     final s = _s;
     if (s == null || s.phase != DailyPhase.intro) return;
     final category = s.puzzle.category;
-    final timed = category != PuzzleCategory.memory && category != PuzzleCategory.reaction;
+    // A Memory puzzle resumed after its answer phase began (time already
+    // spent) must not show its symbols again (D-24).
+    final timed =
+        category != PuzzleCategory.reaction &&
+        (category != PuzzleCategory.memory || s.elapsedMs > 0);
     _emit(s.copyWith(phase: DailyPhase.playing, answerPhaseStarted: timed, clearLastAnswer: true));
     if (timed) _timer.start();
     _startTicker();

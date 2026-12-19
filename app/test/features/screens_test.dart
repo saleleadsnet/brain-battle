@@ -4,7 +4,13 @@ import 'package:brain_battle/domain/daily_selection.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Theme, Brightness, SwitchListTile;
+import 'package:brain_battle/app/theme/app_theme.dart';
+import 'package:brain_battle/domain/grading.dart';
+import 'package:brain_battle/domain/models/answer.dart';
+import 'package:brain_battle/domain/models/puzzle_content.dart';
+import 'package:brain_battle/features/daily/feedback_view.dart';
+import 'package:material_ui/material_ui.dart'
+    show Theme, Brightness, SwitchListTile, MaterialApp, Scaffold;
 
 import '../helpers/app_harness.dart';
 import '../helpers/play.dart';
@@ -106,6 +112,34 @@ void main() {
       });
     });
   }
+
+  // Every Memory sequence feedback (long symbol names) at 2.0 text scale on
+  // the smallest phone: found in the Phase 1 final review.
+  testWidgets('Memory sequence feedback does not overflow at 2.0 text scale', (tester) async {
+    usePhoneSize(tester, size: const Size(360, 640), textScale: 2.0);
+    for (final p in testBank.puzzles.where((p) => p.content is MemorySequenceContent)) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(Brightness.light),
+          home: Scaffold(
+            body: FeedbackView(
+              puzzle: p,
+              outcome: evaluatePuzzle(
+                puzzle: p,
+                answer: ChoiceAnswer(p.accepted.single),
+                answerTimeMs: 5000,
+              ),
+              answer: ChoiceAnswer(p.accepted.single),
+              isLast: false,
+              onNext: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull, reason: p.id);
+    }
+  });
 
   testWidgets('tablet width keeps content in a 600 dp column', (tester) async {
     usePhoneSize(tester, size: const Size(800, 1280));

@@ -1,4 +1,6 @@
+import 'package:brain_battle/core/date_keys.dart';
 import 'package:brain_battle/domain/daily_selection.dart';
+import 'package:brain_battle/domain/models/puzzle_content.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -174,6 +176,101 @@ void main() {
       await h.pump(tester);
       expect(find.text('Check your date'), findsOneWidget);
       expect(find.byKey(const ValueKey('play')), findsNothing);
+    });
+  });
+
+  // Phase 1 final review regressions.
+
+  testWidgets('closing the app on the last feedback screen keeps the Daily 5 completed', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await tapKey(tester, 'play');
+      await settle(tester);
+      final puzzles = selectDailyPuzzles(testBank, dayKey);
+      for (var i = 0; i < 5; i++) {
+        await playPuzzle(tester, puzzles[i]);
+        if (i < 4) {
+          await tapKey(tester, 'next');
+          await settle(tester);
+        }
+      }
+      // On the fifth feedback screen; the app is killed before "Next".
+      await h.kill(tester);
+      await h.pump(tester);
+      expect(find.text('Done ✓ 990'), findsOneWidget);
+      expect(find.byKey(const ValueKey('resume')), findsNothing);
+      final stored = await h.db.select(h.db.puzzleResults).get();
+      expect(stored.length, 5);
+    });
+  });
+
+  testWidgets('a Memory grid resumed after answering began does not show the stars again', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    // First date from 2027-01-04 whose Memory puzzle is a grid.
+    var key = '2027-01-04';
+    while (selectDailyPuzzles(testBank, key).first.content is! MemoryGridContent) {
+      key = nextDateKey(key);
+    }
+    final grid = selectDailyPuzzles(testBank, key).first.content as MemoryGridContent;
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(parseDateKey(key).add(const Duration(hours: 10)), () async {
+      await h.pump(tester);
+      await tapKey(tester, 'play');
+      await settle(tester);
+      await tapKey(tester, 'start');
+      await settle(tester, Duration(milliseconds: grid.displayMs + 2600)); // answering > 2 s
+      expect(find.textContaining('Memorize'), findsNothing);
+
+      await h.kill(tester);
+      await h.pump(tester);
+      await tapKey(tester, 'resume');
+      await settle(tester);
+      await tapKey(tester, 'start');
+      await settle(tester, const Duration(milliseconds: 300));
+      expect(find.textContaining('Memorize'), findsNothing);
+      expect(find.textContaining('Tap the ${grid.targets.length} tiles'), findsOneWidget);
+    });
+  });
+
+  testWidgets('pausing while the last Reaction result shows still submits on resume', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await tapKey(tester, 'play');
+      await settle(tester);
+      final puzzles = selectDailyPuzzles(testBank, dayKey);
+      for (var i = 0; i < 4; i++) {
+        await playPuzzle(tester, puzzles[i]);
+        await tapKey(tester, 'next');
+        await settle(tester);
+      }
+      final reaction = puzzles[4].content as ReactionContent;
+      await tapKey(tester, 'start');
+      for (var t = 0; t < reaction.trials; t++) {
+        await tester.pump(Duration(milliseconds: reaction.delaysMs[t]));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(find.byKey(const ValueKey('reaction-arena')));
+        await tester.pump(Duration(milliseconds: t < reaction.trials - 1 ? 700 : 100));
+      }
+      // Last result is on screen (700 ms); pause now.
+      await tapKey(tester, 'pause');
+      expect(find.text('Paused'), findsOneWidget);
+      await settle(tester, const Duration(seconds: 2));
+      await tapKey(tester, 'resume');
+      await settle(tester, const Duration(milliseconds: 500));
+      expect(find.text('Correct'), findsOneWidget);
     });
   });
 }

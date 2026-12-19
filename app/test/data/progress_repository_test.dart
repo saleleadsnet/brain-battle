@@ -103,4 +103,23 @@ void main() {
     await repo.startSession(dateKey: '2027-01-02', bankVersion: 'v', puzzleIds: ids, nowUtc: now);
     expect(await repo.completedScores(), isEmpty);
   });
+
+  test('recording the last position completes the session with the summed score', () async {
+    await repo.startSession(dateKey: '2027-01-01', bankVersion: 'v', puzzleIds: ids, nowUtc: now);
+    for (var i = 0; i < 5; i++) {
+      final before = (await repo.session('2027-01-01'))!;
+      expect(before.isCompleted, isFalse);
+      await repo.recordOutcome(
+        dateKey: '2027-01-01',
+        position: i,
+        outcome: outcome(ids[i], 150 + i),
+        answer: null,
+        nowUtc: now,
+      );
+    }
+    final s = (await repo.session('2027-01-01'))!;
+    expect(s.isCompleted, isTrue);
+    expect(s.totalScore, 150 + 151 + 152 + 153 + 154);
+    expect(await repo.completedScores(), {'2027-01-01': 760});
+  });
 }

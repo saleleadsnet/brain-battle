@@ -167,15 +167,19 @@ class _CorrectAnswer extends StatelessWidget {
         );
       case MemorySequenceContent():
         final kind = ShapeKind.tryParse(puzzle.accepted.single)!;
-        return Row(
+        // Wrap, not Row: at large text sizes the name moves to the next line
+        // instead of overflowing.
+        return Wrap(
+          spacing: Insets.sm,
+          runSpacing: Insets.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('Answer: ', style: text.titleMedium),
+            Text('Answer:', style: text.titleMedium),
             ShapeView(
               spec: ShapeSpec(kind: kind),
               color: c.category(PuzzleCategory.memory),
               size: 32,
             ),
-            const SizedBox(width: Insets.sm),
             Text(kind.id, style: text.titleMedium),
           ],
         );
