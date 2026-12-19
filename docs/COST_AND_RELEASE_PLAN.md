@@ -69,5 +69,7 @@ No-cost quotas used (Firebase pricing page, 2026-12-19): Firestore 50k reads / 2
 | 4 | AdMob (test), UMP, Remote Config, Analytics, Crashlytics | Ad checks pass; no ads in gameplay | ~1 week |
 | 5 | QA, content to full size, store assets, signed build, closed test | Release gate (TEST_PLAN §9); 14-day closed test complete | 1 week + 14 days test |
 
+**Daily content gap (recorded 2026-12-19, Phase 2 final review):** the Daily pool has 150 puzzles (30 per category); the launch target is 600 (120 per category), a gap of **450** (90 per category). Not generated in Phase 2. Planned: Phase 3 decides how Daily content is delivered (bundled or server-only competitive pool) and starts the expansion; Phase 4 finishes it, so the full pool and its human review are done before the Phase 5 closed test. Generated categories (Memory, Number Logic, Odd-One-Out, Reaction) take hours with the generator; about 90 Logical Reasoning items need hand-writing and review. The Daily and Practice pools stay in separate files, and the validator rejects any shared id or content.
+
 ## 6. Revenue expectations
 None are assumed. AdMob approval and earnings are not guaranteed; conservative ad frequency will produce modest revenue at MVP scale. The first goal is retention evidence (D1/D7), not revenue.

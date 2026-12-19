@@ -1,6 +1,6 @@
 # Phase 2 Report – Retention and Sharing (offline)
 
-**Date:** 2026-12-19 · **Branch:** `claude/phase-2-retention-sharing` (from `main` `6291130`) · **PR:** against `main`, **not merged** (awaiting Faiz's approval) · **Device testing:** not performed (no Android phone/emulator here)
+**Date:** 2026-12-19 · **Branch:** `claude/phase-2-retention-sharing` (from `main` `6291130`) · **PR:** #3 against `main`, **not merged** (awaiting Faiz's approval; final review in §18) · **Device testing:** not performed (no Android phone/emulator here)
 
 Phase 2 stays offline-first: no Firebase, AdMob, analytics, leaderboards, cloud sync, IAP, subscriptions or server scoring were added.
 
@@ -34,6 +34,8 @@ Drift `schemaVersion` 1 → **2**. Added tables `play_sessions`, `play_results`,
 ## 6. Challenge-code implementation
 40-bit payload = version (4) | bank major (10) | seed (22) | CRC-4 (4), written as 8 Crockford Base32 characters and shown as `BB-XXXX-XXXX`. CRC-4 uses x⁴+x+1, init 0, MSB first over the 36 data bits. Parsing upper-cases, drops spaces/dashes/underscores and an optional `BB` prefix, maps I/L→1 and O→0, then checks length, alphabet, checksum and version in that order, each with its own message. Selection uses `Mulberry32(fnv1a32("bb-ch-v1|<major>|<seed>"))` and picks one puzzle per category (Daily order) from the id-sorted Practice pool limited to `sinceMajor ≤ major` (D-34, D-41). `shared-test-vectors/challenge_codes_v1.json` is produced by an independent Python implementation (encode, parse incl. errors, and puzzle selection) and checked by Dart tests and CI, ready for the Phase 3 TypeScript port. Codes and scores are **not tamper-proof**: anyone can edit the score in a message, which is why it is shown as "Unverified".
 
+**Superseded for new codes by format version 2 in the final review (§18.4, DECISIONS D-47 to D-50).** The description above is format version 1, which is still accepted.
+
 ## 7. Dependency changes
 Added `share_plus ^13.3.1` (resolved 13.3.1; publisher fluttercommunity.dev; no network use). Transitive additions: `cross_file`, `share_plus_platform_interface`, `url_launcher_*` platform packages (pulled by share_plus; not used by the app). No other new dependencies; saving to the gallery uses a ~40-line platform channel instead of a plugin. The release APK still has **no INTERNET permission**; share_plus adds a `FileProvider` (`com.inodes.brainbattle.flutter.share_provider`) for sharing the image.
 
@@ -54,6 +56,8 @@ flutter test integration_test --flavor dev   # on a phone/emulator
 ```
 
 ## 9. Test results (actually run, 2026-12-19)
+*First delivery. The final review's results are in §18.6.*
+
 | Gate | Result |
 |---|---|
 | `flutter analyze --fatal-infos` | **No issues found** |
@@ -81,7 +85,7 @@ Bugs found by the new tests and fixed before the PR: Profile freeze title overfl
 Known limitations:
 1. Not tested on a real Android phone (share sheet, gallery save, TalkBack, lifecycle) – see §13.
 2. Offline challenge scores are self-reported and can be edited by anyone; shown as "Unverified". Verified challenges are Phase 3.
-3. A 4-bit checksum misses about 3% of single-character typos; such a code opens a different (valid) challenge.
+3. ~~A 4-bit checksum misses about 3% of single-character typos.~~ Fixed in the final review: new codes (format v2) detect every single-character substitution (§18.4). Old v1 codes keep the CRC-4 behaviour.
 4. Achievements unlocked before this update are dated at first launch of Phase 2, not at the original play.
 5. Only one unfinished Practice session and one unfinished challenge play are kept; starting a new one abandons the old one (its answered puzzles still count for stats).
 6. Reaction trials and Memory display restart on resume (as in Phase 1).
@@ -142,7 +146,7 @@ Practice: 300/300 target met (60 per category). Daily: 150 of 600 (gap 450; reco
 | No Firebase/AdMob/analytics/leaderboards/IAP/sync | PASS |
 
 ## 16. Phase 3 dependencies
-- Port challenge codes and selection to TypeScript using `challenge_codes_v1.json`; server challenges (GDD §8.2) can reuse the Practice pool and `sinceMajor` rule.
+- Port challenge codes and selection to TypeScript using `challenge_codes_v1.json` and `challenge_codes_v2.json` (a reference verifier already exists in `shared-test-vectors/ts/`); server challenges (GDD §8.2) can reuse the Practice pool and `sinceMajor` rule.
 - Sync `achievements` (stable ids, `synced_at`) and Practice/XP totals if wanted; decide whether XP should become server-derived.
 - Verified Daily scores will make Speed Demon/Perfect 5 trustworthy for leaderboards; offline ones stay local.
 - Optional App Links once a domain/hosting exists (D-43).
@@ -150,3 +154,82 @@ Practice: 300/300 target met (60 per category). Daily: 150 of 600 (gap 450; reco
 
 ## 17. GitHub
 Branch `claude/phase-2-retention-sharing`; logical commits (practice bank → domain → database → screens → content expansion → vectors → tests/CI → e2e/screenshots → docs). PR against `main`, **not merged**. Phase 3 not started.
+
+## 18. Final Independent Review and Acceptance Preparation
+*Added 2026-12-19 for Faiz's brief "Phase 2 Final Review, Required Fixes & Acceptance Preparation". Statuses: PASS, FIXED, NOT RUN, NEEDS MY DECISION (Faiz), BLOCKED.*
+
+### 18.1 Scope and method
+The whole PR #3 diff against `main` (`6291130`) was re-read: Practice and its 300-puzzle pool, hints and retry, the XP cap, achievements, profile and levels, freezes, Brain Score isolation, result images and sharing, challenges, challenge history and persistence, and the v1→v2 migration. Each area was checked for data loss, wrong scoring, duplicate selection, session corruption, timer and lifecycle problems, accessibility and overflow. Findings were confirmed with a failing test before being fixed.
+
+Phase 1 regression: **all 249 original Phase 1 tests from `main`, unmodified, pass against the Phase 2 code** (run separately from `main`'s `app/test` folder). Outcome: **PASS**.
+
+Daily never reaches Practice or challenges: Practice and challenge selection read only `practice_v1.json`; the loader, the validator and CI reject a Practice bank that shares an id or content with the Daily bank; tests check all 300 Practice puzzles and 500 random challenge codes. **PASS**.
+
+### 18.2 Defects found and fixed
+| # | Severity | Defect | Fix | Status |
+|---|---|---|---|---|
+| R1 | Medium | A pasted share message whose code had a typo said "wrong length" or "invalid character" (the whole message was parsed), which hides the real problem | The code-shaped part of a message is parsed on its own, so a typo gets "That code doesn't look right" | FIXED (test: "a typo inside a pasted message gives the specific error") |
+| R2 | Medium | A pasted message whose line break was dropped by the one-line field ("…BB-XXXX-XXXXOpen Brain Battle…") was rejected | The code is still found inside a message; a bare code with an extra character still says "wrong length" | FIXED (unit tests + the challenge widget test) |
+| R3 | Low | Opening a Practice/challenge session that had been replaced by a newer one showed it as finished and sent the player to a summary that could not load | Shows "This session was replaced by a newer one." | FIXED (widget test fails without the fix) |
+| R4 | Low | Saved challenges were rebuilt as format-1 codes only | The stored canonical code is re-parsed, so it keeps its own format version | FIXED (needed for 18.4; test: "a saved version-1 challenge still loads") |
+| R5 | Improvement | ~2.8% of single-character typos in a v1 code open another valid challenge | Challenge code format v2 (18.4) | FIXED for new codes |
+
+Reviewed with no defect found: Practice timing, checkpoints and resume; hint and retry remove the speed bonus; one retry per puzzle; the lifecycle pause; XP cap of 100 per UTC day; Practice and challenges never change Daily scores, the streak or the Brain Score; achievements unlock once; freezes; challenge history persistence. Achievement stats count every completed Daily, including ones dated after "today" if the phone's clock was moved back; those are real plays, unlocks are permanent anyway, and the streak is bounded by today as before, so this is intended behaviour, not a defect. No overflow was found in a new automated pass over every Phase 2 screen at **2.0 text scale** on 360×640 and 480×1000 (Practice with a wrong answer and "show answer", summary, share sheet, challenges, profile, achievements).
+
+### 18.3 The nine puzzle decisions
+All nine applied as decided; details and evidence are in `docs/PHASE1_FINAL_ACCEPTANCE_REPORT.md` §5. Summary: log-000019 reworded; log-000017 states the shared parents; num-000013 → 1; num-000027 relabelled 3 → 1 after reassessment (one times-table fact, like num-000009); num-000005 and num-000011 labels swapped; mem-000014/017/022/029 now ask the 3rd/4th/3rd/4th symbol; odd-000010 and odd-000020 replaced with new tiles (heart among hexagons; 2 hearts among 3s); Reaction labels kept. IDs preserved, `rev` 2 on each changed puzzle, no duplicates, every other puzzle and the whole Practice bank byte-identical. A new validator rule (D-54) rejects Daily odd-one-out near-repeats, with tests. Status: **FIXED**.
+
+Other flagged content, not in the nine (NEEDS MY DECISION): Practice odd-one-out near-repeats (5 inside Practice, 9 against Daily, mostly rotation puzzles); Practice "missing sign" items share the Daily template; Practice difficulty labels have no human review yet. Changing Practice content would change which puzzles existing challenge codes show, so nothing was changed.
+
+### 18.4 Challenge code format v2
+- **Format:** still `BB-XXXX-XXXX`, 8 Crockford Base32 characters. 40 bits = version (4) = **2** | bank major (10) | seed (21) | **check character** (5). The check character makes Σ α^(i+1)·cᵢ = 0 over the 8 characters in GF(32) (α = 2, polynomial x⁵+x²+1). D-47.
+- **Typo detection, as tested:**
+  - Every single-character substitution, at any position, in **any** v2 code: detected. This follows from the algebra (an error e at position i changes the sum by α^(i+1)·e ≠ 0), and the test checks it exhaustively for all 8 positions × 31 error values. It also checks 3,000 generated codes × every substitution (744,000 cases), all rejected.
+  - Swapping two neighbouring characters: detected for every code **the app creates**, because generation skips seeds where a swap (or a substitution) gives another valid code of any version (D-48; about 13% of draws skipped). Checked on the same 3,000 codes. Not guaranteed for hand-made v2 codes.
+  - Missing or extra characters: rejected as "wrong length" (all positions, 3,000 codes).
+  - Two or more wrong characters: **not** guaranteed; most are caught, some can form another valid code. No claim of perfect typo detection is made.
+  - Lowercase, spaces, dashes, underscores and the `BB` prefix are accepted; I/L read as 1 and O as 0.
+- **Backward compatibility (D-49, D-50):** v1 codes (CRC-4, 22-bit seed) are still accepted forever and select **exactly the same five puzzles** as before (`challenge_codes_v1.json` codes and selections are byte-identical). The app only creates v2 codes. Saved challenges keep their code. Unknown versions say "check for a typo, or update the app". Version 2 codes start with 4 or 5; v1 codes start with 2 or 3, so both are easy to tell apart. No database migration was needed.
+- **Vectors:** `shared-test-vectors/challenge_codes_v2.json` (10 codes, 17 parse cases including errors, v1 codes, an unsupported version and a swap, 20 generated codes with 3 skipped, and selections) is produced by the independent Python reference. A second independent implementation in TypeScript (`shared-test-vectors/ts/verify_challenge_codes.ts`, Node 22, no dependencies) checks both vector files: **59 checks match**, now run in CI. Dart tests check the same files. Dart/Python/TypeScript compatibility: **PASS**.
+
+### 18.5 Data safety
+| Check | Evidence | Status |
+|---|---|---|
+| Phase 1 progress preserved; migration v1 → latest (v2) | `migration_test.dart`: schema matches the exported v2 schema; a real Phase 1 (v1) database upgraded keeps every completed Daily and its scores (the source of the streak and Brain Score) and an unfinished Daily at its exact position and time; earned achievements are back-filled once | PASS |
+| Interruptions and restarts | Repository resume tests; widget tests "leaving mid-session and coming back resumes it" and background pause; Linux e2e "leaving at puzzle 3 and relaunching resumes at puzzle 3" | PASS (automated) · on-device NOT RUN |
+| Practice and challenges never touch streak or Brain Score | "Practice never changes Daily scores, streak or Brain Score"; challenge plays earn no Practice XP | PASS |
+| XP cap 100 per UTC day | "stats, play counts and the 100 XP daily cap" | PASS |
+| Hints and retries give no speed bonus | Domain and widget tests | PASS |
+| Claimed scores are unverified | Shown as "Unverified"; scores over 1000 ignored | PASS |
+| Business logic outside widgets | `lib/domain` has no Flutter imports | PASS |
+| Offline-first; no Firebase, AdMob, analytics, sync, IAP | No network code; release APK has no INTERNET permission | PASS |
+
+### 18.6 Test results (actually run, 2026-12-19, at the final commit)
+| Gate | Result |
+|---|---|
+| `flutter test` | **641 passed, 0 failed** (was 619). Includes 450 per-puzzle playability tests, 26 challenge-code tests, 23 validator tests, 19 Practice/challenge tests, 13 Phase 2 repository tests, 2 migration tests, 11 Phase 2 widget flow tests |
+| Phase 1 regression (main's 249 tests, unmodified) | **249 passed** |
+| `flutter analyze --fatal-infos` | **No issues found** |
+| `validate_bank.dart` | OK: Daily 150, Practice 300, no shared ids or content |
+| Generator reproducible / Python vectors / TypeScript verifier | No diff / no diff / 59 checks OK |
+| Integration tests on **Linux desktop** (xvfb) | **3 passed** (2 Phase 1 flows, Mixed Practice). Android NOT RUN (no emulator: no KVM here) |
+| Coverage | NOT RUN again (last measured at first delivery, §9) |
+| APKs (`aapt2 dump badging`) | dev debug `com.inodes.brainbattle.dev` "Brain Battle Dev"; prod debug `com.inodes.brainbattle`; prod release 60.7 MB, minSdk 24, targetSdk 36, **no INTERNET permission** |
+| Physical device tests | **NOT RUN** (no phone or emulator; checklist below) |
+
+### 18.7 Remaining limitations
+1. Nothing tested on a real Android phone (share sheet, gallery save, TalkBack, lifecycle, upgrade over a Phase 1 install).
+2. Offline scores are self-reported and unverified (by design until Phase 3).
+3. Multi-character typos in a challenge code can still form another valid code; v1 codes keep CRC-4 (~2.8% of single typos pass).
+4. Daily pool is 150 of 600 (gap 450, see 18.9).
+5. Items 4–8 of §11 are unchanged.
+
+### 18.8 Manual phone checklist
+§13 still applies, plus: (a) create a challenge and check its code starts with 4 or 5; (b) enter a code with one character changed → "That code doesn't look right"; (c) paste a whole share message from WhatsApp → the code and "Unverified" score appear; (d) play the four reworded/relabelled Daily puzzles when they come up (no action needed).
+
+### 18.9 Daily content gap (Part G)
+Daily has 30 puzzles per category (150); the launch target is 120 per category (600): a gap of **450**. Not generated now. Planned for Phases 3–4, finished before the Phase 5 closed test, and recorded in `docs/COST_AND_RELEASE_PLAN.md` §5. The Daily and Practice pools stay separate (separate files, validator rule D-33).
+
+### 18.10 Known issues needing Faiz's decision
+1. Practice near-repeats and difficulty review (18.3).
+2. Merge PR #3 after phone testing, or before. Phase 3 has not been started.

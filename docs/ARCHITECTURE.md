@@ -85,7 +85,7 @@ brain-battle/
 | `challenges` | Code (canonical, primary key), role created/received, bank major, seed, claimed score (unverified), shared time, own play id |
 | `achievements` | Stable id (primary key), unlocked time, `synced_at` (null; for Phase 3 sync) |
 
-Upgrade v1 → v2 only creates tables (DECISIONS D-45). Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
+Upgrade v1 → v2 only creates tables (DECISIONS D-45). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
 
 ## 5. Backend (Phase 3)
 
@@ -128,7 +128,7 @@ The bundled bank includes answers (needed offline), so bundled puzzles cannot be
 | T5 | Multi-account farming | Many anonymous accounts | App Check, per-IP/UID rate limits, leaderboards show only accounts with ≥ 1 completed day; ban flag on profile | Medium |
 | T6 | Impersonation | Write to another user's profile | Rules `request.auth.uid == uid`; profile writes via function for validated fields | Low |
 | T7 | Private data exposure | Read other users' attempts | Rules: attempts readable only by owner; public fields copied to leaderboard entries | Low |
-| T8 | Challenge code brute force | Enumerate codes | 8-char base32 (~1.1×10¹² space), rate limit lookups, 7-day expiry, codes reveal only display name + score | Low |
+| T8 | Challenge code brute force | Enumerate codes | Offline codes (Phase 2) hold no secret: any valid code just selects 5 Practice puzzles, and scores are labelled unverified. Server codes (Phase 3): 8-char base32 (~1.1×10¹² space), rate limit lookups, 7-day expiry, codes reveal only display name + score | Low |
 | T9 | Offensive display names | Slurs on leaderboard | Length/charset limits, blocklist, report-free MVP: default generated names ("Swift Owl 42"); custom names optional | Medium |
 | T10 | Cost attack (DoS on functions) | Spam callable | App Check enforcement, `maxInstances`, rate limits, budget alerts + Functions spend cap | Medium |
 | T11 | Secret leakage | Keys in repo | No service-account keys in app or repo; `google-services.json` is not secret but kept per-flavor; signing keys outside repo; secret scanning on GitHub | Low |

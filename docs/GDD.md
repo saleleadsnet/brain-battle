@@ -142,7 +142,9 @@ Server issues an attempt with server start time per puzzle; client submits answe
 - Share text: "I scored 812 on Brain Battle! Beat me: BB-7K4Q-X9MD" plus an optional link. The creator's score travels in the text/link and is labelled "unverified".
 - If the recipient's bank version is older, the app explains that an update is needed. The checksum catches typos.
 
-**Phase 2 implementation notes (2026-12-19):** CRC-4 checksum, Practice-pool selection and the `sinceMajor` rule are specified in DECISIONS D-34, D-41 and D-42 and pinned by `shared-test-vectors/challenge_codes_v1.json`. Deep links were not built in Phase 2 (D-43).
+**Phase 2 final review (2026-12-19):** new codes use format version 2 (DECISIONS D-47 to D-50): version (4) | bank major (10) | seed (21) | one GF(32) check character, still 8 characters shown as `BB-XXXX-XXXX`. It detects every single-character substitution, and the app only creates codes where swapping two neighbouring characters also cannot form another valid code. Version 1 codes (CRC-4) are still accepted and keep their puzzles; the app no longer creates them. Pinned by `shared-test-vectors/challenge_codes_v2.json` and checked by an independent TypeScript verifier in CI.
+
+**Phase 2 implementation notes (2026-12-19):** CRC-4 checksum (format version 1), Practice-pool selection and the `sinceMajor` rule are specified in DECISIONS D-34, D-41 and D-42 and pinned by `shared-test-vectors/challenge_codes_v1.json`. Deep links were not built in Phase 2 (D-43).
 
 ### 8.2 Server challenge (Phase 3)
 Random 8-char code created by a Cloud Function, stores the creator's verified score, 7-day expiry, max 20 creations per user per day, rate-limited lookups. Opening it shows creator display name + score, then the same set.
