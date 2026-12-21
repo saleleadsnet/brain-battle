@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'app/providers.dart';
+import 'features/achievements/achievement_notifier.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,10 +24,16 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
 
-  runApp(
-    ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: const BrainBattleApp(),
-    ),
+  final container = ProviderContainer(
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
   );
+  // Silently unlock anything already earned (e.g. after updating from
+  // Phase 1) so old play doesn't trigger a burst of banners later.
+  try {
+    await container.read(achievementNotifierProvider.notifier).check(announce: false);
+  } on Object catch (e) {
+    debugPrint('Achievement start-up check failed: $e');
+  }
+
+  runApp(UncontrolledProviderScope(container: container, child: const BrainBattleApp()));
 }

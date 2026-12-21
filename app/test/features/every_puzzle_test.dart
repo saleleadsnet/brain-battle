@@ -16,9 +16,9 @@ import '../helpers/play.dart';
 
 /// Renders every puzzle in the shipped bank on a small phone, answers it
 /// correctly through the UI, and checks the domain grades it fully correct.
-/// This proves each of the 150 bundled puzzles is playable.
+/// This proves each bundled Daily and Practice puzzle is playable.
 void main() {
-  for (final p in testBank.puzzles) {
+  for (final p in [...testBank.puzzles, ...testPracticeBank.puzzles]) {
     testWidgets('${p.id} (${p.category.id}) is playable and gradable', (tester) async {
       usePhoneSize(tester, size: const Size(360, 640));
       SharedPreferences.setMockInitialValues({'settings.sound': false, 'settings.haptics': false});

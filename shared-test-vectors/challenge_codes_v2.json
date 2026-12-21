@@ -1,0 +1,298 @@
+{
+  "formatVersion": 2,
+  "check": "sum over i=0..7 of alpha^(i+1) * c_i == 0 in GF(32), alpha=2, poly x^5+x^2+1",
+  "practiceBankVersion": "practice-1.0",
+  "practiceMajorVersion": 1,
+  "codes": [
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 0,
+      "check": 28,
+      "code": "4020000W",
+      "display": "BB-4020-000W",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 1,
+      "check": 14,
+      "code": "4020001E",
+      "display": "BB-4020-001E",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "check": 20,
+      "code": "4023RJ0M",
+      "display": "BB-4023-RJ0M",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 2097151,
+      "check": 3,
+      "code": "403ZZZZ3",
+      "display": "BB-403Z-ZZZ3",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 1048576,
+      "check": 11,
+      "code": "4030000B",
+      "display": "BB-4030-000B",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 2,
+      "seed": 42,
+      "check": 13,
+      "code": "404001AD",
+      "display": "BB-4040-01AD",
+      "typoSafe": false
+    },
+    {
+      "version": 2,
+      "bankMajor": 1023,
+      "seed": 2097151,
+      "check": 10,
+      "code": "5ZZZZZZA",
+      "display": "BB-5ZZZ-ZZZA",
+      "typoSafe": false
+    },
+    {
+      "version": 2,
+      "bankMajor": 7,
+      "seed": 987654,
+      "check": 26,
+      "code": "40EY4G6T",
+      "display": "BB-40EY-4G6T",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 31337,
+      "check": 13,
+      "code": "4020YK9D",
+      "display": "BB-4020-YK9D",
+      "typoSafe": true
+    },
+    {
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 777777,
+      "check": 17,
+      "code": "402QQHHH",
+      "display": "BB-402Q-QHHH",
+      "typoSafe": true
+    }
+  ],
+  "generator": {
+    "prngSeed": 20261219,
+    "bankMajor": 1,
+    "codes": [
+      "4020B8E7",
+      "4038DET0",
+      "403HCCXD",
+      "4031381F",
+      "402JJKK4",
+      "403NJNG7",
+      "403170T0",
+      "402QRS47",
+      "402VACTM",
+      "402AZPQR",
+      "402SD9QK",
+      "4021R8CG",
+      "403TK7M3",
+      "403V3A8E",
+      "40373CXZ",
+      "4030XJFF",
+      "40396B6K",
+      "403W4V0Y",
+      "4021WA35",
+      "4034VMYM"
+    ],
+    "skippedUnsafe": 3
+  },
+  "parse": [
+    {
+      "input": "BB-4023-RJ0M",
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "4023RJ0M"
+    },
+    {
+      "input": "4023rj0m",
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "4023RJ0M"
+    },
+    {
+      "input": " bb 4023 RJ0M ",
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "4023RJ0M"
+    },
+    {
+      "input": "4O23RJOM",
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "4023RJ0M"
+    },
+    {
+      "input": "bb_4023_RJ0M",
+      "version": 2,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "4023RJ0M"
+    },
+    {
+      "input": "2021W901",
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": "BB-2021-W901",
+      "version": 1,
+      "bankMajor": 1,
+      "seed": 123456,
+      "code": "2021W901"
+    },
+    {
+      "input": "",
+      "error": "empty"
+    },
+    {
+      "input": "BB-1234",
+      "error": "wrongLength"
+    },
+    {
+      "input": "4023RJ0",
+      "error": "wrongLength"
+    },
+    {
+      "input": "4023RJ0M0",
+      "error": "wrongLength"
+    },
+    {
+      "input": "4023RJ0U",
+      "error": "invalidCharacter"
+    },
+    {
+      "input": "4023RJ0*",
+      "error": "invalidCharacter"
+    },
+    {
+      "input": "4024RJ0M",
+      "error": "checksum"
+    },
+    {
+      "input": "4032RJ0M",
+      "error": "checksum"
+    },
+    {
+      "input": "6020002P",
+      "error": "unsupportedVersion"
+    },
+    {
+      "input": "0020002H",
+      "error": "unsupportedVersion"
+    }
+  ],
+  "selection": [
+    {
+      "code": "4020000W",
+      "puzzleIds": [
+        "pmem-000035",
+        "pnum-000008",
+        "podd-000043",
+        "plog-000014",
+        "prea-000015"
+      ]
+    },
+    {
+      "code": "4020001E",
+      "puzzleIds": [
+        "pmem-000024",
+        "pnum-000040",
+        "podd-000048",
+        "plog-000009",
+        "prea-000007"
+      ]
+    },
+    {
+      "code": "4023RJ0M",
+      "puzzleIds": [
+        "pmem-000022",
+        "pnum-000046",
+        "podd-000052",
+        "plog-000022",
+        "prea-000023"
+      ]
+    },
+    {
+      "code": "403ZZZZ3",
+      "puzzleIds": [
+        "pmem-000019",
+        "pnum-000032",
+        "podd-000037",
+        "plog-000022",
+        "prea-000014"
+      ]
+    },
+    {
+      "code": "4030000B",
+      "puzzleIds": [
+        "pmem-000045",
+        "pnum-000013",
+        "podd-000006",
+        "plog-000014",
+        "prea-000059"
+      ]
+    },
+    {
+      "code": "4020YK9D",
+      "puzzleIds": [
+        "pmem-000011",
+        "pnum-000051",
+        "podd-000028",
+        "plog-000015",
+        "prea-000016"
+      ]
+    },
+    {
+      "code": "402QQHHH",
+      "puzzleIds": [
+        "pmem-000008",
+        "pnum-000018",
+        "podd-000009",
+        "plog-000001",
+        "prea-000030"
+      ]
+    },
+    {
+      "code": "2021W901",
+      "puzzleIds": [
+        "pmem-000026",
+        "pnum-000044",
+        "podd-000024",
+        "plog-000016",
+        "prea-000026"
+      ]
+    }
+  ]
+}

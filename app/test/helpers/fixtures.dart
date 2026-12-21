@@ -11,6 +11,13 @@ Object? readJson(String path) => jsonDecode(File(path).readAsStringSync());
 PuzzleBank loadBundledBank() =>
     PuzzleBankLoader.parseAndValidate(File('assets/puzzles/bank_v1.json').readAsStringSync());
 
+/// The real bundled Practice bank, validated against the Daily bank.
+PuzzleBank loadBundledPracticeBank([PuzzleBank? daily]) =>
+    PuzzleBankLoader.parseAndValidatePractice(
+      File('assets/puzzles/practice_v1.json').readAsStringSync(),
+      daily ?? loadBundledBank(),
+    );
+
 Map<String, Object?> vectors(String name) =>
     readJson('../shared-test-vectors/$name') as Map<String, Object?>;
 

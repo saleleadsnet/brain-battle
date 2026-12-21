@@ -76,6 +76,17 @@ brain-battle/
 - **Error handling:** `FlutterError.onError` and `PlatformDispatcher.onError` → Crashlytics (Phase 4) / debug log before. No PII in logs.
 - **Flavors:** `dev` (test ad IDs, emulator/dev Firebase project) and `prod`. Config via `--dart-define-from-file=config/dev.json` (gitignored values; a committed `config/example.json`). Android `applicationIdSuffix ".dev"` for dev.
 
+### 4.1 Local schema (Phase 2, Drift schema v3)
+| Table | Purpose |
+|---|---|
+| `daily_sessions`, `puzzle_results` | Phase 1 Daily 5 (unchanged) |
+| `play_sessions` | One Practice session or challenge play: kind, category (null = Mixed), challenge code, bank version, puzzle ids, position, elapsed time, hint taken on the current puzzle (v3), status, total |
+| `play_results` | One row per answered puzzle: score parts, hint used, retried, first-try correct, UTC day (for the Practice XP cap) |
+| `challenges` | Code (canonical, primary key), role created/received, bank major, seed, claimed score (unverified), shared time, own play id |
+| `achievements` | Stable id (primary key), unlocked time, `synced_at` (null; for Phase 3 sync) |
+
+Upgrade v1 → v2 only creates tables (DECISIONS D-45); v2 → v3 only adds `play_sessions.current_hint_used` (D-56). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Elapsed time is saved every 2 s and on pause, but never while an answer is being saved, so it cannot land on the next puzzle (D-59). Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
+
 ## 5. Backend (Phase 3)
 
 ### 5.1 Services
@@ -106,6 +117,8 @@ If offline at start, the app plays the local daily; the result is stored locally
 ### 5.3 Answer secrecy
 The bundled bank includes answers (needed offline), so bundled puzzles cannot be competitive. The **competitive pool lives only on the server**: public puzzle content in `dailyChallenges/{dateKey}` is returned only via `startAttempt` (not readable before the day starts), answers in `puzzleAnswers/{puzzleId}` are readable only by the Admin SDK. Online daily = server set; offline daily = local set; they differ, and the UI says which one the player has.
 
+**Content status (2026-12-21):** the bundled Daily bank has 150 of the 600 puzzles planned for launch; 450 are still to be added before final release. The server-only competitive pool does not exist yet and must be separate content, because the bundled bank and this repository are public.
+
 ## 6. Threat model (STRIDE-lite)
 
 | # | Threat | Example | Mitigation | Residual risk |
@@ -117,7 +130,7 @@ The bundled bank includes answers (needed offline), so bundled puzzles cannot be
 | T5 | Multi-account farming | Many anonymous accounts | App Check, per-IP/UID rate limits, leaderboards show only accounts with ≥ 1 completed day; ban flag on profile | Medium |
 | T6 | Impersonation | Write to another user's profile | Rules `request.auth.uid == uid`; profile writes via function for validated fields | Low |
 | T7 | Private data exposure | Read other users' attempts | Rules: attempts readable only by owner; public fields copied to leaderboard entries | Low |
-| T8 | Challenge code brute force | Enumerate codes | 8-char base32 (~1.1×10¹² space), rate limit lookups, 7-day expiry, codes reveal only display name + score | Low |
+| T8 | Challenge code brute force | Enumerate codes | Offline codes (Phase 2) hold no secret: any valid code just selects 5 Practice puzzles, and scores are labelled unverified. Server codes (Phase 3): 8-char base32 (~1.1×10¹² space), rate limit lookups, 7-day expiry, codes reveal only display name + score | Low |
 | T9 | Offensive display names | Slurs on leaderboard | Length/charset limits, blocklist, report-free MVP: default generated names ("Swift Owl 42"); custom names optional | Medium |
 | T10 | Cost attack (DoS on functions) | Spam callable | App Check enforcement, `maxInstances`, rate limits, budget alerts + Functions spend cap | Medium |
 | T11 | Secret leakage | Keys in repo | No service-account keys in app or repo; `google-services.json` is not secret but kept per-flavor; signing keys outside repo; secret scanning on GitHub | Low |

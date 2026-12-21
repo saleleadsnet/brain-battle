@@ -6,6 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/date_keys.dart';
 import '../data/bank/puzzle_bank_loader.dart';
 import '../data/db/app_database.dart';
+import '../data/achievement_repository.dart';
+import '../data/challenge_repository.dart';
+import '../data/play_repository.dart';
 import '../data/progress_repository.dart';
 import '../data/settings/settings_repository.dart';
 import '../domain/models/puzzle.dart';
@@ -32,6 +35,26 @@ final puzzleBankProvider = FutureProvider<PuzzleBank>(
   (ref) => PuzzleBankLoader(rootBundle).load(),
   // An invalid bundled bank will not fix itself; show the error instead.
   retry: (_, _) => null,
+);
+
+/// The bundled Practice bank (Phase 2), validated against the Daily bank so
+/// Practice and challenges can never show a Daily puzzle.
+final practiceBankProvider = FutureProvider<PuzzleBank>(
+  (ref) async =>
+      PuzzleBankLoader(rootBundle).loadPractice(await ref.watch(puzzleBankProvider.future)),
+  retry: (_, _) => null,
+);
+
+final playRepositoryProvider = Provider<PlayRepository>(
+  (ref) => PlayRepository(ref.watch(databaseProvider)),
+);
+
+final challengeRepositoryProvider = Provider<ChallengeRepository>(
+  (ref) => ChallengeRepository(ref.watch(databaseProvider), ref.watch(playRepositoryProvider)),
+);
+
+final achievementRepositoryProvider = Provider<AchievementRepository>(
+  (ref) => AchievementRepository(ref.watch(databaseProvider)),
 );
 
 /// Current UTC day key, read from the zone clock (fakeable in tests).

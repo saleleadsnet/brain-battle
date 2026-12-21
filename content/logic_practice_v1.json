@@ -1,0 +1,899 @@
+{
+  "note": "Hand-written Logical Reasoning items for the Practice pool (Phase 2). Never copy Daily items here (the validator rejects duplicates). Edit here, then run tool/generate_bank.dart. Status stays 'approved' only after human review.",
+  "items": [
+    {
+      "id": "plog-000001",
+      "difficulty": 1,
+      "prompt": "Maya is faster than Omar. Omar is faster than Lin. Who is the slowest?",
+      "options": [
+        "Maya",
+        "Omar",
+        "Lin"
+      ],
+      "accepted": [
+        "Lin"
+      ],
+      "explanation": "Maya > Omar > Lin, so Lin is the slowest."
+    },
+    {
+      "id": "plog-000002",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: dog, cat, horse, table?",
+      "options": [
+        "dog",
+        "cat",
+        "horse",
+        "table"
+      ],
+      "accepted": [
+        "table"
+      ],
+      "explanation": "A table is furniture; the others are animals."
+    },
+    {
+      "id": "plog-000003",
+      "difficulty": 1,
+      "prompt": "All roses are flowers. This plant is a rose. Which statement must be true?",
+      "options": [
+        "This plant is a flower",
+        "This plant is not a flower",
+        "All flowers are roses",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "This plant is a flower"
+      ],
+      "explanation": "Every rose is a flower, and this plant is a rose, so it is a flower."
+    },
+    {
+      "id": "plog-000004",
+      "difficulty": 1,
+      "prompt": "If the alarm rings, Pia wakes up. The alarm rang. What follows?",
+      "options": [
+        "Pia woke up",
+        "Pia kept sleeping",
+        "The alarm is broken",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "Pia woke up"
+      ],
+      "explanation": "The condition (the alarm rang) is met, so the result (Pia wakes up) follows."
+    },
+    {
+      "id": "plog-000005",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: spoon, fork, knife, pillow?",
+      "options": [
+        "spoon",
+        "fork",
+        "knife",
+        "pillow"
+      ],
+      "accepted": [
+        "pillow"
+      ],
+      "explanation": "Spoon, fork and knife are used for eating; a pillow is not."
+    },
+    {
+      "id": "plog-000006",
+      "difficulty": 1,
+      "prompt": "A jug holds more than a cup. The cup holds more than a spoon. Which holds the least?",
+      "options": [
+        "jug",
+        "cup",
+        "spoon"
+      ],
+      "accepted": [
+        "spoon"
+      ],
+      "explanation": "Jug > cup > spoon, so the spoon holds the least."
+    },
+    {
+      "id": "plog-000007",
+      "difficulty": 1,
+      "prompt": "Leo has 3 apples. Nia has more apples than Leo but fewer than 5. How many apples does Nia have?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "More than 3 and fewer than 5 leaves only 4."
+    },
+    {
+      "id": "plog-000008",
+      "difficulty": 1,
+      "prompt": "No birds have teeth. A sparrow is a bird. Which statement must be true?",
+      "options": [
+        "A sparrow has no teeth",
+        "A sparrow has teeth",
+        "Some birds have teeth",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "A sparrow has no teeth"
+      ],
+      "explanation": "No bird has teeth and a sparrow is a bird, so a sparrow has no teeth."
+    },
+    {
+      "id": "plog-000009",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: hot, warm, cold, heavy?",
+      "options": [
+        "hot",
+        "warm",
+        "cold",
+        "heavy"
+      ],
+      "accepted": [
+        "heavy"
+      ],
+      "explanation": "Hot, warm and cold describe temperature; heavy describes weight."
+    },
+    {
+      "id": "plog-000010",
+      "difficulty": 1,
+      "prompt": "Today is Monday. What day will it be in two days?",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "accepted": [
+        "Wednesday"
+      ],
+      "explanation": "Monday + 1 day = Tuesday, + 2 days = Wednesday."
+    },
+    {
+      "id": "plog-000011",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: river, lake, ocean, mountain?",
+      "options": [
+        "river",
+        "lake",
+        "ocean",
+        "mountain"
+      ],
+      "accepted": [
+        "mountain"
+      ],
+      "explanation": "A mountain is land; the others are bodies of water."
+    },
+    {
+      "id": "plog-000012",
+      "difficulty": 1,
+      "prompt": "Three friends sit in a row. Eva sits to the left of Max. Max sits to the left of Sol. Who sits in the middle?",
+      "options": [
+        "Eva",
+        "Max",
+        "Sol"
+      ],
+      "accepted": [
+        "Max"
+      ],
+      "explanation": "From the left the order is Eva, Max, Sol."
+    },
+    {
+      "id": "plog-000013",
+      "difficulty": 2,
+      "prompt": "All glints are frabs. No frabs are blue. Which statement must be true?",
+      "options": [
+        "No glints are blue",
+        "Some glints are blue",
+        "All frabs are glints",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "No glints are blue"
+      ],
+      "explanation": "Every glint is a frab and no frab is blue, so no glint is blue."
+    },
+    {
+      "id": "plog-000014",
+      "difficulty": 2,
+      "prompt": "Some dogs are puppies. All puppies are young. Which statement must be true?",
+      "options": [
+        "Some dogs are young",
+        "All dogs are young",
+        "No dogs are young",
+        "All young animals are puppies"
+      ],
+      "accepted": [
+        "Some dogs are young"
+      ],
+      "explanation": "The dogs that are puppies are young, so some dogs are young."
+    },
+    {
+      "id": "plog-000015",
+      "difficulty": 2,
+      "prompt": "If it is sunny, Ravi rides his bike to school. Today Ravi did not ride his bike. What follows?",
+      "options": [
+        "It is not sunny today",
+        "It is sunny today",
+        "Ravi is ill",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "It is not sunny today"
+      ],
+      "explanation": "If it were sunny, Ravi would ride. He did not, so it is not sunny."
+    },
+    {
+      "id": "plog-000016",
+      "difficulty": 2,
+      "prompt": "If Jo studies, Jo passes the test. Jo passed the test. What follows?",
+      "options": [
+        "Jo studied",
+        "Jo did not study",
+        "Jo may or may not have studied",
+        "Jo failed"
+      ],
+      "accepted": [
+        "Jo may or may not have studied"
+      ],
+      "explanation": "Jo could also pass without studying, so we cannot tell."
+    },
+    {
+      "id": "plog-000017",
+      "difficulty": 2,
+      "prompt": "Four cars are parked in a row. The red car is at the far left. The blue car is next to the red car. The green car is not at the far right. Where is the white car?",
+      "options": [
+        "Far left",
+        "Second from the left",
+        "Second from the right",
+        "Far right"
+      ],
+      "accepted": [
+        "Far right"
+      ],
+      "explanation": "Red is 1st and blue 2nd. Green cannot be 4th, so it is 3rd, and white is 4th."
+    },
+    {
+      "id": "plog-000018",
+      "difficulty": 2,
+      "prompt": "Uma scored more than Ken but less than Abe. Dev scored less than Ken. Who scored the least?",
+      "options": [
+        "Uma",
+        "Ken",
+        "Abe",
+        "Dev"
+      ],
+      "accepted": [
+        "Dev"
+      ],
+      "explanation": "Abe > Uma > Ken > Dev."
+    },
+    {
+      "id": "plog-000019",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: bee, ant, butterfly, spider?",
+      "options": [
+        "bee",
+        "ant",
+        "butterfly",
+        "spider"
+      ],
+      "accepted": [
+        "spider"
+      ],
+      "explanation": "A spider has eight legs and is not an insect; the others are insects."
+    },
+    {
+      "id": "plog-000020",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: whisper, shout, mumble, listen?",
+      "options": [
+        "whisper",
+        "shout",
+        "mumble",
+        "listen"
+      ],
+      "accepted": [
+        "listen"
+      ],
+      "explanation": "Whisper, shout and mumble are ways of speaking; listening is not."
+    },
+    {
+      "id": "plog-000021",
+      "difficulty": 2,
+      "prompt": "Nadia is Omar's sister. Omar is Lila's father. How is Nadia related to Lila?",
+      "options": [
+        "Aunt",
+        "Mother",
+        "Sister",
+        "Cousin"
+      ],
+      "accepted": [
+        "Aunt"
+      ],
+      "explanation": "Nadia is the sister of Lila's father, so she is Lila's aunt."
+    },
+    {
+      "id": "plog-000022",
+      "difficulty": 2,
+      "prompt": "In a code, each letter moves back one place in the alphabet, so DOG is written CNF. How is BIRD written?",
+      "options": [
+        "AHQC",
+        "CJSE",
+        "AHRC",
+        "BHQC"
+      ],
+      "accepted": [
+        "AHQC"
+      ],
+      "explanation": "B→A, I→H, R→Q, D→C gives AHQC."
+    },
+    {
+      "id": "plog-000023",
+      "difficulty": 2,
+      "prompt": "If yesterday was Saturday, what day is tomorrow?",
+      "options": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Friday"
+      ],
+      "accepted": [
+        "Monday"
+      ],
+      "explanation": "Yesterday was Saturday, so today is Sunday and tomorrow is Monday."
+    },
+    {
+      "id": "plog-000024",
+      "difficulty": 2,
+      "prompt": "A train leaves at 9:40 and the trip takes 35 minutes. At what time does it arrive?",
+      "options": [
+        "10:05",
+        "10:15",
+        "10:25",
+        "10:35"
+      ],
+      "accepted": [
+        "10:15"
+      ],
+      "explanation": "20 minutes takes it to 10:00, and 15 more gives 10:15."
+    },
+    {
+      "id": "plog-000025",
+      "difficulty": 2,
+      "prompt": "Every student in the class has a pencil. Max has no pencil. Which statement must be true?",
+      "options": [
+        "Max is not in the class",
+        "Max is in the class",
+        "Max lost his pencil",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Max is not in the class"
+      ],
+      "explanation": "If Max were in the class he would have a pencil, but he does not."
+    },
+    {
+      "id": "plog-000026",
+      "difficulty": 2,
+      "prompt": "Which number does not belong: 4, 9, 16, 20?",
+      "options": [
+        "4",
+        "9",
+        "16",
+        "20"
+      ],
+      "accepted": [
+        "20"
+      ],
+      "explanation": "4, 9 and 16 are square numbers (2², 3², 4²); 20 is not."
+    },
+    {
+      "id": "plog-000027",
+      "difficulty": 2,
+      "prompt": "A clock shows exactly 3:00. What is the angle between the hour hand and the minute hand?",
+      "options": [
+        "45°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "accepted": [
+        "90°"
+      ],
+      "explanation": "The hands point at 12 and 3, a quarter of a full turn: 90°."
+    },
+    {
+      "id": "plog-000028",
+      "difficulty": 3,
+      "prompt": "Some writers are singers. No singers are shy. Which statement must be true?",
+      "options": [
+        "Some writers are not shy",
+        "No writers are shy",
+        "All writers are shy",
+        "Some singers are shy"
+      ],
+      "accepted": [
+        "Some writers are not shy"
+      ],
+      "explanation": "The writers who are singers are not shy."
+    },
+    {
+      "id": "plog-000029",
+      "difficulty": 3,
+      "prompt": "All vims are taks. All taks are lums. No lums are grees. Which statement must be true?",
+      "options": [
+        "No vims are grees",
+        "Some vims are grees",
+        "All lums are vims",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "No vims are grees"
+      ],
+      "explanation": "Every vim is a tak, every tak is a lum, and no lum is a gree."
+    },
+    {
+      "id": "plog-000030",
+      "difficulty": 3,
+      "prompt": "If the shop is open, the lights are on. If the lights are on, the door is unlocked. The door is locked. What follows?",
+      "options": [
+        "The shop is closed",
+        "The shop is open",
+        "The lights are on",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "The shop is closed"
+      ],
+      "explanation": "The door is locked, so the lights are off, so the shop is not open."
+    },
+    {
+      "id": "plog-000031",
+      "difficulty": 3,
+      "prompt": "Five people stand in a queue. Ana is first and Ed is last. Bo is in front of Di, and Di is in front of Cy. Who is third?",
+      "options": [
+        "Bo",
+        "Cy",
+        "Di",
+        "Ed"
+      ],
+      "accepted": [
+        "Di"
+      ],
+      "explanation": "The order is Ana, Bo, Di, Cy, Ed."
+    },
+    {
+      "id": "plog-000032",
+      "difficulty": 3,
+      "prompt": "Six chairs stand in a row, numbered 1 to 6 from the left. Pat sits in chair 2. Quinn sits two chairs to the right of Pat. Rae sits next to Quinn but not next to Pat. Which chair is Rae in?",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Quinn is in chair 4. Chair 3 is next to Pat, so Rae is in chair 5."
+    },
+    {
+      "id": "plog-000033",
+      "difficulty": 3,
+      "prompt": "A is taller than B. C is shorter than B. D is taller than A. Who is the second tallest?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "accepted": [
+        "A"
+      ],
+      "explanation": "D > A > B > C."
+    },
+    {
+      "id": "plog-000034",
+      "difficulty": 3,
+      "prompt": "If today is Wednesday, what day is four days after yesterday?",
+      "options": [
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "accepted": [
+        "Saturday"
+      ],
+      "explanation": "Yesterday was Tuesday; four days after Tuesday is Saturday."
+    },
+    {
+      "id": "plog-000035",
+      "difficulty": 3,
+      "prompt": "Which word does not belong: second, minute, hour, kilogram?",
+      "options": [
+        "second",
+        "minute",
+        "hour",
+        "kilogram"
+      ],
+      "accepted": [
+        "kilogram"
+      ],
+      "explanation": "Second, minute and hour measure time; a kilogram measures mass."
+    },
+    {
+      "id": "plog-000036",
+      "difficulty": 3,
+      "prompt": "Tara is older than Ben. Ben is older than Cole. Dana is younger than Cole. Eli is older than Tara. Who is in the middle by age?",
+      "options": [
+        "Tara",
+        "Ben",
+        "Cole",
+        "Eli"
+      ],
+      "accepted": [
+        "Ben"
+      ],
+      "explanation": "From oldest: Eli, Tara, Ben, Cole, Dana. Ben is third of five."
+    },
+    {
+      "id": "plog-000037",
+      "difficulty": 3,
+      "prompt": "In a code, each letter moves two places forward in the alphabet, so ACE is written CEG. How is MAP written?",
+      "options": [
+        "OCR",
+        "NBQ",
+        "OCQ",
+        "PCR"
+      ],
+      "accepted": [
+        "OCR"
+      ],
+      "explanation": "M→O, A→C, P→R gives OCR."
+    },
+    {
+      "id": "plog-000038",
+      "difficulty": 3,
+      "prompt": "If no one on the team is late, the coach is happy. Today the coach is not happy. What follows?",
+      "options": [
+        "Someone on the team was late",
+        "No one on the team was late",
+        "The coach was late",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "Someone on the team was late"
+      ],
+      "explanation": "If no one had been late, the coach would be happy. The coach is not, so someone was late."
+    },
+    {
+      "id": "plog-000039",
+      "difficulty": 3,
+      "prompt": "Every Monday, Lia swims. On every day that Lia swims, she eats pasta. Today Lia did not eat pasta. What follows?",
+      "options": [
+        "Today is not Monday",
+        "Today is Monday",
+        "Lia swam today",
+        "Nothing follows"
+      ],
+      "accepted": [
+        "Today is not Monday"
+      ],
+      "explanation": "No pasta means no swim, and no swim means it is not Monday."
+    },
+    {
+      "id": "plog-000040",
+      "difficulty": 3,
+      "prompt": "All of Sam's sisters are older than Sam. Rana is younger than Sam. Which statement must be true?",
+      "options": [
+        "Rana is not Sam's sister",
+        "Rana is Sam's sister",
+        "Rana is older than Sam's sisters",
+        "Nothing can be said"
+      ],
+      "accepted": [
+        "Rana is not Sam's sister"
+      ],
+      "explanation": "Every sister of Sam is older than Sam; Rana is younger, so she is not one."
+    },
+    {
+      "id": "plog-000041",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: shirt, sock, jacket, spoon?",
+      "options": [
+        "shirt",
+        "sock",
+        "jacket",
+        "spoon"
+      ],
+      "accepted": [
+        "spoon"
+      ],
+      "explanation": "A spoon is for eating; the others are clothes."
+    },
+    {
+      "id": "plog-000042",
+      "difficulty": 1,
+      "prompt": "Lina gives 2 sweets to Ray. Ray now has 6 sweets. How many did Ray have before?",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "8"
+      ],
+      "accepted": [
+        "4"
+      ],
+      "explanation": "Ray had 6 − 2 = 4 before Lina's gift."
+    },
+    {
+      "id": "plog-000043",
+      "difficulty": 1,
+      "prompt": "Ben has 2 more pens than Ali. Ali has 3 pens. How many pens does Ben have?",
+      "options": [
+        "5",
+        "1",
+        "6",
+        "3"
+      ],
+      "accepted": [
+        "5"
+      ],
+      "explanation": "Ben has 3 + 2 = 5 pens."
+    },
+    {
+      "id": "plog-000044",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: bread, rice, pasta, plate?",
+      "options": [
+        "bread",
+        "rice",
+        "pasta",
+        "plate"
+      ],
+      "accepted": [
+        "plate"
+      ],
+      "explanation": "A plate is something you eat from; the others are foods."
+    },
+    {
+      "id": "plog-000045",
+      "difficulty": 1,
+      "prompt": "Today is Friday. What day was it three days ago?",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Monday",
+        "Thursday"
+      ],
+      "accepted": [
+        "Tuesday"
+      ],
+      "explanation": "Counting back from Friday: Thursday, Wednesday, Tuesday."
+    },
+    {
+      "id": "plog-000046",
+      "difficulty": 1,
+      "prompt": "A melon weighs more than an orange. The orange weighs more than a grape. Which weighs the most?",
+      "options": [
+        "melon",
+        "orange",
+        "grape"
+      ],
+      "accepted": [
+        "melon"
+      ],
+      "explanation": "Melon > orange > grape, so the melon is heaviest."
+    },
+    {
+      "id": "plog-000047",
+      "difficulty": 1,
+      "prompt": "Which number does not belong: 3, 5, 7, 10?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "accepted": [
+        "10"
+      ],
+      "explanation": "10 is even; 3, 5 and 7 are odd."
+    },
+    {
+      "id": "plog-000048",
+      "difficulty": 1,
+      "prompt": "Which word does not belong: nose, ear, elbow, eye?",
+      "options": [
+        "nose",
+        "ear",
+        "elbow",
+        "eye"
+      ],
+      "accepted": [
+        "elbow"
+      ],
+      "explanation": "The elbow is on the arm; the others are on the head."
+    },
+    {
+      "id": "plog-000049",
+      "difficulty": 2,
+      "prompt": "All tulips are plants. All plants need water. Which statement must be true?",
+      "options": [
+        "All tulips need water.",
+        "All plants are tulips.",
+        "Some tulips do not need water.",
+        "Only tulips need water."
+      ],
+      "accepted": [
+        "All tulips need water."
+      ],
+      "explanation": "Tulips are plants, and every plant needs water, so every tulip needs water."
+    },
+    {
+      "id": "plog-000050",
+      "difficulty": 2,
+      "prompt": "Rui is 4 years older than Ama. Ama is 9. How old will Rui be in 3 years?",
+      "options": [
+        "16",
+        "13",
+        "12",
+        "15"
+      ],
+      "accepted": [
+        "16"
+      ],
+      "explanation": "Rui is 9 + 4 = 13 now, so in 3 years Rui will be 16."
+    },
+    {
+      "id": "plog-000051",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: kitten, puppy, calf, horse?",
+      "options": [
+        "kitten",
+        "puppy",
+        "calf",
+        "horse"
+      ],
+      "accepted": [
+        "horse"
+      ],
+      "explanation": "Kitten, puppy and calf are young animals; a horse is a grown animal."
+    },
+    {
+      "id": "plog-000052",
+      "difficulty": 2,
+      "prompt": "Ali, Bea, Cy and Dan sit around a square table, one on each side. Ali sits opposite Bea. Who sits opposite Cy?",
+      "options": [
+        "Dan",
+        "Ali",
+        "Bea",
+        "Cy"
+      ],
+      "accepted": [
+        "Dan"
+      ],
+      "explanation": "Ali and Bea face each other, so the other two, Cy and Dan, face each other."
+    },
+    {
+      "id": "plog-000053",
+      "difficulty": 2,
+      "prompt": "Which word does not belong: lion, tiger, eagle, wolf?",
+      "options": [
+        "lion",
+        "tiger",
+        "eagle",
+        "wolf"
+      ],
+      "accepted": [
+        "eagle"
+      ],
+      "explanation": "An eagle is a bird; the others are mammals."
+    },
+    {
+      "id": "plog-000054",
+      "difficulty": 3,
+      "prompt": "Ola is taller than Pim. Quin is shorter than Pim. Ria is taller than Ola. Who is the second tallest?",
+      "options": [
+        "Ola",
+        "Pim",
+        "Ria",
+        "Quin"
+      ],
+      "accepted": [
+        "Ola"
+      ],
+      "explanation": "From tallest: Ria, Ola, Pim, Quin. Ola is second."
+    },
+    {
+      "id": "plog-000055",
+      "difficulty": 3,
+      "prompt": "Jin is twice as old as Mo. In 5 years, Mo will be 12. How old is Jin now?",
+      "options": [
+        "14",
+        "24",
+        "12",
+        "19"
+      ],
+      "accepted": [
+        "14"
+      ],
+      "explanation": "Mo is 12 − 5 = 7 now, so Jin is 2 × 7 = 14."
+    },
+    {
+      "id": "plog-000056",
+      "difficulty": 3,
+      "prompt": "Pam's mother is Ruth. Ruth's only brother is Tim. How is Tim related to Pam?",
+      "options": [
+        "uncle",
+        "father",
+        "brother",
+        "cousin"
+      ],
+      "accepted": [
+        "uncle"
+      ],
+      "explanation": "Tim is the brother of Pam's mother, so he is Pam's uncle."
+    },
+    {
+      "id": "plog-000057",
+      "difficulty": 3,
+      "prompt": "In a code, A = 1, B = 2, C = 3 and so on. A word's value is the sum of its letters. What is the value of BED?",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "9"
+      ],
+      "accepted": [
+        "11"
+      ],
+      "explanation": "B = 2, E = 5, D = 4, and 2 + 5 + 4 = 11."
+    },
+    {
+      "id": "plog-000058",
+      "difficulty": 3,
+      "prompt": "In a queue, Zara is 4th from the front and 6th from the back. How many people are in the queue?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "3 people are in front of Zara and 5 behind her: 3 + 1 + 5 = 9."
+    },
+    {
+      "id": "plog-000059",
+      "difficulty": 3,
+      "prompt": "A meeting starts at 10:50 and lasts 1 hour 25 minutes. At what time does it end?",
+      "options": [
+        "12:15",
+        "12:05",
+        "12:25",
+        "11:15"
+      ],
+      "accepted": [
+        "12:15"
+      ],
+      "explanation": "10:50 plus 1 hour is 11:50; plus 25 minutes is 12:15."
+    },
+    {
+      "id": "plog-000060",
+      "difficulty": 3,
+      "prompt": "A farmer has 17 sheep. All but 9 run away. How many sheep are left?",
+      "options": [
+        "9",
+        "8",
+        "17",
+        "0"
+      ],
+      "accepted": [
+        "9"
+      ],
+      "explanation": "\"All but 9\" means 9 sheep stay."
+    }
+  ]
+}

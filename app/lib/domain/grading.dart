@@ -89,6 +89,37 @@ class PuzzleOutcome {
   final PuzzleScore score;
 
   bool get isFullyCorrect => !timedOut && cNum == cDen;
+
+  /// The same outcome with the speed bonus removed: used when a Practice
+  /// hint was taken or for the one Practice retry (GDD §5).
+  PuzzleOutcome withoutSpeedBonus() => PuzzleOutcome(
+    puzzleId: puzzleId,
+    category: category,
+    cNum: cNum,
+    cDen: cDen,
+    timeMs: timeMs,
+    timedOut: timedOut,
+    score: PuzzleScore(base: score.base, speed: 0),
+  );
+
+  /// What counts after a Practice retry, called on the retry with the [first]
+  /// attempt: the more correct of the two answers with the higher of the two
+  /// scores. A retry has no speed bonus, so without this a fast, partly
+  /// correct first try would lose points to a perfect retry.
+  PuzzleOutcome bestOf(PuzzleOutcome first) {
+    final better = cNum * first.cDen >= first.cNum * cDen ? this : first;
+    return better.withScore(score.total >= first.score.total ? score : first.score);
+  }
+
+  PuzzleOutcome withScore(PuzzleScore score) => PuzzleOutcome(
+    puzzleId: puzzleId,
+    category: category,
+    cNum: cNum,
+    cDen: cDen,
+    timeMs: timeMs,
+    timedOut: timedOut,
+    score: score,
+  );
 }
 
 /// Grades and scores one puzzle. [answerTimeMs] is the measured answer time

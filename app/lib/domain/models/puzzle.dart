@@ -19,6 +19,7 @@ class Puzzle {
     required this.timeLimitMs,
     required this.parMs,
     required this.rev,
+    this.sinceMajor = 1,
   });
 
   final String id;
@@ -36,6 +37,11 @@ class Puzzle {
   final int timeLimitMs;
   final int parMs;
   final int rev;
+
+  /// Practice pool only: the practice bank major version that added this
+  /// puzzle. Offline challenge codes for major M draw only from puzzles with
+  /// `sinceMajor <= M`, so older codes keep working after content grows.
+  final int sinceMajor;
 
   /// Parses one record. Throws [FormatException] for unknown enum values or
   /// missing fields; content-level rules are checked by `PuzzleValidator`.
@@ -76,6 +82,7 @@ class Puzzle {
       timeLimitMs: req<int>('timeLimitMs'),
       parMs: req<int>('parMs'),
       rev: (json['rev'] as int?) ?? 1,
+      sinceMajor: (json['sinceMajor'] as int?) ?? 1,
     );
   }
 
@@ -95,6 +102,7 @@ class Puzzle {
     'timeLimitMs': timeLimitMs,
     'parMs': parMs,
     'rev': rev,
+    if (sinceMajor != 1) 'sinceMajor': sinceMajor,
   };
 }
 
@@ -104,6 +112,7 @@ class PuzzleBank {
     required this.schemaVersion,
     required this.bankVersion,
     required List<Puzzle> puzzles,
+    this.majorVersion = 1,
   }) : puzzles = List.unmodifiable(puzzles),
        _byId = {for (final p in puzzles) p.id: p};
 
@@ -111,6 +120,10 @@ class PuzzleBank {
 
   final int schemaVersion;
   final String bankVersion;
+
+  /// Practice bank major version (GDD §8.1, 10 bits in a challenge code).
+  /// Daily banks leave it at 1.
+  final int majorVersion;
   final List<Puzzle> puzzles;
   final Map<String, Puzzle> _byId;
 
@@ -133,9 +146,14 @@ class PuzzleBank {
     }
     final list = json['puzzles'];
     if (list is! List) throw const FormatException('Missing puzzles list');
+    final major = json['majorVersion'] ?? 1;
+    if (major is! int || major < 1 || major > 1023) {
+      throw FormatException('majorVersion must be 1–1023', major);
+    }
     return PuzzleBank(
       schemaVersion: schema as int,
       bankVersion: version,
+      majorVersion: major,
       puzzles: [for (final p in list) Puzzle.fromJson(Map<String, Object?>.from(p as Map))],
     );
   }
@@ -143,6 +161,7 @@ class PuzzleBank {
   Map<String, Object?> toJson() => {
     'schemaVersion': schemaVersion,
     'bankVersion': bankVersion,
+    if (majorVersion != 1) 'majorVersion': majorVersion,
     'puzzles': [for (final p in puzzles) p.toJson()],
   };
 }

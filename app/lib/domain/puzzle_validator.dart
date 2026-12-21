@@ -30,10 +30,17 @@ class ValidationIssue {
 class PuzzleValidator {
   const PuzzleValidator();
 
-  List<ValidationIssue> validateBank(PuzzleBank bank) {
+  /// Validates one bank. [requiredPool] is the pool that must have approved
+  /// puzzles in every category (Daily for `bank_v1.json`, Practice for
+  /// `practice_v1.json`).
+  List<ValidationIssue> validateBank(
+    PuzzleBank bank, {
+    PuzzlePool requiredPool = PuzzlePool.daily,
+  }) {
     final issues = <ValidationIssue>[];
     final seen = <String>{};
     final contentOwner = <String, String>{};
+    final tilesOwner = <String, String>{};
     for (final p in bank.puzzles) {
       if (!seen.add(p.id)) {
         issues.add(ValidationIssue(p.id, 'duplicate id'));
@@ -45,13 +52,61 @@ class PuzzleValidator {
         issues.add(ValidationIssue(p.id, 'same content as $owner'));
       }
       issues.addAll(validatePuzzle(p));
+      if (p.pool != requiredPool) {
+        issues.add(ValidationIssue(p.id, 'pool must be ${requiredPool.id} in this bank'));
+      }
+      if (p.sinceMajor < 1 || p.sinceMajor > bank.majorVersion) {
+        issues.add(ValidationIssue(p.id, 'sinceMajor must be 1–${bank.majorVersion}'));
+      }
+      // Daily only: the same odd-one-out tiles with the odd tile moved look
+      // like a repeat to players. (Practice has known near-repeats among its
+      // rotation items; see PHASE2_REPORT.md, so the rule is not applied there.)
+      final tiles = requiredPool == PuzzlePool.daily ? oddOneOutTilesKey(p) : null;
+      if (tiles != null) {
+        final twin = tilesOwner.putIfAbsent(tiles, () => p.id);
+        if (twin != p.id) {
+          issues.add(ValidationIssue(p.id, 'same tiles as $twin (only the odd tile moved)'));
+        }
+      }
     }
     for (final category in PuzzleCategory.values) {
-      if (bank.playable(category, PuzzlePool.daily).isEmpty) {
-        issues.add(ValidationIssue(null, 'no approved daily puzzles for ${category.id}'));
+      if (bank.playable(category, requiredPool).isEmpty) {
+        issues.add(
+          ValidationIssue(null, 'no approved ${requiredPool.id} puzzles for ${category.id}'),
+        );
       }
     }
     return issues;
+  }
+
+  /// The Daily and Practice banks must not share ids or content, so Practice
+  /// and friend challenges can never reveal a Daily puzzle (GDD §2, §8.1).
+  List<ValidationIssue> validateCrossBank(PuzzleBank daily, PuzzleBank practice) {
+    final issues = <ValidationIssue>[];
+    final dailyIds = {for (final p in daily.puzzles) p.id};
+    final dailyContent = {for (final p in daily.puzzles) contentKey(p): p.id};
+    for (final p in practice.puzzles) {
+      if (dailyIds.contains(p.id)) {
+        issues.add(ValidationIssue(p.id, 'id also used in the daily bank'));
+      }
+      final twin = dailyContent[contentKey(p)];
+      if (twin != null) {
+        issues.add(ValidationIssue(p.id, 'same content as daily puzzle $twin'));
+      }
+    }
+    return issues;
+  }
+
+  /// For an odd-one-out puzzle: its grid size, the common tile and the odd
+  /// tile, ignoring where the odd tile sits. Null for other puzzles or a grid
+  /// without exactly one odd tile.
+  static String? oddOneOutTilesKey(Puzzle p) {
+    final c = p.content;
+    if (c is! OddOneOutContent) return null;
+    final odd = c.computeOddIndex();
+    if (odd == null) return null;
+    final common = c.cells[odd == 0 ? 1 : 0];
+    return jsonEncode([c.size, common.toJson(), c.cells[odd].toJson()]);
   }
 
   /// What makes two puzzles "the same" for players: category, prompt,

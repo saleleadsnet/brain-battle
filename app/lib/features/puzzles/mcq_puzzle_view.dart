@@ -15,6 +15,7 @@ class McqPuzzleView extends StatefulWidget {
     this.large = false,
     this.prompt,
     this.optionLeading,
+    this.ruledOut,
   });
 
   final Puzzle puzzle;
@@ -29,12 +30,21 @@ class McqPuzzleView extends StatefulWidget {
   /// Optional icon for each option (Memory sequence shapes).
   final Widget Function(String option)? optionLeading;
 
+  /// Option removed by a Practice hint: shown disabled and not selectable.
+  final String? ruledOut;
+
   @override
   State<McqPuzzleView> createState() => _McqPuzzleViewState();
 }
 
 class _McqPuzzleViewState extends State<McqPuzzleView> {
   String? _selected;
+
+  @override
+  void didUpdateWidget(McqPuzzleView old) {
+    super.didUpdateWidget(old);
+    if (widget.ruledOut != null && _selected == widget.ruledOut) _selected = null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,10 +69,15 @@ class _McqPuzzleViewState extends State<McqPuzzleView> {
                     key: ValueKey('option-$option'),
                     label: option,
                     leading: widget.optionLeading?.call(option),
-                    state: option == _selected
-                        ? AnswerOptionState.selected
-                        : AnswerOptionState.idle,
-                    onTap: () => setState(() => _selected = option),
+                    semanticLabel: option == widget.ruledOut ? '$option, ruled out by hint' : null,
+                    state: option == widget.ruledOut
+                        ? AnswerOptionState.disabled
+                        : (option == _selected
+                              ? AnswerOptionState.selected
+                              : AnswerOptionState.idle),
+                    onTap: option == widget.ruledOut
+                        ? null
+                        : () => setState(() => _selected = option),
                   ),
                   const SizedBox(height: Insets.md),
                 ],

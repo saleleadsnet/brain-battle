@@ -2,8 +2,10 @@
 //
 // Run from app/:  dart run tool/generate_bank.dart
 //
-// Produces assets/puzzles/bank_v1.json from:
-//   * ../content/logic_v1.json      hand-written Logical Reasoning items
+// Produces assets/puzzles/bank_v1.json (Daily pool) and
+// assets/puzzles/practice_v1.json (Practice pool, Phase 2) from:
+//   * ../content/logic_v1.json      hand-written Logical Reasoning items (Daily)
+//   * ../content/logic_practice_v1.json  the same for Practice
 //   * deterministic template generators below for Number Logic and
 //     Odd-One-Out, and parameter sets for Memory and Reaction.
 //
@@ -15,24 +17,107 @@ import 'dart:io';
 
 import 'package:brain_battle/core/hashing.dart';
 import 'package:brain_battle/domain/models/puzzle.dart';
+import 'package:brain_battle/domain/models/puzzle_category.dart';
 import 'package:brain_battle/domain/models/shape_spec.dart';
 import 'package:brain_battle/domain/puzzle_validator.dart';
 
 const bankVersion = '2026.12.0';
 const perCategory = 30;
 
-void main(List<String> args) {
-  final puzzles = <Map<String, Object?>>[
-    ..._memory(),
-    ..._numberLogic(),
-    ..._oddOneOut(),
-    ..._logic(),
-    ..._reaction(),
-  ];
-  final bankJson = {'schemaVersion': 1, 'bankVersion': bankVersion, 'puzzles': puzzles};
+/// Practice bank (Phase 2). The major version goes into offline challenge
+/// codes (GDD §8.1): puzzles may be added to a major version only with
+/// `sinceMajor` set to a new major, never edited in ways that change answers.
+const practiceBankVersion = 'practice-1.0';
+const practiceMajorVersion = 1;
+const practicePerCategory = 60;
 
-  final bank = PuzzleBank.fromJson(bankJson);
-  final issues = const PuzzleValidator().validateBank(bank);
+/// Generation settings for one pool.
+class _Pool {
+  const _Pool({
+    required this.pool,
+    required this.idPrefix,
+    required this.count,
+    required this.seedTag,
+    required this.version,
+    required this.difficulty,
+    required this.dedupe,
+  });
+
+  final String pool;
+  final String idPrefix;
+  final int count;
+  final String seedTag;
+  final String version;
+  final int Function(int) difficulty;
+
+  /// Redraw items whose content already exists (Practice only; the Daily
+  /// output must stay byte-identical).
+  final bool dedupe;
+
+  String id(String category, int i) => '$idPrefix$category-${(i + 1).toString().padLeft(6, '0')}';
+  int seed(String category) => fnv1a32('gen$seedTag|$category|$version');
+}
+
+const _daily = _Pool(
+  pool: 'daily',
+  idPrefix: '',
+  count: perCategory,
+  seedTag: '',
+  version: bankVersion,
+  difficulty: _difficulty,
+  dedupe: false,
+);
+
+const _practice = _Pool(
+  pool: 'practice',
+  idPrefix: 'p',
+  count: practicePerCategory,
+  seedTag: '|practice',
+  version: practiceBankVersion,
+  difficulty: _practiceDifficulty,
+  dedupe: true,
+);
+
+/// Content already used by any generated item (Daily first), so Practice
+/// never repeats a Daily puzzle.
+final _seenContent = <String>{};
+final _seenPrompts = <String>{};
+var _redraws = 0;
+
+void main(List<String> args) {
+  final daily = <Map<String, Object?>>[
+    ..._memory(_daily),
+    ..._numberLogic(_daily),
+    ..._oddOneOut(_daily),
+    ..._logic(_daily, '../content/logic_v1.json'),
+    ..._reaction(_daily),
+  ];
+  for (final p in daily) {
+    _seenContent.add(_key(p));
+  }
+  final practice = <Map<String, Object?>>[
+    ..._memory(_practice),
+    ..._numberLogic(_practice),
+    ..._oddOneOut(_practice),
+    ..._logic(_practice, '../content/logic_practice_v1.json'),
+    ..._reaction(_practice),
+  ];
+  final dailyJson = {'schemaVersion': 1, 'bankVersion': bankVersion, 'puzzles': daily};
+  final practiceJson = {
+    'schemaVersion': 1,
+    'bankVersion': practiceBankVersion,
+    'majorVersion': practiceMajorVersion,
+    'puzzles': practice,
+  };
+
+  const validator = PuzzleValidator();
+  final dailyBank = PuzzleBank.fromJson(dailyJson);
+  final practiceBank = PuzzleBank.fromJson(practiceJson);
+  final issues = [
+    ...validator.validateBank(dailyBank),
+    ...validator.validateBank(practiceBank, requiredPool: PuzzlePool.practice),
+    ...validator.validateCrossBank(dailyBank, practiceBank),
+  ];
   if (issues.isNotEmpty) {
     stderr.writeln('Generated bank is invalid:');
     for (final i in issues) {
@@ -41,13 +126,25 @@ void main(List<String> args) {
     exitCode = 1;
     return;
   }
-  final out = File('assets/puzzles/bank_v1.json');
-  out.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(bankJson)}\n');
-  stdout.writeln('Wrote ${puzzles.length} puzzles to ${out.path} (bank $bankVersion)');
+  const encoder = JsonEncoder.withIndent('  ');
+  for (final (path, json, count, version) in [
+    ('assets/puzzles/bank_v1.json', dailyJson, daily.length, bankVersion),
+    ('assets/puzzles/practice_v1.json', practiceJson, practice.length, practiceBankVersion),
+  ]) {
+    File(path).writeAsStringSync('${encoder.convert(json)}\n');
+    stdout.writeln('Wrote $count puzzles to $path (bank $version)');
+  }
 }
+
+/// Same notion of "same puzzle" as the validator, on the raw record.
+String _key(Map<String, Object?> p) => PuzzleValidator.contentKey(Puzzle.fromJson(p));
+
+/// Practice difficulty spread for 40 items: 13 easy, 14 medium, 13 hard.
+int _practiceDifficulty(int i) => i < 20 ? 1 : (i < 40 ? 2 : 3);
 
 Map<String, Object?> _record({
   required String id,
+  String pool = 'daily',
   required String category,
   required int difficulty,
   required String prompt,
@@ -62,7 +159,7 @@ Map<String, Object?> _record({
 }) => {
   'id': id,
   'category': category,
-  'pool': 'daily',
+  'pool': pool,
   'difficulty': difficulty,
   'locale': 'en',
   'status': 'approved',
@@ -110,18 +207,30 @@ const _memoryGridOverrides = <String, List<int>>{
   'mem-000008': [0, 5, 7],
 };
 
-List<Map<String, Object?>> _memory() {
-  final rng = Mulberry32(fnv1a32('gen|memory|$bankVersion'));
+/// Faiz's puzzle decisions (Phase 2 final review): these sequences asked for
+/// the 1st symbol, which is easier than their label. They now ask a middle
+/// position. The draw is unchanged, so no other item moves; each bumps `rev`.
+const _memoryAskOverrides = <String, int>{
+  'mem-000014': 3,
+  'mem-000017': 4,
+  'mem-000022': 3,
+  'mem-000029': 4,
+};
+
+List<Map<String, Object?>> _memory(_Pool g) {
+  final rng = Mulberry32(g.seed('memory'));
   final result = <Map<String, Object?>>[];
-  for (var i = 0; i < perCategory; i++) {
-    final d = _difficulty(i);
-    final id = 'mem-${(i + 1).toString().padLeft(6, '0')}';
+  for (var i = 0; i < g.count; i++) {
+    final d = g.difficulty(i);
+    final id = g.id('mem', i);
     // Two of every five items are sequences, the rest grids.
     if (i % 5 == 1 || i % 5 == 3) {
       final length = 3 + d; // 4, 5, 6
       final pool = deterministicShuffle(_memorySymbols, rng.nextUint32());
       final items = pool.take(length).toList();
-      final ask = 1 + rng.nextInt(length);
+      final drawnAsk = 1 + rng.nextInt(length);
+      final askOverride = g.pool == 'daily' ? _memoryAskOverrides[id] : null;
+      final ask = askOverride ?? drawnAsk;
       final answer = items[ask - 1];
       final distractors = [
         ...items.where((s) => s != answer),
@@ -134,6 +243,7 @@ List<Map<String, Object?>> _memory() {
       result.add(
         _record(
           id: id,
+          pool: g.pool,
           category: 'memory',
           difficulty: d,
           prompt: 'Watch the symbols. Which one was ${_ordinal(ask)}?',
@@ -149,8 +259,15 @@ List<Map<String, Object?>> _memory() {
           explanation: 'The order was: ${items.map((s) => s.id).join(', ')}.',
           timeLimitMs: 30000,
           parMs: 8000,
+          rev: askOverride == null ? 1 : 2,
         ),
       );
+      if (g.dedupe && !_seenContent.add(_key(result.last))) {
+        result.removeLast();
+        if (++_redraws > 10000) throw StateError('Generator cannot find new content');
+        i--; // Same content as an earlier item: draw again.
+        continue;
+      }
     } else {
       final (rows, cols, count, displayMs) = switch (d) {
         1 => (3, 3, 3, 3000),
@@ -159,10 +276,11 @@ List<Map<String, Object?>> _memory() {
       };
       final cells = List.generate(rows * cols, (c) => c);
       final drawn = deterministicShuffle(cells, rng.nextUint32()).take(count).toList()..sort();
-      final targets = _memoryGridOverrides[id] ?? drawn;
+      final targets = (g.pool == 'daily' ? _memoryGridOverrides[id] : null) ?? drawn;
       result.add(
         _record(
           id: id,
+          pool: g.pool,
           category: 'memory',
           difficulty: d,
           prompt: 'Remember where the stars are, then tap those $count tiles.',
@@ -181,9 +299,15 @@ List<Map<String, Object?>> _memory() {
               '(counting left to right, top to bottom).',
           timeLimitMs: 30000,
           parMs: 8000,
-          rev: _memoryGridOverrides.containsKey(id) ? 2 : 1,
+          rev: g.pool == 'daily' && _memoryGridOverrides.containsKey(id) ? 2 : 1,
         ),
       );
+      if (g.dedupe && !_seenContent.add(_key(result.last))) {
+        result.removeLast();
+        if (++_redraws > 10000) throw StateError('Generator cannot find new content');
+        i--; // Same content as an earlier item: draw again.
+        continue;
+      }
     }
   }
   return result;
@@ -191,15 +315,28 @@ List<Map<String, Object?>> _memory() {
 
 // ---------------------------------------------------------- Number Logic --
 
-List<Map<String, Object?>> _numberLogic() {
-  final rng = Mulberry32(fnv1a32('gen|number|$bankVersion'));
+/// Faiz's puzzle decisions (Phase 2 final review): difficulty labels only.
+/// The draw still uses the original difficulty, so the numbers (and every
+/// other item) stay the same; each bumps `rev`.
+const _numberDifficultyOverrides = <String, int>{
+  'num-000013': 1, // 2, 4, 8, 16: doubling is easy.
+  'num-000027': 1, // 7 ? 4 = 28: one times-table fact, like num-000009.
+  'num-000005': 2, // 9, 16, 25, 36: squares with larger numbers...
+  'num-000011': 1, // ...than 4, 9, 16, 25 (labels swapped).
+};
+
+List<Map<String, Object?>> _numberLogic(_Pool g) {
+  final rng = Mulberry32(g.seed('number'));
   final result = <Map<String, Object?>>[];
   int r(int min, int max) => min + rng.nextInt(max - min + 1);
 
-  final seenPrompts = <String>{};
-  for (var i = 0; i < perCategory; i++) {
-    final d = _difficulty(i);
-    final id = 'num-${(i + 1).toString().padLeft(6, '0')}';
+  // Daily starts from an empty set (unchanged output); Practice also skips
+  // every Daily prompt.
+  final seenPrompts = g.dedupe ? _seenPrompts : <String>{};
+  var redraws = 0;
+  for (var i = 0; i < g.count; i++) {
+    final d = g.difficulty(i);
+    final id = g.id('num', i);
     late String type, prompt, explanation;
     late int answer;
     late List<int> near;
@@ -287,7 +424,8 @@ List<Map<String, Object?>> _numberLogic() {
         type = 'chain';
       case 4: // squares / doubles plus one
         if (d == 3) {
-          final a = r(1, 4);
+          // Practice widens the ranges (Daily keeps its exact draws).
+          final a = r(1, g.dedupe ? 9 : 4);
           final terms = <int>[a];
           for (var k = 1; k < 5; k++) {
             terms.add(terms.last * 2 + 1);
@@ -297,7 +435,7 @@ List<Map<String, Object?>> _numberLogic() {
           explanation = 'Each number is doubled, then 1 is added.';
           near = [terms.last * 2, answer + 2, answer - 2, terms.last * 2 + 3];
         } else {
-          final start = r(1, 5);
+          final start = r(1, g.dedupe ? 12 : 5);
           final terms = List.generate(4, (k) => _pow(start + k, 2));
           answer = _pow(start + 4, 2);
           prompt = '${terms.join(', ')}, ?';
@@ -323,11 +461,13 @@ List<Map<String, Object?>> _numberLogic() {
     }
 
     if (!seenPrompts.add(prompt)) {
+      if (++redraws > 10000) throw StateError('Number Logic templates exhausted at $id');
       i--; // Same puzzle as an earlier one: draw again with the next numbers.
       continue;
     }
     late List<String> options;
     late String accepted;
+    final labelOverride = g.pool == 'daily' ? _numberDifficultyOverrides[id] : null;
     if (operatorAnswer != null) {
       options = operatorOptions;
       accepted = operatorAnswer;
@@ -350,8 +490,9 @@ List<Map<String, Object?>> _numberLogic() {
     result.add(
       _record(
         id: id,
+        pool: g.pool,
         category: 'number_logic',
-        difficulty: d,
+        difficulty: labelOverride ?? d,
         prompt: prompt,
         content: {'type': type},
         answerFormat: 'mcq',
@@ -360,8 +501,15 @@ List<Map<String, Object?>> _numberLogic() {
         explanation: explanation,
         timeLimitMs: 45000,
         parMs: 10000,
+        rev: labelOverride == null ? 1 : 2,
       ),
     );
+    if (g.dedupe && !_seenContent.add(_key(result.last))) {
+      result.removeLast();
+      if (++_redraws > 10000) throw StateError('Generator cannot find new content');
+      i--; // Same content as an earlier item: draw again.
+      continue;
+    }
   }
   return result;
 }
@@ -384,15 +532,35 @@ int? _apply(int x, int y, String op) => switch (op) {
 
 // ----------------------------------------------------------- Odd One Out --
 
-List<Map<String, Object?>> _oddOneOut() {
-  final rng = Mulberry32(fnv1a32('gen|odd|$bankVersion'));
+/// Faiz's puzzle decisions (Phase 2 final review): odd-000010 repeated
+/// odd-000004 (a circle among arrows) and odd-000020 repeated odd-000016
+/// (3 plus signs among 2s), only with the odd tile elsewhere. They get new
+/// tiles of the same kind and difficulty. Applied after the draw so no other
+/// item moves; each bumps `rev`.
+const _oddOverrides = <String, (ShapeSpec, ShapeSpec, int, String)>{
+  'odd-000010': (
+    ShapeSpec(kind: ShapeKind.hexagon),
+    ShapeSpec(kind: ShapeKind.heart),
+    6,
+    'is a heart; the others are hexagons',
+  ),
+  'odd-000020': (
+    ShapeSpec(kind: ShapeKind.heart, count: 3),
+    ShapeSpec(kind: ShapeKind.heart, count: 2),
+    5,
+    'has 2 shapes; the others have 3',
+  ),
+};
+
+List<Map<String, Object?>> _oddOneOut(_Pool g) {
+  final rng = Mulberry32(g.seed('odd'));
   final result = <Map<String, Object?>>[];
   final allKinds = ShapeKind.values;
   final rotating = allKinds.where((k) => k.isRotationSensitive).toList();
 
-  for (var i = 0; i < perCategory; i++) {
-    final d = _difficulty(i);
-    final id = 'odd-${(i + 1).toString().padLeft(6, '0')}';
+  for (var i = 0; i < g.count; i++) {
+    final d = g.difficulty(i);
+    final id = g.id('odd', i);
     final size = d == 1 ? 3 : (d == 2 && i.isEven ? 3 : 4);
     late ShapeSpec base, odd;
     late String how;
@@ -427,11 +595,14 @@ List<Map<String, Object?>> _oddOneOut() {
         odd = ShapeSpec(kind: kind, rotation: oddRot);
         how = 'points ${_dir(oddRot)}; the others point ${_dir(baseRot)}';
     }
-    final oddIndex = rng.nextInt(size * size);
+    var oddIndex = rng.nextInt(size * size);
+    final override = g.pool == 'daily' ? _oddOverrides[id] : null;
+    if (override != null) (base, odd, oddIndex, how) = override;
     final cells = [for (var c = 0; c < size * size; c++) (c == oddIndex ? odd : base).toJson()];
     result.add(
       _record(
         id: id,
+        pool: g.pool,
         category: 'odd_one_out',
         difficulty: d,
         prompt: 'Which tile is different from all the others?',
@@ -441,8 +612,15 @@ List<Map<String, Object?>> _oddOneOut() {
         explanation: 'Tile ${oddIndex + 1} $how.',
         timeLimitMs: 30000,
         parMs: 6000,
+        rev: override == null ? 1 : 2,
       ),
     );
+    if (g.dedupe && !_seenContent.add(_key(result.last))) {
+      result.removeLast();
+      if (++_redraws > 10000) throw StateError('Generator cannot find new content');
+      i--; // Same content as an earlier item: draw again.
+      continue;
+    }
   }
   return result;
 }
@@ -464,13 +642,13 @@ String _dir(int rotation) => switch (rotation) {
 
 // ----------------------------------------------------------------- Logic --
 
-List<Map<String, Object?>> _logic() {
-  final source =
-      jsonDecode(File('../content/logic_v1.json').readAsStringSync()) as Map<String, Object?>;
+List<Map<String, Object?>> _logic(_Pool g, String path) {
+  final source = jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
   return [
     for (final item in (source['items'] as List).cast<Map<String, Object?>>())
       _record(
         id: item['id'] as String,
+        pool: g.pool,
         category: 'logic',
         difficulty: item['difficulty'] as int,
         prompt: item['prompt'] as String,
@@ -488,13 +666,13 @@ List<Map<String, Object?>> _logic() {
 
 // -------------------------------------------------------------- Reaction --
 
-List<Map<String, Object?>> _reaction() {
-  final rng = Mulberry32(fnv1a32('gen|reaction|$bankVersion'));
+List<Map<String, Object?>> _reaction(_Pool g) {
+  final rng = Mulberry32(g.seed('reaction'));
   const targets = [ShapeKind.star, ShapeKind.circle, ShapeKind.diamond, ShapeKind.heart];
   return [
-    for (var i = 0; i < perCategory; i++)
+    for (var i = 0; i < g.count; i++)
       () {
-        final d = _difficulty(i);
+        final d = g.difficulty(i);
         // Wider delay ranges are harder to anticipate.
         final (min, max) = switch (d) {
           1 => (1500, 2500),
@@ -504,7 +682,8 @@ List<Map<String, Object?>> _reaction() {
         final delays = List.generate(5, (_) => min + 50 * rng.nextInt((max - min) ~/ 50 + 1));
         final target = targets[i % targets.length];
         return _record(
-          id: 'rea-${(i + 1).toString().padLeft(6, '0')}',
+          id: g.id('rea', i),
+          pool: g.pool,
           category: 'reaction',
           difficulty: d,
           prompt: 'Tap as soon as the ${target.id} appears. Don\'t tap early!',

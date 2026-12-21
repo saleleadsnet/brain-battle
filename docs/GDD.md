@@ -37,6 +37,7 @@ All categories share: a **time limit** `L`, a **par time** `P` (finish at or und
 
 ### Bank size targets
 - Daily pool: ≥ 120 per category at launch (≈ 4 months without repeats), growing to 365 via remote content (Phase 3+).
+- **Status 2026-12-21:** 150 Daily puzzles available (30 per category) of the 600 launch target. **450 (90 per category) must be added before final release.** The Practice target is met (300).
 - Practice pool: ≥ 60 per category, separate from the daily pool so practice never leaks upcoming daily puzzles.
 - Competitive (server-only) pool, Phase 3: see ARCHITECTURE.md §5.3.
 
@@ -132,6 +133,8 @@ Server issues an attempt with server start time per puzzle; client submits answe
 - **Level / XP:** XP = daily score ÷ 10 + 5 per practice puzzle answered (cap 100 practice XP/day). Level n requires `50·n·(n+1)` total XP. Purely cosmetic (badge, unlocks avatar frames).
 - **Achievements (v1 set, local in Phase 2, synced in Phase 3):** First Daily · Perfect 5 (5/5 correct) · Speed Demon (≥ 900) · 3/7/30/100-day streak · Category Master ×5 (10 perfect puzzles in a category) · Challenger (send 1 friend challenge) · Rival (complete a friend's challenge) · Night Owl/Early Bird (local time, cosmetic).
 
+**Phase 2 implementation notes (2026-12-19):** level 0 at start (D-38); Category Master counts Daily puzzles only, Night Owl 22:00–03:59 and Early Bird 05:00–07:59 local time (D-39); Practice hints and retry rules in D-36/D-37; a retry keeps the better of both attempts (D-55), and a hint still counts after leaving and resuming (D-56). Streak, freeze and Brain Score rules are unchanged from Phase 1.
+
 ## 8. Friend challenges
 
 ### 8.1 Offline code (Phase 2, no server)
@@ -139,6 +142,10 @@ Server issues an attempt with server start time per puzzle; client submits answe
 - The set is derived deterministically from the seed using the **practice pool only**, so a code can never reveal future daily puzzles.
 - Share text: "I scored 812 on Brain Battle! Beat me: BB-7K4Q-X9MD" plus an optional link. The creator's score travels in the text/link and is labelled "unverified".
 - If the recipient's bank version is older, the app explains that an update is needed. The checksum catches typos.
+
+**Phase 2 final review (2026-12-19):** new codes use format version 2 (DECISIONS D-47 to D-50): version (4) | bank major (10) | seed (21) | one GF(32) check character, still 8 characters shown as `BB-XXXX-XXXX`. It detects every single-character substitution, and the app only creates codes where swapping two neighbouring characters also cannot form another valid code. Version 1 codes (CRC-4) are still accepted and keep their puzzles; the app no longer creates them. Pinned by `shared-test-vectors/challenge_codes_v2.json` and checked by an independent TypeScript verifier in CI.
+
+**Phase 2 implementation notes (2026-12-19):** CRC-4 checksum (format version 1), Practice-pool selection and the `sinceMajor` rule are specified in DECISIONS D-34, D-41 and D-42 and pinned by `shared-test-vectors/challenge_codes_v1.json`. Deep links were not built in Phase 2 (D-43).
 
 ### 8.2 Server challenge (Phase 3)
 Random 8-char code created by a Cloud Function, stores the creator's verified score, 7-day expiry, max 20 creations per user per day, rate-limited lookups. Opening it shows creator display name + score, then the same set.

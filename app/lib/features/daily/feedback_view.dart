@@ -15,7 +15,7 @@ import '../puzzles/odd_one_out_view.dart';
 
 /// After each answer: result with icon + words, points, the correct answer
 /// (shown only after submission) and the explanation (GDD §6.1).
-class FeedbackView extends StatelessWidget {
+class FeedbackView extends StatefulWidget {
   const FeedbackView({
     super.key,
     required this.puzzle,
@@ -23,6 +23,8 @@ class FeedbackView extends StatelessWidget {
     required this.answer,
     required this.isLast,
     required this.onNext,
+    this.onRetry,
+    this.note,
   });
 
   final Puzzle puzzle;
@@ -31,8 +33,28 @@ class FeedbackView extends StatelessWidget {
   final bool isLast;
   final VoidCallback onNext;
 
+  /// Practice only: offers "Try again" before the answer is revealed. Once
+  /// the player chooses "Show answer", the retry is no longer offered.
+  final VoidCallback? onRetry;
+
+  /// Extra line under the points, e.g. "Hint used: no speed bonus".
+  final String? note;
+
+  @override
+  State<FeedbackView> createState() => _FeedbackViewState();
+}
+
+class _FeedbackViewState extends State<FeedbackView> {
+  bool _revealed = false;
+
+  Puzzle get puzzle => widget.puzzle;
+  PuzzleOutcome get outcome => widget.outcome;
+  PlayerAnswer? get answer => widget.answer;
+
   @override
   Widget build(BuildContext context) {
+    // With a retry on offer the answer stays hidden until the player gives up.
+    final offerRetry = widget.onRetry != null && !_revealed;
     final c = context.colors;
     final text = Theme.of(context).textTheme;
     final (IconData icon, Color color, String title) = outcome.timedOut
@@ -72,30 +94,61 @@ class FeedbackView extends StatelessWidget {
                   'Accuracy ${outcome.score.base} + speed ${outcome.score.speed}',
                   style: text.bodyMedium,
                 ),
+                if (widget.note != null) ...[
+                  const SizedBox(height: Insets.xs),
+                  Text(widget.note!, key: const ValueKey('feedback-note'), style: text.bodyMedium),
+                ],
                 const SizedBox(height: Insets.xl),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Insets.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _CorrectAnswer(puzzle: puzzle, outcome: outcome, answer: answer),
-                        const SizedBox(height: Insets.md),
-                        Text(puzzle.explanation, style: text.bodyLarge),
-                      ],
+                if (offerRetry)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Insets.lg),
+                      child: Text(
+                        'Want another go? A retry has no speed bonus, and your better '
+                        'score counts. '
+                        'Or show the answer and move on.',
+                        style: text.bodyLarge,
+                      ),
+                    ),
+                  )
+                else
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Insets.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _CorrectAnswer(puzzle: puzzle, outcome: outcome, answer: answer),
+                          const SizedBox(height: Insets.md),
+                          Text(puzzle.explanation, style: text.bodyLarge),
+                        ],
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
         ),
         const SizedBox(height: Insets.sm),
-        PrimaryButton(
-          key: const ValueKey('next'),
-          label: isLast ? 'See results' : 'Next puzzle',
-          onPressed: onNext,
-        ),
+        if (offerRetry) ...[
+          PrimaryButton(
+            key: const ValueKey('retry'),
+            label: 'Try again',
+            icon: Icons.replay_rounded,
+            onPressed: widget.onRetry,
+          ),
+          const SizedBox(height: Insets.sm),
+          SecondaryButton(
+            key: const ValueKey('show-answer'),
+            label: 'Show answer',
+            onPressed: () => setState(() => _revealed = true),
+          ),
+        ] else
+          PrimaryButton(
+            key: const ValueKey('next'),
+            label: widget.isLast ? 'See results' : 'Next puzzle',
+            onPressed: widget.onNext,
+          ),
         const SizedBox(height: Insets.lg),
       ],
     );

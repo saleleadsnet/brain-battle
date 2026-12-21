@@ -241,7 +241,7 @@
     {
       "id": "log-000017",
       "difficulty": 2,
-      "prompt": "A is the brother of B. B is the sister of C. C is the son of D. How is A related to D?",
+      "prompt": "A, B and C are children of the same parents. A is the brother of B. B is the sister of C. C is the son of D. How is A related to D?",
       "options": [
         "Son",
         "Daughter",
@@ -251,7 +251,8 @@
       "accepted": [
         "Son"
       ],
-      "explanation": "A, B and C are siblings and C is D's son, so A, a brother, is also D's son."
+      "explanation": "A, B and C share the same parents, and C is D's son, so D is A's parent. A is a brother, so A is D's son.",
+      "rev": 2
     },
     {
       "id": "log-000018",
@@ -271,7 +272,7 @@
     {
       "id": "log-000019",
       "difficulty": 2,
-      "prompt": "If the light is green, cars may go. Cars may not go. What follows?",
+      "prompt": "If the light is green, cars are allowed to go. Cars are not allowed to go. What follows?",
       "options": [
         "The light is green",
         "The light is not green",
@@ -281,7 +282,8 @@
       "accepted": [
         "The light is not green"
       ],
-      "explanation": "If the light were green, cars could go. They cannot, so it is not green."
+      "explanation": "If the light were green, cars would be allowed to go. They are not allowed to go, so the light is not green.",
+      "rev": 2
     },
     {
       "id": "log-000020",

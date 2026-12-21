@@ -36,9 +36,9 @@ jobs:
       - name: Generated bank is up to date
         run: |
           dart run tool/generate_bank.dart
-          git diff --exit-code -- assets/puzzles/bank_v1.json
+          git diff --exit-code -- assets/puzzles/bank_v1.json assets/puzzles/practice_v1.json
 
-      - name: Validate puzzle bank
+      - name: Validate Daily and Practice banks
         run: dart run tool/validate_bank.dart
 
       - name: Shared test vectors are up to date (independent Python reference)
@@ -47,6 +47,14 @@ jobs:
           python3 -I shared-test-vectors/generate_vectors.py
           git diff --exit-code -- shared-test-vectors
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Challenge-code vectors match an independent TypeScript implementation
+        working-directory: .
+        run: node --experimental-strip-types shared-test-vectors/ts/verify_challenge_codes.ts
+
       - name: Analyze
         run: flutter analyze --fatal-infos
 
@@ -54,8 +62,18 @@ jobs:
         run: flutter test
 
   android-build:
+    name: android-build (${{ matrix.flavor }} ${{ matrix.mode }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { flavor: dev, mode: debug, id: com.inodes.brainbattle.dev, label: Brain Battle Dev }
+          - { flavor: prod, mode: debug, id: com.inodes.brainbattle, label: Brain Battle }
+          - { flavor: prod, mode: release, id: com.inodes.brainbattle, label: Brain Battle }
+    env:
+      APK: build/app/outputs/flutter-apk/app-${{ matrix.flavor }}-${{ matrix.mode }}.apk
     defaults:
       run:
         working-directory: app
@@ -71,5 +89,25 @@ jobs:
           curl -sSfL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" | tar -xJ
           echo "${{ runner.temp }}/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get
-      - name: Debug APK (dev flavor)
-        run: flutter build apk --debug --flavor dev
+      - name: Build APK (${{ matrix.flavor }} ${{ matrix.mode }})
+        run: flutter build apk --${{ matrix.mode }} --flavor ${{ matrix.flavor }}
+      # Package id and name per flavor; release builds must stay fully offline.
+      - name: Check the APK
+        run: |
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt2" dump badging "$APK" > badging.txt
+          grep -E '^(package|minSdkVersion|sdkVersion|targetSdkVersion|application-label:|uses-permission)' badging.txt
+          ls -l "$APK"
+          grep -q "^package: name='${{ matrix.id }}' " badging.txt
+          grep -q "^application-label:'${{ matrix.label }}'$" badging.txt
+          if [ "${{ matrix.mode }}" = release ] && grep -q android.permission.INTERNET badging.txt; then
+            echo 'The release APK must not ask for the INTERNET permission' && exit 1
+          fi
+      - name: Keep the APK for phone tests
+        if: matrix.flavor == 'dev'
+        uses: actions/upload-artifact@v4
+        with:
+          name: brain-battle-dev-apk
+          path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
+          if-no-files-found: error
+          retention-days: 7
