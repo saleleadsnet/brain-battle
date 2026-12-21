@@ -25,7 +25,7 @@ Owner decision 2026-12-21: sign-in stays **Google only** plus a guest account (Q
 | C9 | FIREBASE_SCHEMA `users.stats` duplicates numbers the app derives from history | Replaced by the finished-day history itself (`users/{uid}/progress/{YYYY-MM}`), so a new phone can recompute streak, Brain Score and Daily XP with the same code. No second source of truth |
 | C10 | CI fails if the release APK asks for INTERNET (D-60) | Changed on purpose to an exact allow-list of permissions |
 | C11 | Rank from `count()` cached at submit goes stale at once | `getMyRank` callable: rank computed on request, rate limited, 60 s client cache |
-| C12 | `@firebase/rules-unit-testing` 6.x needs Node ≥ 24.12; functions run on Node 22 | Rules tests use the 5.x line on Node 22, or Node 24 in CI only (settled during implementation) |
+| C12 | `@firebase/rules-unit-testing` 6.x needs Node ≥ 24.12; functions run on Node 22 | Rules tests use 5.0.2 on Node 22 |
 
 ## 3. Not in this phase
 Ads, IAP, Analytics, Crashlytics, Remote Config, push, email/password, AI puzzles, the 450-puzzle content gap, and the real competitive pool (content authoring, see DECISIONS Q10).

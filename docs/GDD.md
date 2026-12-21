@@ -124,7 +124,7 @@ Intro (category, one-line instructions, Start) → play (timer bar, progress "2/
 - Clock tampering offline: the app stores the highest dateKey completed; a device date earlier than that cannot produce a new daily. Offline results never reach leaderboards, which limits the benefit of tampering.
 
 ### 6.4 Verified mode (Phase 3)
-Server issues an attempt with server start time per puzzle; client submits answers + client timings; server recomputes the score, bounds each time by server-observed elapsed time (`clientTime ≤ serverElapsed + grace`), rejects impossible values (e.g. reaction < 100 ms median), and stores the trusted score. Details in ARCHITECTURE.md §5.
+The server opens one puzzle at a time, keeps its own clock per puzzle, grades each answer on arrival and adds up the score; the app sends no score. The scored time is the app's time, but never less than the server's elapsed time minus the display time and 3 s, and a reaction median under 100 ms scores nothing. The clock can't be paused: leaving the app hides the puzzle while time runs on. The first answer counts. After each puzzle the player sees right or wrong and the points, not the right answer, because others can still play the set. One Daily per UTC day, online or offline; an unfinished online Daily can be started again offline (other puzzles, not ranked). Details in ARCHITECTURE.md §5.
 
 ## 7. Progression
 
@@ -149,6 +149,8 @@ Server issues an attempt with server start time per puzzle; client submits answe
 
 ### 8.2 Server challenge (Phase 3)
 Random 8-char code created by a Cloud Function, stores the creator's verified score, 7-day expiry, max 20 creations per user per day, rate-limited lookups. Opening it shows creator display name + score, then the same set.
+
+**As built:** a verified challenge shares a finished verified Daily (the only verified score there is). A friend plays today's set as their own Daily, or an earlier day's set as a separate attempt (open for 24 hours) that never reaches a leaderboard. Verified and offline codes can't be confused: a verified code starts with G–Z, an offline code never does.
 
 ### 8.3 Deep links
 Optional in Phase 2: Android App Links on a domain we control (Firebase Hosting default domain works). If the link fails or the app isn't installed, the landing page shows the code and a Play Store button. Firebase Dynamic Links is shut down, so it is not used.

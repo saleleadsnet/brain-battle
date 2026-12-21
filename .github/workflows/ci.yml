@@ -132,8 +132,8 @@ jobs:
       - name: Build APK (${{ matrix.flavor }} ${{ matrix.mode }})
         run: flutter build apk --${{ matrix.mode }} --flavor ${{ matrix.flavor }}
       # Package id and name per flavor; the release build asks for exactly the
-      # permissions the owner approved (DECISIONS D-60). A plugin that adds one
-      # (an advertising id, for example) fails here.
+      # permissions explained in DECISIONS D-73. A plugin that adds one (an
+      # advertising id, for example) fails here.
       - name: Check the APK
         run: |
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
@@ -146,6 +146,11 @@ jobs:
             printf '%s\n' \
               android.permission.ACCESS_NETWORK_STATE \
               android.permission.INTERNET \
+              android.permission.USE_BIOMETRIC \
+              android.permission.USE_FINGERPRINT \
+              android.permission.WAKE_LOCK \
+              com.google.android.c2dm.permission.RECEIVE \
+              com.google.android.providers.gsf.permission.READ_GSERVICES \
               com.inodes.brainbattle.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION > expected.txt
             sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" badging.txt | sort -u > actual.txt
             diff expected.txt actual.txt

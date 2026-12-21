@@ -145,8 +145,25 @@ Made in Faiz's "Phase 2 Final Review, Required Fixes & Acceptance Preparation" b
 
 **Daily content gap:** 150 of 600; 450 to add before final release. Not generated in Phase 2.
 
-### Open before Phase 3
+## Phase 3 additions (2026-12-21)
+
+| ID | Decision | Why |
+|---|---|---|
+| D-62 | Owner: Phase 2 approved and PR #3 merged; sign-in stays Google only (closes Q8) | Decision cards answered 2026-12-21 |
+| D-63 | Puzzles are handed out one at a time, and each answer is locked and graded on arrival (`submitAnswer`) | The Phase 0 design let a client read all five puzzles before any clock ran, and claim 1 ms answers (PHASE3_PLAN C1, C2) |
+| D-64 | Verified play never shows the right answer | One guest account could collect answers for another (C4) |
+| D-65 | One Daily per UTC day, online or offline. Online is offered first; "Play offline instead" gives other puzzles and an unranked result | One streak, no second try at the ranked set |
+| D-66 | A finished day never changes in the account: the first result stays, except that verified replaces offline. The phone keeps its own results and shows account days next to them | There is no "newer" copy that an older one could overwrite; every sync can be repeated |
+| D-67 | If the last reply is lost, the result shows "Verifying…" and is confirmed later with the same key. If the server refuses for good, it stays as an offline result | No lost or doubled results |
+| D-68 | Drift schema v4 only adds columns and tables | Phase 1 and 2 data stay untouched |
+| D-69 | A guest who picks a Google account that already exists is asked first; the guest's server account is then deleted, the phone's progress is kept and merged | One person should not be on the board twice |
+| D-70 | Verified challenge codes start with G–Z and use their own message; offline challenges keep "unverified" everywhere | The two can never be mixed up |
+| D-71 | A build without Firebase settings has no online features at all. Settings come from a git-ignored file through `--dart-define-from-file`; `google-services.json` is not used | Public repository; the CI APK stays usable |
+| D-72 | Not built: clean-up of inactive guest accounts, settings sync, a total-time cap on Reaction | Small value now; listed as residual risks in PHASE3_REPORT |
+| D-73 | CI compares the release APK's permissions with an exact list and refuses plain HTTP (replaces the INTERNET check of D-60) | A plugin can't add a permission unnoticed. The list: INTERNET and ACCESS_NETWORK_STATE (online play); USE_BIOMETRIC, USE_FINGERPRINT, WAKE_LOCK, `c2dm.permission.RECEIVE`, READ_GSERVICES, added by Google's sign-in and Firebase libraries. None of them shows the player a question, and the app itself uses only the first two. The last five are kept because removing them can't be tried without a phone |
+
+### Open questions
 | ID | Question | Default if no answer |
 |---|---|---|
-| Q8 | Sign-in: the Phase 3 brief lists registration, login and password reset, but D-11 approved Google sign-in only (no passwords), with a guest account linked later (D-10). Keep D-11, or add email and password? | Keep D-11: less personal data, no password handling. Adding email changes FIREBASE_SCHEMA §1 ("No email … stored") and the privacy text |
-| Q9 | Who creates the Firebase projects (dev and prod) and enables Blaze billing? | Faiz creates them; development starts on the Firebase emulator |
+| Q9 | Who creates the Firebase projects (dev and prod) and enables Blaze billing? | Faiz creates them with docs/PHASE3_SETUP.md; until then only emulators are used |
+| Q10 | Who writes the real competitive puzzle pool, and where is it kept? It can't be in this public repository. Two weeks without repeats need at least 70 puzzles (14 per category) | Production stays without a pool, so players get the offline Daily |
