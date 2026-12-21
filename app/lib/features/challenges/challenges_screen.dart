@@ -246,7 +246,7 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
         builder: (context) => AlertDialog(
           title: const Text('Use the new score?'),
           content: Text(
-            'You already have a friend\'s score of $saved for this challenge. '
+            'You already have a friend\'s unverified score of $saved for this challenge. '
             'This message says $score. Only one can be shown.',
           ),
           actions: [
@@ -320,9 +320,9 @@ class _HistoryTile extends StatelessWidget {
     final mine = c.myScore;
     final other = c.claimedScore;
     final status = switch ((mine, other)) {
-      (final m?, final o?) when m > o => 'You won · $m vs $o',
-      (final m?, final o?) when m < o => 'They won · $m vs $o',
-      (final m?, final o?) => 'Tie · $m vs $o',
+      (final m?, final o?) when m > o => 'You won · $m vs $o (unverified)',
+      (final m?, final o?) when m < o => 'They won · $m vs $o (unverified)',
+      (final m?, final o?) => 'Tie · $m vs $o (unverified)',
       (final m?, null) => 'Your score: $m',
       (null, _) when c.play?.status == PlayStatus.inProgress => 'In progress',
       _ => 'Not played yet',

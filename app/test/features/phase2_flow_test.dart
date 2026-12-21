@@ -468,6 +468,16 @@ void main() {
       await settle(tester, const Duration(seconds: 1));
       expect(find.text('You scored higher'), findsOneWidget);
       expect(find.text('Achievement unlocked: Rival'), findsOneWidget);
+
+      // The history list labels the friend's score too.
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      await tester.scrollUntilVisible(
+        find.textContaining('vs 640 (unverified)'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('vs 640 (unverified)'), findsOneWidget);
     });
   });
 
