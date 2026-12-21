@@ -27,6 +27,7 @@ class PlayState {
     this.elapsedMs = 0,
     this.answerPhaseStarted = false,
     this.lastAnswer,
+    this.lastAttempt,
     this.hint,
     this.retrying = false,
     this.attempt = 0,
@@ -38,12 +39,16 @@ class PlayState {
   final int index;
   final DailyPhase phase;
 
-  /// Stored result per answered position (retries replace the first).
+  /// Stored result per answered position (after a retry: the better one).
   final List<PlayOutcome> outcomes;
   final bool paused;
   final int elapsedMs;
   final bool answerPhaseStarted;
   final PlayerAnswer? lastAnswer;
+
+  /// How the answer just given was graded, for the feedback. After a retry
+  /// this can differ from [lastOutcome], which keeps the better attempt.
+  final PuzzleOutcome? lastAttempt;
 
   /// The hint taken on the current puzzle (Practice only).
   final Hint? hint;
@@ -70,6 +75,12 @@ class PlayState {
       !lastOutcome!.retried &&
       !lastOutcome!.outcome.isFullyCorrect;
 
+  /// The retry just played scored less than the first try, whose points stay.
+  bool get firstTryPointsKept =>
+      (lastOutcome?.retried ?? false) &&
+      lastAttempt != null &&
+      lastAttempt!.score.total < lastOutcome!.outcome.score.total;
+
   int get score => outcomes.fold(0, (s, o) => s + o.outcome.score.total);
 
   PlayState copyWith({
@@ -80,6 +91,7 @@ class PlayState {
     int? elapsedMs,
     bool? answerPhaseStarted,
     PlayerAnswer? lastAnswer,
+    PuzzleOutcome? lastAttempt,
     bool clearLastAnswer = false,
     Hint? hint,
     bool clearHint = false,
@@ -96,6 +108,7 @@ class PlayState {
     elapsedMs: elapsedMs ?? this.elapsedMs,
     answerPhaseStarted: answerPhaseStarted ?? this.answerPhaseStarted,
     lastAnswer: clearLastAnswer ? null : (lastAnswer ?? this.lastAnswer),
+    lastAttempt: clearLastAnswer ? null : (lastAttempt ?? this.lastAttempt),
     hint: clearHint ? null : (hint ?? this.hint),
     retrying: retrying ?? this.retrying,
     attempt: attempt ?? this.attempt,
@@ -169,6 +182,7 @@ class PlayController extends AsyncNotifier<PlayState> {
       phase: DailyPhase.intro,
       outcomes: stored.results,
       elapsedMs: stored.currentElapsedMs,
+      hint: stored.currentHintUsed ? hintFor(puzzles[index]) : null,
     );
   }
 
@@ -200,11 +214,13 @@ class PlayController extends AsyncNotifier<PlayState> {
   }
 
   /// Takes the hint for the current puzzle (Practice only). The puzzle's
-  /// speed bonus becomes 0. For Memory, only once the symbols are hidden.
+  /// speed bonus becomes 0, also if the player leaves and resumes. For
+  /// Memory, only once the symbols are hidden.
   void takeHint() {
     final s = _s;
     if (s == null || !s.canHint || !s.answerPhaseStarted) return;
     _emit(s.copyWith(hint: hintFor(s.puzzle)));
+    if (!s.retrying) unawaited(_repo.saveHint(playId, s.index, _timer.elapsedMs));
   }
 
   Future<void> submit(PlayerAnswer? answer, {bool timedOut = false}) async {
@@ -225,11 +241,16 @@ class PlayController extends AsyncNotifier<PlayState> {
       final now = clock.now().toUtc();
       final List<PlayOutcome> outcomes;
       if (s.retrying) {
-        await _repo.recordRetry(id: playId, position: s.index, outcome: outcome, answer: answer);
+        final best = await _repo.recordRetry(
+          id: playId,
+          position: s.index,
+          outcome: outcome,
+          answer: answer,
+        );
         final first = s.lastOutcome!;
         outcomes = [...s.outcomes]
           ..[s.index] = PlayOutcome(
-            outcome: outcome,
+            outcome: best,
             hintUsed: hintUsed,
             retried: true,
             firstTryCorrect: first.firstTryCorrect,
@@ -260,6 +281,7 @@ class PlayController extends AsyncNotifier<PlayState> {
           outcomes: outcomes,
           elapsedMs: _timer.elapsedMs,
           lastAnswer: answer,
+          lastAttempt: outcome,
           paused: false,
         ),
       );

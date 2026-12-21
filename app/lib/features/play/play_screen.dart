@@ -188,8 +188,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                         final outcome = ref
                             .read(playControllerProvider(widget.playId))
                             .value
-                            ?.lastOutcome
-                            ?.outcome;
+                            ?.lastAttempt;
                         if (outcome == null) return;
                         final fb = ref.read(feedbackServiceProvider);
                         outcome.isFullyCorrect ? fb.correct() : fb.incorrect();
@@ -206,12 +205,16 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
         final result = s.lastOutcome!;
         final note = [
           if (result.hintUsed) 'Hint used: no speed bonus.',
-          if (result.retried) 'Retry: no speed bonus.',
+          if (s.firstTryPointsKept)
+            'Your first try scored higher, so its points count.'
+          else if (result.retried)
+            'Retry: no speed bonus.',
         ].join(' ');
         return FeedbackView(
           key: ValueKey('feedback-${s.index}-${s.attempt}'),
           puzzle: s.puzzle,
-          outcome: result.outcome,
+          // The attempt just played, with the points that count for it.
+          outcome: (s.lastAttempt ?? result.outcome).withScore(result.outcome.score),
           answer: s.lastAnswer,
           isLast: s.index == s.puzzles.length - 1,
           onNext: controller.next,

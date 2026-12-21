@@ -26,6 +26,8 @@ class BrainBattleApp extends ConsumerWidget {
           messenger.showSnackBar(
             SnackBar(
               content: Text('Achievement unlocked: ${a.title}'),
+              // A SnackBar with an action stays until dismissed by default.
+              persist: false,
               action: SnackBarAction(
                 label: 'View',
                 onPressed: () => ref.read(routerProvider).push(Routes.achievements),

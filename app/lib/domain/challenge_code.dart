@@ -274,9 +274,13 @@ int gf32CheckCharacter(int data35) {
 /// What a shared message contained: a code and, if present, the creator's
 /// claimed score (unverified).
 class SharedChallenge {
-  const SharedChallenge({required this.code, this.claimedScore});
+  const SharedChallenge({required this.code, this.claimedScore, this.isReply = false});
   final ChallengeCode code;
   final int? claimedScore;
+
+  /// The message is [challengeReplyText]: a friend's result sent back to the
+  /// creator, not the creator's own invitation.
+  final bool isReply;
 }
 
 /// Reads what a player typed or pasted: either a bare code or a whole share
@@ -300,7 +304,11 @@ SharedChallenge parseChallengeInput(String text) {
       : ChallengeCode.parse('${codeMatch.group(1)}${codeMatch.group(2)}');
   final scoreMatch = RegExp(r'scored\s+(\d{1,4})\b', caseSensitive: false).firstMatch(text);
   final score = scoreMatch == null ? null : int.parse(scoreMatch.group(1)!);
-  return SharedChallenge(code: code, claimedScore: score != null && score <= 1000 ? score : null);
+  return SharedChallenge(
+    code: code,
+    claimedScore: score != null && score <= 1000 ? score : null,
+    isReply: text.toLowerCase().contains(_replyPhrase.toLowerCase()),
+  );
 }
 
 /// Like [parseChallengeInput] but returns null when no valid code is found.
@@ -316,4 +324,13 @@ SharedChallenge? parseSharedChallenge(String text) {
 /// offline result, labelled unverified on the receiving side.
 String challengeShareText(ChallengeCode code, int score) =>
     'I scored $score on Brain Battle! Beat me: ${code.display}\n'
+    'Open Brain Battle → Challenge a friend → Enter code.';
+
+const _replyPhrase = 'on your Brain Battle challenge';
+
+/// The text a player sends back after playing a friend's challenge. Worded
+/// differently from [challengeShareText] so the creator's app can tell a
+/// friend's score from the creator's own message.
+String challengeReplyText(ChallengeCode code, int score) =>
+    'I scored $score $_replyPhrase ${code.display}!\n'
     'Open Brain Battle → Challenge a friend → Enter code.';

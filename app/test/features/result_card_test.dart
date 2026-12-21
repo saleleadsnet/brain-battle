@@ -84,7 +84,7 @@ void main() {
               correct: 3,
               total: 5,
               dateLabel: '7 Jan 2027',
-              message: 'Beat me: BB-2020-0002',
+              message: 'Beat me:',
               code: 'BB-2020-0002',
             ),
             dark: true,
@@ -93,6 +93,7 @@ void main() {
       ),
     );
     expect(find.textContaining('streak'), findsNothing);
-    expect(find.textContaining('BB-2020-0002'), findsWidgets);
+    // The code appears once, after the message.
+    expect(find.text('Beat me: BB-2020-0002'), findsOneWidget);
   });
 }

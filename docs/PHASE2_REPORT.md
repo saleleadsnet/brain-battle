@@ -87,7 +87,7 @@ Known limitations:
 2. Offline challenge scores are self-reported and can be edited by anyone; shown as "Unverified". Verified challenges are Phase 3.
 3. ~~A 4-bit checksum misses about 3% of single-character typos.~~ Fixed in the final review: new codes (format v2) detect every single-character substitution (§18.4). Old v1 codes keep the CRC-4 behaviour.
 4. Achievements unlocked before this update are dated at first launch of Phase 2, not at the original play.
-5. Only one unfinished Practice session and one unfinished challenge play are kept; starting a new one abandons the old one (its answered puzzles still count for stats).
+5. Only one unfinished Practice session is kept; starting a new one abandons the old one (its answered puzzles still count for stats). Unfinished challenges are kept per code (D-58).
 6. Reaction trials and Memory display restart on resume (as in Phase 1).
 7. "Save image" only on Android 10+; older phones use Share.
 8. No deep links (code entry/paste only).

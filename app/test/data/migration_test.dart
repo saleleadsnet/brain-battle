@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../generated_migrations/schema.dart';
 import '../generated_migrations/schema_v1.dart' as v1;
+import '../generated_migrations/schema_v2.dart' as v2;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -16,10 +17,29 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('v1 → v2 matches the exported v2 schema', () async {
-    final schema = await verifier.schemaAt(1);
+  for (final from in [1, 2]) {
+    test('v$from → v3 matches the exported v3 schema', () async {
+      final schema = await verifier.schemaAt(from);
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 3);
+      await db.close();
+    });
+  }
+
+  test('upgrading from v2 keeps an unfinished Practice session', () async {
+    final schema = await verifier.schemaAt(2);
+    final old = v2.DatabaseAtV2(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO play_sessions (kind, bank_version, scoring_version, puzzle_ids, '
+      'current_index, current_elapsed_ms, status, started_at) '
+      "VALUES ('practice', 'practice-1.0', 1, '[\"a\",\"b\"]', 1, 2500, 'in_progress', 1798800000)",
+    );
+    await old.close();
+
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 2);
+    await verifier.migrateAndValidate(db, 3);
+    final play = (await PlayRepository(db).unfinished(PlayKind.practice))!;
+    expect((play.currentIndex, play.currentElapsedMs, play.currentHintUsed), (1, 2500, false));
     await db.close();
   });
 
@@ -55,7 +75,7 @@ void main() {
     await old.close();
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 2);
+    await verifier.migrateAndValidate(db, 3);
 
     final progress = ProgressRepository(db);
     expect(await progress.completedScores(), {

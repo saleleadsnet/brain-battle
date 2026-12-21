@@ -171,6 +171,89 @@ void main() {
       expect(r.outcome.score.total, 100);
     });
 
+    test('a retry never costs points: the better attempt counts', () async {
+      PuzzleOutcome stars(int found, {int speed = 0, bool timedOut = false}) => PuzzleOutcome(
+        puzzleId: ids[0],
+        category: PuzzleCategory.memory,
+        cNum: found,
+        cDen: 6,
+        timeMs: 4000,
+        timedOut: timedOut,
+        score: PuzzleScore(base: 100 * found ~/ 6, speed: speed),
+      );
+      Future<StoredPlay> retryWith(PuzzleOutcome retry) async {
+        final p = await plays.start(
+          kind: PlayKind.practice,
+          bankVersion: 'b',
+          puzzleIds: ids.take(1).toList(),
+          nowUtc: now,
+        );
+        await plays.recordOutcome(
+          id: p.id,
+          position: 0,
+          outcome: stars(5, speed: 83),
+          answer: null,
+          hintUsed: false,
+          nowUtc: now,
+        );
+        final best = await plays.recordRetry(id: p.id, position: 0, outcome: retry, answer: null);
+        final stored = (await plays.play(p.id))!;
+        expect(best.score.total, stored.results.single.outcome.score.total);
+        return stored;
+      }
+
+      // All 6 stars: now right, and the 166 points of the fast first try stay.
+      final perfect = await retryWith(stars(6));
+      expect((perfect.totalScore, perfect.results.single.outcome.isFullyCorrect), (166, true));
+      // A timed-out retry changes nothing but the "retried" mark.
+      final worse = await retryWith(stars(0, timedOut: true));
+      final r = worse.results.single;
+      expect(
+        (worse.totalScore, r.outcome.cNum, r.outcome.timedOut, r.retried),
+        (166, 5, false, true),
+      );
+    });
+
+    test('a hint survives leaving and is cleared for the next puzzle', () async {
+      final p = await plays.start(
+        kind: PlayKind.practice,
+        bankVersion: 'b',
+        puzzleIds: ids,
+        nowUtc: now,
+      );
+      expect(p.currentHintUsed, isFalse);
+      await plays.saveHint(p.id, 0, 3000);
+      final resumed = (await plays.play(p.id))!;
+      expect((resumed.currentHintUsed, resumed.currentElapsedMs), (true, 3000));
+      await plays.recordOutcome(
+        id: p.id,
+        position: 0,
+        outcome: outcome(ids[0]),
+        answer: null,
+        hintUsed: true,
+        nowUtc: now,
+      );
+      await plays.saveHint(p.id, 0, 3000); // late write for the old puzzle: ignored
+      expect((await plays.play(p.id))!.currentHintUsed, isFalse);
+    });
+
+    test('unfinished challenges with different codes are all kept', () async {
+      Future<StoredPlay> start(String code) => plays.start(
+        kind: PlayKind.challenge,
+        challengeCode: code,
+        bankVersion: 'b',
+        puzzleIds: ids,
+        nowUtc: now,
+      );
+      final a = await start('2020000H');
+      final b = await start('AAAAAAAA');
+      expect((await plays.play(a.id))!.status, PlayStatus.inProgress);
+      final again = await start('2020000H');
+      expect((await plays.play(a.id))!.status, PlayStatus.abandoned);
+      expect((await plays.play(b.id))!.status, PlayStatus.inProgress);
+      expect((await plays.play(again.id))!.status, PlayStatus.inProgress);
+    });
+
     test('stats, play counts and the 100 XP daily cap', () async {
       for (var i = 0; i < 5; i++) {
         await finishPractice(); // 25 puzzles on one day

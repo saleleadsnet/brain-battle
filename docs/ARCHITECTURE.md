@@ -76,16 +76,16 @@ brain-battle/
 - **Error handling:** `FlutterError.onError` and `PlatformDispatcher.onError` → Crashlytics (Phase 4) / debug log before. No PII in logs.
 - **Flavors:** `dev` (test ad IDs, emulator/dev Firebase project) and `prod`. Config via `--dart-define-from-file=config/dev.json` (gitignored values; a committed `config/example.json`). Android `applicationIdSuffix ".dev"` for dev.
 
-### 4.1 Local schema (Phase 2, Drift schema v2)
+### 4.1 Local schema (Phase 2, Drift schema v3)
 | Table | Purpose |
 |---|---|
 | `daily_sessions`, `puzzle_results` | Phase 1 Daily 5 (unchanged) |
-| `play_sessions` | One Practice session or challenge play: kind, category (null = Mixed), challenge code, bank version, puzzle ids, position, elapsed time, status, total |
+| `play_sessions` | One Practice session or challenge play: kind, category (null = Mixed), challenge code, bank version, puzzle ids, position, elapsed time, hint taken on the current puzzle (v3), status, total |
 | `play_results` | One row per answered puzzle: score parts, hint used, retried, first-try correct, UTC day (for the Practice XP cap) |
 | `challenges` | Code (canonical, primary key), role created/received, bank major, seed, claimed score (unverified), shared time, own play id |
 | `achievements` | Stable id (primary key), unlocked time, `synced_at` (null; for Phase 3 sync) |
 
-Upgrade v1 → v2 only creates tables (DECISIONS D-45). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
+Upgrade v1 → v2 only creates tables (DECISIONS D-45); v2 → v3 only adds `play_sessions.current_hint_used` (D-56). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
 
 ## 5. Backend (Phase 3)
 

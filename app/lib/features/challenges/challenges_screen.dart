@@ -59,11 +59,28 @@ Future<int> startChallengePlay(WidgetRef ref, ChallengeCode code) async {
 
 /// Offline friend challenges (GDD §8.1): create a code, enter a friend's
 /// code, see past challenges.
-class ChallengesScreen extends ConsumerWidget {
+class ChallengesScreen extends ConsumerStatefulWidget {
   const ChallengesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ChallengesScreen> createState() => _ChallengesScreenState();
+}
+
+class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
+  bool _creating = false;
+
+  // After a challenge this screen is alone on the stack, so the system Back
+  // button must go Home itself instead of closing the app.
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) context.go(Routes.home);
+    },
+    child: _screen(context),
+  );
+
+  Widget _screen(BuildContext context) {
     final history = ref.watch(challengeHistoryProvider);
     final text = Theme.of(context).textTheme;
     return Scaffold(
@@ -85,7 +102,7 @@ class ChallengesScreen extends ConsumerWidget {
               key: const ValueKey('create-challenge'),
               label: 'Create a challenge',
               icon: Icons.add_rounded,
-              onPressed: () => _create(context, ref),
+              onPressed: _creating ? null : _create,
             ),
             const SizedBox(height: Insets.xl),
             const _EnterCodeCard(),
@@ -115,14 +132,29 @@ class ChallengesScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _create(BuildContext context, WidgetRef ref) async {
-    final bank = await ref.read(practiceBankProvider.future);
-    final code = ChallengeCode.random(bank.majorVersion, ref.read(challengeRandomProvider));
-    await ref
-        .read(challengeRepositoryProvider)
-        .save(code: code, role: ChallengeRole.created, nowUtc: clock.now().toUtc());
-    final id = await startChallengePlay(ref, code);
-    if (context.mounted) context.go(Routes.play(id));
+  Future<void> _create() async {
+    if (_creating) return;
+    setState(() => _creating = true);
+    try {
+      final bank = await ref.read(practiceBankProvider.future);
+      if (!mounted) return;
+      final code = ChallengeCode.random(bank.majorVersion, ref.read(challengeRandomProvider));
+      await ref
+          .read(challengeRepositoryProvider)
+          .save(code: code, role: ChallengeRole.created, nowUtc: clock.now().toUtc());
+      if (!mounted) return;
+      final id = await startChallengePlay(ref, code);
+      if (mounted) context.go(Routes.play(id));
+    } on Object {
+      if (mounted) {
+        ref.invalidate(challengeHistoryProvider);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Couldn\'t create the challenge. Try again.')));
+      }
+    } finally {
+      if (mounted) setState(() => _creating = false);
+    }
   }
 }
 
@@ -170,25 +202,68 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
     }
     final repo = ref.read(challengeRepositoryProvider);
     final existing = await repo.challenge(code);
+    // The player's own message is not a friend's score.
+    final own = existing != null && existing.isOwnMessage(shared);
+    final score = own ? null : shared.claimedScore;
     await repo.save(
       code: code,
       role: ChallengeRole.received,
-      claimedScore: shared.claimedScore,
+      claimedScore: score,
       nowUtc: clock.now().toUtc(),
     );
-    ref.invalidate(challengeHistoryProvider);
     if (!mounted) return;
+    final saved = existing?.claimedScore;
+    String? note;
+    if (own) {
+      note = 'That is your own message, so no score was added.';
+    } else if (existing != null && score != null && saved != null && saved != score) {
+      // One friend score is kept per challenge; a different one needs a choice.
+      if (await _askReplaceScore(saved, score)) {
+        await repo.replaceClaimedScore(code, score);
+        note = 'Your friend\'s score was changed to $score.';
+      } else {
+        note = 'Your friend\'s score is still $saved.';
+      }
+    } else if (existing != null && score != null && saved == null) {
+      note = 'Your friend\'s score was added.';
+    } else if (existing?.role == ChallengeRole.created && score == null) {
+      note = 'That is your own challenge.';
+    }
+    if (!mounted) return;
+    ref.invalidate(challengeHistoryProvider);
+    ref.invalidate(challengeProvider(code.canonical));
     setState(() => _error = null);
     _controller.clear();
-    if (existing?.role == ChallengeRole.created) {
-      // A friend's reply to the player's own challenge fills in their score.
-      final note = shared.claimedScore != null
-          ? 'Your friend\'s score was added.'
-          : 'That is your own challenge.';
+    if (note != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(note)));
     }
     context.go(Routes.challenge(code.canonical));
   }
+
+  Future<bool> _askReplaceScore(int saved, int score) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Use the new score?'),
+          content: Text(
+            'You already have a friend\'s score of $saved for this challenge. '
+            'This message says $score. Only one can be shown.',
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('keep-score'),
+              onPressed: () => Navigator.pop(context, false),
+              child: Text('Keep $saved'),
+            ),
+            TextButton(
+              key: const ValueKey('replace-score'),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text('Use $score'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
 
   @override
   Widget build(BuildContext context) {
@@ -444,10 +519,10 @@ class _DetailBody extends ConsumerWidget {
                 correct: play!.firstTryCorrect,
                 total: play.results.length,
                 dateLabel: formatLocalDate(play.completedAt ?? play.startedAt),
-                message: 'Beat me: ${c.code.display}',
+                message: 'Beat me:',
                 code: c.code.display,
               ),
-              shareText: challengeShareText(c.code, mine),
+              shareText: c.shareText(mine),
               fileName: 'brain-battle-challenge-${c.code.canonical}.png',
               onShared: () => _afterShare(ref),
             ),
@@ -460,7 +535,7 @@ class _DetailBody extends ConsumerWidget {
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
               try {
-                await Clipboard.setData(ClipboardData(text: challengeShareText(c.code, mine)));
+                await Clipboard.setData(ClipboardData(text: c.shareText(mine)));
               } on Object {
                 messenger.showSnackBar(
                   const SnackBar(content: Text('Couldn\'t copy. Use "Send to a friend" instead.')),

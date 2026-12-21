@@ -240,6 +240,16 @@ void main() {
   group('parseSharedChallenge', () {
     final code = ChallengeCode(bankMajor: 1, seed: 987);
 
+    test('a reply is told apart from an invitation', () {
+      final reply = parseChallengeInput(challengeReplyText(code, 640));
+      expect((reply.code, reply.claimedScore, reply.isReply), (code, 640, true));
+      expect(parseChallengeInput(challengeShareText(code, 640)).isReply, isFalse);
+      expect(parseChallengeInput(code.display).isReply, isFalse);
+      // The one-line field may drop the line break of a pasted reply.
+      final joined = parseChallengeInput(challengeReplyText(code, 640).replaceAll('\n', ''));
+      expect((joined.code, joined.claimedScore, joined.isReply), (code, 640, true));
+    });
+
     test('reads the code and the claimed score from the share text', () {
       final shared = parseSharedChallenge(challengeShareText(code, 812))!;
       expect(shared.code, code);

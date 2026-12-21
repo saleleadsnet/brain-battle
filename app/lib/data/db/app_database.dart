@@ -83,6 +83,10 @@ class PlaySessions extends Table {
   IntColumn get currentIndex => integer().withDefault(const Constant(0))();
   IntColumn get currentElapsedMs => integer().withDefault(const Constant(0))();
 
+  /// A hint was taken on the current puzzle, saved so that leaving and
+  /// resuming does not give the speed bonus back (schema v3).
+  BoolColumn get currentHintUsed => boolean().withDefault(const Constant(false))();
+
   /// `in_progress`, `completed` or `abandoned`.
   TextColumn get status => text()();
   IntColumn get totalScore => integer().nullable()();
@@ -170,10 +174,11 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'brain_battle'));
 
   /// v1: Phase 1 (Daily). v2: Phase 2 adds Practice/challenge plays,
-  /// challenges and achievements. Schemas are exported to app/drift_schemas/
+  /// challenges and achievements. v3: the hint flag of the current puzzle in
+  /// play_sessions. Schemas are exported to app/drift_schemas/
   /// and every upgrade is tested from each older version.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -181,10 +186,13 @@ class AppDatabase extends _$AppDatabase {
     // Only additive steps: existing Daily progress is never touched.
     onUpgrade: (m, from, to) async {
       if (from < 2) {
+        // Created from the current definitions, so v3's column is included.
         await m.createTable(playSessions);
         await m.createTable(playResults);
         await m.createTable(challenges);
         await m.createTable(achievements);
+      } else if (from < 3) {
+        await m.addColumn(playSessions, playSessions.currentHintUsed);
       }
     },
     beforeOpen: (details) async {

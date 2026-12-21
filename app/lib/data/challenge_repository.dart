@@ -29,6 +29,17 @@ class StoredChallenge {
   final StoredPlay? play;
 
   int? get myScore => play != null && play!.isCompleted ? play!.score : null;
+
+  /// The message this player sends: an invitation, or a reply to the creator.
+  String shareText(int score) => role == ChallengeRole.created
+      ? challengeShareText(code, score)
+      : challengeReplyText(code, score);
+
+  /// Whether [shared] is the message this player sent, pasted back in.
+  bool isOwnMessage(SharedChallenge shared) =>
+      shared.claimedScore != null &&
+      shared.claimedScore == myScore &&
+      shared.isReply == (role == ChallengeRole.received);
 }
 
 /// Local history of offline friend challenges (GDD §8.1).
@@ -64,6 +75,13 @@ class ChallengeRepository {
             ..where((c) => c.code.equals(code.canonical) & c.claimedScore.isNull()))
           .write(ChallengesCompanion(claimedScore: Value(claimedScore)));
     }
+  }
+
+  /// Replaces the friend's claimed score (the player chose the new one).
+  Future<void> replaceClaimedScore(ChallengeCode code, int score) async {
+    await (_db.update(_db.challenges)..where((c) => c.code.equals(code.canonical))).write(
+      ChallengesCompanion(claimedScore: Value(score)),
+    );
   }
 
   Future<void> attachPlay(ChallengeCode code, int playId) async {

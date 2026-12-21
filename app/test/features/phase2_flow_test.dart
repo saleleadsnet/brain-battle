@@ -5,13 +5,18 @@ import 'package:brain_battle/domain/challenge_code.dart';
 import 'package:brain_battle/domain/challenge_selection.dart';
 import 'package:brain_battle/domain/models/puzzle.dart';
 import 'package:brain_battle/domain/models/puzzle_category.dart';
+import 'package:brain_battle/domain/models/puzzle_content.dart';
+import 'package:brain_battle/domain/grading.dart';
+import 'package:brain_battle/domain/scoring.dart';
+import 'package:brain_battle/features/achievements/achievement_notifier.dart';
 import 'package:brain_battle/data/achievement_repository.dart';
 import 'package:brain_battle/data/progress_repository.dart';
 import 'package:brain_battle/services/share_service.dart';
 import 'package:brain_battle/app/routes.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Scaffold;
+import 'package:material_ui/material_ui.dart' show AppBar, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -163,6 +168,209 @@ void main() {
       await settle(tester);
       expect((await currentPlay(h, PlayKind.practice)).id, play.id);
       expect(find.textContaining('puzzle 2 of 5'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Practice: a hint still removes the speed bonus after leaving', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'practice-logic');
+      await settle(tester);
+      final p = puzzlesOf(await currentPlay(h, PlayKind.practice)).first;
+      await tapKey(tester, 'start');
+      await settle(tester);
+      await tapKey(tester, 'hint');
+      await settle(tester);
+
+      await h.kill(tester);
+      await h.pump(tester);
+      await openFromHome(tester, 'open-practice');
+      await tapKey(tester, 'resume-practice');
+      await settle(tester);
+      await tapKey(tester, 'start');
+      await settle(tester);
+      expect(find.byKey(const ValueKey('hint-banner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('hint')), findsNothing);
+      await tapKey(tester, 'option-${p.accepted.single}');
+      await tapKey(tester, 'submit');
+      await settle(tester);
+      expect(find.text('+100'), findsOneWidget);
+      expect(find.text('Hint used: no speed bonus.'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Practice: a perfect retry keeps the points of a fast partial answer', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      final p = testPracticeBank.puzzles.firstWhere(
+        (p) => p.content is MemoryGridContent && p.difficulty == 3,
+      );
+      final targets = (p.content as MemoryGridContent).targets;
+      final play = await PlayRepository(h.db).start(
+        kind: PlayKind.practice,
+        category: PuzzleCategory.memory,
+        bankVersion: testPracticeBank.bankVersion,
+        puzzleIds: [p.id],
+        nowUtc: day,
+      );
+      await h.pump(tester);
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(Routes.play(play.id));
+      await settle(tester);
+
+      // Five of the six stars, fast: 83 + 83.
+      await tapKey(tester, 'start');
+      await settle(tester, const Duration(seconds: 4));
+      for (final c in targets.skip(1)) {
+        await tapKey(tester, 'cell-$c');
+      }
+      await tapKey(tester, 'submit');
+      await settle(tester);
+      expect(find.text('+166'), findsOneWidget);
+
+      await tapKey(tester, 'retry');
+      await settle(tester);
+      await playPuzzle(tester, p);
+      expect(find.text('Correct'), findsOneWidget);
+      expect(find.text('+166'), findsOneWidget);
+      expect(find.text('Your first try scored higher, so its points count.'), findsOneWidget);
+      final stored = (await PlayRepository(h.db).play(play.id))!;
+      expect((stored.totalScore, stored.results.single.outcome.isFullyCorrect), (166, true));
+    });
+  });
+
+  testWidgets('system Back on Practice and Challenges goes Home, even alone on the stack', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      for (final (route, title) in [
+        (Routes.practice, 'Practice'),
+        (Routes.challenges, 'Challenge a friend'),
+      ]) {
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go(route);
+        await settle(tester);
+        expect(find.widgetWithText(AppBar, title), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await settle(tester);
+        expect(find.widgetWithText(AppBar, title), findsNothing);
+        expect(find.text('Today\'s Daily 5'), findsOneWidget);
+      }
+    });
+  });
+
+  testWidgets('Achievement banners go away on their own', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      final challenges = ChallengeRepository(h.db, PlayRepository(h.db));
+      final code = ChallengeCode(bankMajor: 1, seed: 5);
+      await challenges.save(code: code, role: ChallengeRole.created, nowUtc: day);
+      await challenges.markShared(code, day);
+      final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+      await container.read(achievementNotifierProvider.notifier).check();
+      await settle(tester);
+      expect(find.text('Achievement unlocked: Challenger'), findsOneWidget);
+      await settle(tester, const Duration(seconds: 6));
+      expect(find.text('Achievement unlocked: Challenger'), findsNothing);
+    });
+  });
+
+  testWidgets('Challenge: a double tap on Create makes one challenge', (tester) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      await h.pump(tester);
+      await openFromHome(tester, 'open-challenges');
+      final create = find.byKey(const ValueKey('create-challenge'));
+      await tester.tap(create);
+      await tester.tap(create);
+      await settle(tester);
+      expect(find.textContaining('puzzle 1 of 5'), findsOneWidget);
+      final repo = ChallengeRepository(h.db, PlayRepository(h.db));
+      expect(await repo.history(), hasLength(1));
+    });
+  });
+
+  testWidgets('Challenge: own message is ignored; a second friend\'s score is a choice', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    final h = await AppHarness.create();
+    addTearDown(h.db.close);
+    await atInstant(day, () async {
+      final plays = PlayRepository(h.db);
+      final challenges = ChallengeRepository(h.db, plays);
+      final code = ChallengeCode(bankMajor: 1, seed: 31337);
+      final p = selectChallengePuzzles(testPracticeBank, code).first;
+      await challenges.save(code: code, role: ChallengeRole.created, nowUtc: day);
+      final play = await plays.start(
+        kind: PlayKind.challenge,
+        challengeCode: code.canonical,
+        bankVersion: testPracticeBank.bankVersion,
+        puzzleIds: [p.id],
+        nowUtc: day,
+      );
+      await challenges.attachPlay(code, play.id);
+      await plays.recordOutcome(
+        id: play.id,
+        position: 0,
+        outcome: PuzzleOutcome(
+          puzzleId: p.id,
+          category: p.category,
+          cNum: 1,
+          cDen: 1,
+          timeMs: 1000,
+          timedOut: false,
+          score: const PuzzleScore(base: 100, speed: 80),
+        ),
+        answer: null,
+        hintUsed: false,
+        nowUtc: day,
+      );
+      Future<int?> claimed() async => (await challenges.challenge(code))!.claimedScore;
+      Future<void> enter(String message) async {
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go(Routes.challenges);
+        await settle(tester);
+        await tester.enterText(find.byKey(const ValueKey('code-field')), message);
+        await tapKey(tester, 'enter-code');
+        await settle(tester);
+      }
+
+      await h.pump(tester);
+      await enter(challengeShareText(code, 180));
+      expect(find.text('That is your own message, so no score was added.'), findsOneWidget);
+      expect(await claimed(), isNull);
+
+      await enter(challengeReplyText(code, 180)); // a real tie still counts
+      expect(await claimed(), 180);
+
+      await enter(challengeReplyText(code, 950));
+      expect(find.text('Use the new score?'), findsOneWidget);
+      await tapKey(tester, 'keep-score');
+      await settle(tester);
+      expect(await claimed(), 180);
+
+      await enter(challengeReplyText(code, 950));
+      await tapKey(tester, 'replace-score');
+      await settle(tester);
+      expect(await claimed(), 950);
+      expect(find.text('950'), findsOneWidget);
+      expect(find.text('Your friend scored higher'), findsOneWidget);
+      await settle(tester, const Duration(seconds: 20)); // let the messages finish
     });
   });
 

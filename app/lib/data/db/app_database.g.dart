@@ -1396,6 +1396,17 @@ class $PlaySessionsTable extends PlaySessions with TableInfo<$PlaySessionsTable,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _currentHintUsedMeta = const VerificationMeta('currentHintUsed');
+  @override
+  late final GeneratedColumn<bool> currentHintUsed = GeneratedColumn<bool>(
+    'current_hint_used',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("current_hint_used" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -1443,6 +1454,7 @@ class $PlaySessionsTable extends PlaySessions with TableInfo<$PlaySessionsTable,
     puzzleIds,
     currentIndex,
     currentElapsedMs,
+    currentHintUsed,
     status,
     totalScore,
     startedAt,
@@ -1516,6 +1528,12 @@ class $PlaySessionsTable extends PlaySessions with TableInfo<$PlaySessionsTable,
         currentElapsedMs.isAcceptableOrUnknown(data['current_elapsed_ms']!, _currentElapsedMsMeta),
       );
     }
+    if (data.containsKey('current_hint_used')) {
+      context.handle(
+        _currentHintUsedMeta,
+        currentHintUsed.isAcceptableOrUnknown(data['current_hint_used']!, _currentHintUsedMeta),
+      );
+    }
     if (data.containsKey('status')) {
       context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
     } else if (isInserting) {
@@ -1580,6 +1598,10 @@ class $PlaySessionsTable extends PlaySessions with TableInfo<$PlaySessionsTable,
         DriftSqlType.int,
         data['${effectivePrefix}current_elapsed_ms'],
       )!,
+      currentHintUsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}current_hint_used'],
+      )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -1624,6 +1646,10 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
   final int currentIndex;
   final int currentElapsedMs;
 
+  /// A hint was taken on the current puzzle, saved so that leaving and
+  /// resuming does not give the speed bonus back (schema v3).
+  final bool currentHintUsed;
+
   /// `in_progress`, `completed` or `abandoned`.
   final String status;
   final int? totalScore;
@@ -1639,6 +1665,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
     required this.puzzleIds,
     required this.currentIndex,
     required this.currentElapsedMs,
+    required this.currentHintUsed,
     required this.status,
     this.totalScore,
     required this.startedAt,
@@ -1660,6 +1687,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
     map['puzzle_ids'] = Variable<String>(puzzleIds);
     map['current_index'] = Variable<int>(currentIndex);
     map['current_elapsed_ms'] = Variable<int>(currentElapsedMs);
+    map['current_hint_used'] = Variable<bool>(currentHintUsed);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || totalScore != null) {
       map['total_score'] = Variable<int>(totalScore);
@@ -1684,6 +1712,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
       puzzleIds: Value(puzzleIds),
       currentIndex: Value(currentIndex),
       currentElapsedMs: Value(currentElapsedMs),
+      currentHintUsed: Value(currentHintUsed),
       status: Value(status),
       totalScore: totalScore == null && nullToAbsent ? const Value.absent() : Value(totalScore),
       startedAt: Value(startedAt),
@@ -1703,6 +1732,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
       puzzleIds: serializer.fromJson<String>(json['puzzleIds']),
       currentIndex: serializer.fromJson<int>(json['currentIndex']),
       currentElapsedMs: serializer.fromJson<int>(json['currentElapsedMs']),
+      currentHintUsed: serializer.fromJson<bool>(json['currentHintUsed']),
       status: serializer.fromJson<String>(json['status']),
       totalScore: serializer.fromJson<int?>(json['totalScore']),
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
@@ -1722,6 +1752,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
       'puzzleIds': serializer.toJson<String>(puzzleIds),
       'currentIndex': serializer.toJson<int>(currentIndex),
       'currentElapsedMs': serializer.toJson<int>(currentElapsedMs),
+      'currentHintUsed': serializer.toJson<bool>(currentHintUsed),
       'status': serializer.toJson<String>(status),
       'totalScore': serializer.toJson<int?>(totalScore),
       'startedAt': serializer.toJson<DateTime>(startedAt),
@@ -1739,6 +1770,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
     String? puzzleIds,
     int? currentIndex,
     int? currentElapsedMs,
+    bool? currentHintUsed,
     String? status,
     Value<int?> totalScore = const Value.absent(),
     DateTime? startedAt,
@@ -1753,6 +1785,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
     puzzleIds: puzzleIds ?? this.puzzleIds,
     currentIndex: currentIndex ?? this.currentIndex,
     currentElapsedMs: currentElapsedMs ?? this.currentElapsedMs,
+    currentHintUsed: currentHintUsed ?? this.currentHintUsed,
     status: status ?? this.status,
     totalScore: totalScore.present ? totalScore.value : this.totalScore,
     startedAt: startedAt ?? this.startedAt,
@@ -1771,6 +1804,9 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
       currentElapsedMs: data.currentElapsedMs.present
           ? data.currentElapsedMs.value
           : this.currentElapsedMs,
+      currentHintUsed: data.currentHintUsed.present
+          ? data.currentHintUsed.value
+          : this.currentHintUsed,
       status: data.status.present ? data.status.value : this.status,
       totalScore: data.totalScore.present ? data.totalScore.value : this.totalScore,
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
@@ -1790,6 +1826,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
           ..write('puzzleIds: $puzzleIds, ')
           ..write('currentIndex: $currentIndex, ')
           ..write('currentElapsedMs: $currentElapsedMs, ')
+          ..write('currentHintUsed: $currentHintUsed, ')
           ..write('status: $status, ')
           ..write('totalScore: $totalScore, ')
           ..write('startedAt: $startedAt, ')
@@ -1809,6 +1846,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
     puzzleIds,
     currentIndex,
     currentElapsedMs,
+    currentHintUsed,
     status,
     totalScore,
     startedAt,
@@ -1827,6 +1865,7 @@ class PlaySessionRow extends DataClass implements Insertable<PlaySessionRow> {
           other.puzzleIds == this.puzzleIds &&
           other.currentIndex == this.currentIndex &&
           other.currentElapsedMs == this.currentElapsedMs &&
+          other.currentHintUsed == this.currentHintUsed &&
           other.status == this.status &&
           other.totalScore == this.totalScore &&
           other.startedAt == this.startedAt &&
@@ -1843,6 +1882,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
   final Value<String> puzzleIds;
   final Value<int> currentIndex;
   final Value<int> currentElapsedMs;
+  final Value<bool> currentHintUsed;
   final Value<String> status;
   final Value<int?> totalScore;
   final Value<DateTime> startedAt;
@@ -1857,6 +1897,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
     this.puzzleIds = const Value.absent(),
     this.currentIndex = const Value.absent(),
     this.currentElapsedMs = const Value.absent(),
+    this.currentHintUsed = const Value.absent(),
     this.status = const Value.absent(),
     this.totalScore = const Value.absent(),
     this.startedAt = const Value.absent(),
@@ -1872,6 +1913,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
     required String puzzleIds,
     this.currentIndex = const Value.absent(),
     this.currentElapsedMs = const Value.absent(),
+    this.currentHintUsed = const Value.absent(),
     required String status,
     this.totalScore = const Value.absent(),
     required DateTime startedAt,
@@ -1892,6 +1934,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
     Expression<String>? puzzleIds,
     Expression<int>? currentIndex,
     Expression<int>? currentElapsedMs,
+    Expression<bool>? currentHintUsed,
     Expression<String>? status,
     Expression<int>? totalScore,
     Expression<DateTime>? startedAt,
@@ -1907,6 +1950,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
       if (puzzleIds != null) 'puzzle_ids': puzzleIds,
       if (currentIndex != null) 'current_index': currentIndex,
       if (currentElapsedMs != null) 'current_elapsed_ms': currentElapsedMs,
+      if (currentHintUsed != null) 'current_hint_used': currentHintUsed,
       if (status != null) 'status': status,
       if (totalScore != null) 'total_score': totalScore,
       if (startedAt != null) 'started_at': startedAt,
@@ -1924,6 +1968,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
     Value<String>? puzzleIds,
     Value<int>? currentIndex,
     Value<int>? currentElapsedMs,
+    Value<bool>? currentHintUsed,
     Value<String>? status,
     Value<int?>? totalScore,
     Value<DateTime>? startedAt,
@@ -1939,6 +1984,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
       puzzleIds: puzzleIds ?? this.puzzleIds,
       currentIndex: currentIndex ?? this.currentIndex,
       currentElapsedMs: currentElapsedMs ?? this.currentElapsedMs,
+      currentHintUsed: currentHintUsed ?? this.currentHintUsed,
       status: status ?? this.status,
       totalScore: totalScore ?? this.totalScore,
       startedAt: startedAt ?? this.startedAt,
@@ -1976,6 +2022,9 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
     if (currentElapsedMs.present) {
       map['current_elapsed_ms'] = Variable<int>(currentElapsedMs.value);
     }
+    if (currentHintUsed.present) {
+      map['current_hint_used'] = Variable<bool>(currentHintUsed.value);
+    }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
@@ -2003,6 +2052,7 @@ class PlaySessionsCompanion extends UpdateCompanion<PlaySessionRow> {
           ..write('puzzleIds: $puzzleIds, ')
           ..write('currentIndex: $currentIndex, ')
           ..write('currentElapsedMs: $currentElapsedMs, ')
+          ..write('currentHintUsed: $currentHintUsed, ')
           ..write('status: $status, ')
           ..write('totalScore: $totalScore, ')
           ..write('startedAt: $startedAt, ')
@@ -4376,6 +4426,7 @@ typedef $$PlaySessionsTableCreateCompanionBuilder = PlaySessionsCompanion Functi
   required String puzzleIds,
   Value<int> currentIndex,
   Value<int> currentElapsedMs,
+  Value<bool> currentHintUsed,
   required String status,
   Value<int?> totalScore,
   required DateTime startedAt,
@@ -4391,6 +4442,7 @@ typedef $$PlaySessionsTableUpdateCompanionBuilder = PlaySessionsCompanion Functi
   Value<String> puzzleIds,
   Value<int> currentIndex,
   Value<int> currentElapsedMs,
+  Value<bool> currentHintUsed,
   Value<String> status,
   Value<int?> totalScore,
   Value<DateTime> startedAt,
@@ -4470,6 +4522,11 @@ class $$PlaySessionsTableFilterComposer extends Composer<_$AppDatabase, $PlaySes
 
   ColumnFilters<int> get currentElapsedMs => $composableBuilder(
     column: $table.currentElapsedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get currentHintUsed => $composableBuilder(
+    column: $table.currentHintUsed,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4565,6 +4622,11 @@ class $$PlaySessionsTableOrderingComposer extends Composer<_$AppDatabase, $PlayS
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get currentHintUsed => $composableBuilder(
+    column: $table.currentHintUsed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
 
@@ -4611,6 +4673,9 @@ class $$PlaySessionsTableAnnotationComposer extends Composer<_$AppDatabase, $Pla
 
   GeneratedColumn<int> get currentElapsedMs =>
       $composableBuilder(column: $table.currentElapsedMs, builder: (column) => column);
+
+  GeneratedColumn<bool> get currentHintUsed =>
+      $composableBuilder(column: $table.currentHintUsed, builder: (column) => column);
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -4700,6 +4765,7 @@ class $$PlaySessionsTableTableManager
                 Value<String> puzzleIds = const Value.absent(),
                 Value<int> currentIndex = const Value.absent(),
                 Value<int> currentElapsedMs = const Value.absent(),
+                Value<bool> currentHintUsed = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<int?> totalScore = const Value.absent(),
                 Value<DateTime> startedAt = const Value.absent(),
@@ -4714,6 +4780,7 @@ class $$PlaySessionsTableTableManager
                 puzzleIds: puzzleIds,
                 currentIndex: currentIndex,
                 currentElapsedMs: currentElapsedMs,
+                currentHintUsed: currentHintUsed,
                 status: status,
                 totalScore: totalScore,
                 startedAt: startedAt,
@@ -4730,6 +4797,7 @@ class $$PlaySessionsTableTableManager
                 required String puzzleIds,
                 Value<int> currentIndex = const Value.absent(),
                 Value<int> currentElapsedMs = const Value.absent(),
+                Value<bool> currentHintUsed = const Value.absent(),
                 required String status,
                 Value<int?> totalScore = const Value.absent(),
                 required DateTime startedAt,
@@ -4744,6 +4812,7 @@ class $$PlaySessionsTableTableManager
                 puzzleIds: puzzleIds,
                 currentIndex: currentIndex,
                 currentElapsedMs: currentElapsedMs,
+                currentHintUsed: currentHintUsed,
                 status: status,
                 totalScore: totalScore,
                 startedAt: startedAt,

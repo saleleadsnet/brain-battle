@@ -39,7 +39,7 @@ class ResultCardData {
   /// Short challenge line, e.g. "Can you beat my score?".
   final String message;
 
-  /// Challenge code in display form, if any.
+  /// Challenge code in display form, if any; shown after [message].
   final String? code;
 
   int get accuracyPercent => total == 0 ? 0 : 100 * correct ~/ total;
@@ -160,7 +160,7 @@ class ResultCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Radii.chip),
                   ),
                   child: Text(
-                    data.code == null ? data.message : '${data.message}  ${data.code}',
+                    data.code == null ? data.message : '${data.message} ${data.code}',
                     textAlign: TextAlign.center,
                     style: style(base.labelLarge, c.onPrimary),
                   ),

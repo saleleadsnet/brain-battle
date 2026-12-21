@@ -67,13 +67,37 @@ class PracticeSummaryScreen extends ConsumerWidget {
   }
 }
 
-class _SummaryBody extends ConsumerWidget {
+class _SummaryBody extends ConsumerStatefulWidget {
   const _SummaryBody({required this.data});
 
   final PracticeSummaryData data;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_SummaryBody> createState() => _SummaryBodyState();
+}
+
+class _SummaryBodyState extends ConsumerState<_SummaryBody> {
+  bool _starting = false;
+
+  Future<void> _again() async {
+    if (_starting) return;
+    setState(() => _starting = true);
+    try {
+      final id = await startPractice(ref, widget.data.play.category);
+      if (mounted) context.go(Routes.play(id));
+    } on Object {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Couldn\'t start practice. Try again.')));
+      }
+    } finally {
+      if (mounted) setState(() => _starting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = widget.data;
     final p = data.play;
     final c = context.colors;
     final text = Theme.of(context).textTheme;
@@ -164,10 +188,7 @@ class _SummaryBody extends ConsumerWidget {
           key: const ValueKey('practice-again'),
           label: 'Practice again',
           icon: Icons.replay_rounded,
-          onPressed: () async {
-            final id = await startPractice(ref, p.category);
-            if (context.mounted) context.go(Routes.play(id));
-          },
+          onPressed: _starting ? null : _again,
         ),
         const SizedBox(height: Insets.md),
         SecondaryButton(

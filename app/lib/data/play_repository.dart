@@ -48,6 +48,7 @@ class StoredPlay {
     required this.puzzleIds,
     required this.currentIndex,
     required this.currentElapsedMs,
+    required this.currentHintUsed,
     required this.status,
     required this.totalScore,
     required this.startedAt,
@@ -62,6 +63,9 @@ class StoredPlay {
   final List<String> puzzleIds;
   final int currentIndex;
   final int currentElapsedMs;
+
+  /// A hint was taken on the puzzle at [currentIndex].
+  final bool currentHintUsed;
   final PlayStatus status;
   final int? totalScore;
   final DateTime startedAt;
@@ -109,14 +113,15 @@ class CategoryPracticeStats {
   int get averageTimeMs => answered == 0 ? 0 : totalTimeMs ~/ answered;
 }
 
-/// Persistence for Practice sessions and friend-challenge plays (schema v2).
+/// Persistence for Practice sessions and friend-challenge plays.
 class PlayRepository {
   PlayRepository(this._db);
 
   final AppDatabase _db;
 
-  /// Starts a play and abandons any other unfinished play of the same kind
-  /// (one resumable Practice session and one challenge at a time).
+  /// Starts a play and abandons the unfinished play it replaces: the one
+  /// resumable Practice session, or an earlier play of the same challenge
+  /// code. Unfinished plays of other challenges stay resumable.
   Future<StoredPlay> start({
     required PlayKind kind,
     PuzzleCategory? category,
@@ -126,8 +131,12 @@ class PlayRepository {
     required DateTime nowUtc,
   }) async {
     final id = await _db.transaction(() async {
-      await (_db.update(_db.playSessions)
-            ..where((s) => s.kind.equals(kind.id) & s.status.equals('in_progress')))
+      await (_db.update(_db.playSessions)..where((s) {
+            final unfinished = s.kind.equals(kind.id) & s.status.equals('in_progress');
+            return challengeCode == null
+                ? unfinished
+                : unfinished & s.challengeCode.equals(challengeCode);
+          }))
           .write(const PlaySessionsCompanion(status: Value('abandoned')));
       return _db
           .into(_db.playSessions)
@@ -155,7 +164,7 @@ class PlayRepository {
     return _toStored(row);
   }
 
-  /// The unfinished play of [kind], if any.
+  /// The newest unfinished play of [kind], if any.
   Future<StoredPlay?> unfinished(PlayKind kind) async {
     final row =
         await (_db.select(_db.playSessions)
@@ -170,6 +179,20 @@ class PlayRepository {
     await (_db.update(_db.playSessions)
           ..where((s) => s.id.equals(id) & s.status.equals('in_progress')))
         .write(PlaySessionsCompanion(currentElapsedMs: Value(elapsedMs)));
+  }
+
+  /// Remembers that a hint was taken on the puzzle at [position], with the
+  /// time spent so far, so a resumed session still knows about it.
+  Future<void> saveHint(int id, int position, int elapsedMs) async {
+    await (_db.update(_db.playSessions)..where(
+          (s) => s.id.equals(id) & s.status.equals('in_progress') & s.currentIndex.equals(position),
+        ))
+        .write(
+          PlaySessionsCompanion(
+            currentHintUsed: const Value(true),
+            currentElapsedMs: Value(elapsedMs),
+          ),
+        );
   }
 
   /// Stores the first attempt at [position] and advances the session.
@@ -210,31 +233,44 @@ class PlayRepository {
     });
   }
 
-  /// Replaces the result at [position] with the one allowed retry (Practice
-  /// only). Keeps `firstTryCorrect` and the original answer day; the retry is
-  /// scored without a speed bonus by the caller.
-  Future<void> recordRetry({
+  /// Stores the one allowed retry at [position] (Practice only) and returns
+  /// what now counts: the better of both attempts ([PuzzleOutcome.bestOf]), so
+  /// a retry never costs points. Keeps `firstTryCorrect` and the original
+  /// answer day; the retry is scored without a speed bonus by the caller. A
+  /// second retry changes nothing.
+  Future<PuzzleOutcome> recordRetry({
     required int id,
     required int position,
     required PuzzleOutcome outcome,
     required PlayerAnswer? answer,
   }) async {
-    await (_db.update(_db.playResults)..where(
-          (r) => r.sessionId.equals(id) & r.position.equals(position) & r.retried.equals(false),
-        ))
-        .write(
-          PlayResultsCompanion(
-            cNum: Value(outcome.cNum),
-            cDen: Value(outcome.cDen),
-            timeMs: Value(outcome.timeMs),
-            timedOut: Value(outcome.timedOut),
-            baseScore: Value(outcome.score.base),
-            speedScore: Value(outcome.score.speed),
-            retried: const Value(true),
-            answerJson: Value(answer == null ? null : jsonEncode(answer.toJson())),
-          ),
-        );
-    await _updateTotal(id);
+    return _db.transaction(() async {
+      final row = await (_db.select(
+        _db.playResults,
+      )..where((r) => r.sessionId.equals(id) & r.position.equals(position))).getSingle();
+      final first = _outcomeOf(row);
+      if (row.retried) return first;
+      final best = outcome.bestOf(first);
+      final retryIsBetter = best.cNum == outcome.cNum && best.timedOut == outcome.timedOut;
+      await (_db.update(
+        _db.playResults,
+      )..where((r) => r.sessionId.equals(id) & r.position.equals(position))).write(
+        PlayResultsCompanion(
+          cNum: Value(best.cNum),
+          cDen: Value(best.cDen),
+          timeMs: Value(best.timeMs),
+          timedOut: Value(best.timedOut),
+          baseScore: Value(best.score.base),
+          speedScore: Value(best.score.speed),
+          retried: const Value(true),
+          answerJson: retryIsBetter
+              ? Value(answer == null ? null : jsonEncode(answer.toJson()))
+              : const Value.absent(),
+        ),
+      );
+      await _updateTotal(id);
+      return best;
+    });
   }
 
   Future<void> _advance(int id, int position, DateTime nowUtc) async {
@@ -245,6 +281,7 @@ class PlayRepository {
           PlaySessionsCompanion(
             currentIndex: Value(position + 1),
             currentElapsedMs: const Value(0),
+            currentHintUsed: const Value(false),
           ),
         );
     final row = await (_db.select(
@@ -352,6 +389,16 @@ class PlayRepository {
     return row.read<int>('n');
   }
 
+  static PuzzleOutcome _outcomeOf(PlayResultRow r) => PuzzleOutcome(
+    puzzleId: r.puzzleId,
+    category: PuzzleCategory.tryParse(r.category) ?? PuzzleCategory.logic,
+    cNum: r.cNum,
+    cDen: r.cDen,
+    timeMs: r.timeMs,
+    timedOut: r.timedOut,
+    score: PuzzleScore(base: r.baseScore, speed: r.speedScore),
+  );
+
   Future<StoredPlay> _toStored(PlaySessionRow row) async {
     final results =
         await (_db.select(_db.playResults)
@@ -366,6 +413,7 @@ class PlayRepository {
       puzzleIds: List<String>.from(jsonDecode(row.puzzleIds) as List),
       currentIndex: row.currentIndex,
       currentElapsedMs: row.currentElapsedMs,
+      currentHintUsed: row.currentHintUsed,
       status: switch (row.status) {
         'completed' => PlayStatus.completed,
         'abandoned' => PlayStatus.abandoned,
@@ -377,15 +425,7 @@ class PlayRepository {
       results: [
         for (final r in results)
           PlayOutcome(
-            outcome: PuzzleOutcome(
-              puzzleId: r.puzzleId,
-              category: PuzzleCategory.tryParse(r.category) ?? PuzzleCategory.logic,
-              cNum: r.cNum,
-              cDen: r.cDen,
-              timeMs: r.timeMs,
-              timedOut: r.timedOut,
-              score: PuzzleScore(base: r.baseScore, speed: r.speedScore),
-            ),
+            outcome: _outcomeOf(r),
             hintUsed: r.hintUsed,
             retried: r.retried,
             firstTryCorrect: r.firstTryCorrect,

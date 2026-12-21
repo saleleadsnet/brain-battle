@@ -93,7 +93,8 @@ class MemoryGridView extends StatefulWidget {
 }
 
 class _MemoryGridViewState extends State<MemoryGridView> with _DisplayPhase {
-  final _selected = <int>{};
+  // A resumed puzzle can start with its hint already taken.
+  late final _selected = <int>{?widget.hintCell};
 
   @override
   int get displayMs => widget.content.displayMs;

@@ -72,20 +72,28 @@ class PracticeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(practiceOverviewProvider);
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Practice'),
-        leading: BackButton(onPressed: () => context.go(Routes.home)),
-      ),
-      body: ContentFrame(
-        child: switch (async) {
-          AsyncData(:final value) => _PracticeBody(data: value),
-          AsyncError() => StateView.error(
-            message: 'Your practice history could not be read.',
-            onRetry: () => ref.invalidate(practiceOverviewProvider),
-          ),
-          _ => const StateView.loading(),
-        },
+    // After a session this screen is alone on the stack, so the system Back
+    // button must go Home itself instead of closing the app.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) context.go(Routes.home);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Practice'),
+          leading: BackButton(onPressed: () => context.go(Routes.home)),
+        ),
+        body: ContentFrame(
+          child: switch (async) {
+            AsyncData(:final value) => _PracticeBody(data: value),
+            AsyncError() => StateView.error(
+              message: 'Your practice history could not be read.',
+              onRetry: () => ref.invalidate(practiceOverviewProvider),
+            ),
+            _ => const StateView.loading(),
+          },
+        ),
       ),
     );
   }

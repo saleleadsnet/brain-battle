@@ -104,7 +104,8 @@ class _FeedbackViewState extends State<FeedbackView> {
                     child: Padding(
                       padding: const EdgeInsets.all(Insets.lg),
                       child: Text(
-                        'Want another go? A retry scores without the speed bonus. '
+                        'Want another go? A retry has no speed bonus, and your better '
+                        'score counts. '
                         'Or show the answer and move on.',
                         style: text.bodyLarge,
                       ),
