@@ -123,6 +123,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          # Fewer downloads: Maven Central answers 429 when a run asks for too much.
+          cache: gradle
+          cache-dependency-path: |
+            app/pubspec.lock
+            app/android/**/*.gradle.kts
+            app/android/gradle/wrapper/gradle-wrapper.properties
       - name: Install Flutter ${{ env.FLUTTER_VERSION }}
         working-directory: ${{ runner.temp }}
         run: |

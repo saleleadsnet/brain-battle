@@ -34,7 +34,7 @@ All run on 2026-12-21. "Emulator" is Google's local simulator, **not** productio
 | The app's controllers against the server | `… test:app` | PASS, 1 long scenario (**emulator**) |
 | Do the tests notice broken security? | Checks removed from the code on purpose, tests run, code restored | PASS: 7 tests failed as they should |
 | Known vulnerabilities in deployed packages | `npm audit --omit=dev` | PASS, 0 |
-| GitHub CI | @@CI@@ | @@CIR@@ |
+| GitHub CI | 5 jobs: `app`, `firebase`, three Android builds | Result of the latest commit is shown on [PR #4](https://github.com/saleleadsnet/brain-battle/pull/4); first runs below |
 | Android phone: Google sheet, App Check, plugins | — | **BLOCKED**: needs a Firebase project and a phone |
 | Production project | — | **BLOCKED**: does not exist |
 
@@ -51,7 +51,7 @@ Asked-for topics and where they are tested:
 | Offline to online, interruptions | 450 days in parts, lost replies, reply lost on the last step, two phones, wrong phone clock |
 | Progress kept | v1, v2 and v3 databases upgraded with their data; sign-out, account change and deletion remove nothing from the phone |
 
-**First CI run:** four of five jobs passed. The release build itself succeeded, but the new permission check stopped it because Google's libraries add five permissions that were not on the list. They were reviewed and listed (D-73).
+**First CI run:** four of five jobs passed. The release build itself succeeded, but the new permission check stopped it because Google's libraries add five permissions that were not on the list. They were reviewed and listed (D-73). In the second run Maven Central refused the release build's downloads (HTTP 429, too many requests), so the builds now cache them.
 
 APKs from that run ([50906350455](https://github.com/saleleadsnet/brain-battle/actions/runs/50906350455)): dev debug and prod debug 186.3 MB each, prod release 64.8 MB (Phase 2: 60.7 MB); minSdk 24, targetSdk 36.
 
