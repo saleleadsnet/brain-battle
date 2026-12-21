@@ -81,3 +81,10 @@ jobs:
       - run: flutter pub get
       - name: Debug APK (dev flavor)
         run: flutter build apk --debug --flavor dev
+      - name: Keep the APK for phone tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: brain-battle-dev-apk
+          path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
+          if-no-files-found: error
+          retention-days: 7
