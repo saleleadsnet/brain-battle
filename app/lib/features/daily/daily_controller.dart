@@ -291,7 +291,9 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
   /// Pauses the timer and hides the puzzle (backgrounding or pause button).
   void pause() {
     final s = _s;
-    if (s == null || s.phase != DailyPhase.playing || s.paused) return;
+    // While an answer is being saved the timer has already stopped; saving
+    // its time now would land on the next puzzle.
+    if (s == null || s.phase != DailyPhase.playing || s.paused || _submitting) return;
     _timer.pause();
     _emit(s.copyWith(paused: true, elapsedMs: _timer.elapsedMs));
     unawaited(_repo.saveElapsed(s.dateKey, _timer.elapsedMs));

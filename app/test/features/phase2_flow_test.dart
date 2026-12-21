@@ -9,6 +9,8 @@ import 'package:brain_battle/domain/models/puzzle_content.dart';
 import 'package:brain_battle/domain/grading.dart';
 import 'package:brain_battle/domain/scoring.dart';
 import 'package:brain_battle/features/achievements/achievement_notifier.dart';
+import 'package:brain_battle/features/daily/daily_controller.dart';
+import 'package:brain_battle/features/play/play_controller.dart';
 import 'package:brain_battle/data/achievement_repository.dart';
 import 'package:brain_battle/data/progress_repository.dart';
 import 'package:brain_battle/services/share_service.dart';
@@ -577,6 +579,48 @@ void main() {
       await settle(tester);
     });
   });
+
+  testWidgets(
+    'leaving the app while an answer is being saved gives the next puzzle a fresh timer',
+    (tester) async {
+      usePhoneSize(tester);
+      final h = await AppHarness.create();
+      addTearDown(h.db.close);
+      ProviderContainer container() =>
+          ProviderScope.containerOf(tester.element(find.byType(Scaffold).last), listen: false);
+      await atInstant(day, () async {
+        await h.pump(tester);
+        await openFromHome(tester, 'open-practice');
+        await tapKey(tester, 'practice-number_logic');
+        await settle(tester);
+        final id = (await currentPlay(h, PlayKind.practice)).id;
+        await tapKey(tester, 'start');
+        await settle(tester, const Duration(seconds: 3));
+        final practice = container().read(playControllerProvider(id).notifier);
+        // Android sends "inactive" before the answer has reached the database.
+        final saving = practice.submit(null);
+        practice.pause();
+        await settle(tester);
+        await saving;
+        final play = await currentPlay(h, PlayKind.practice);
+        expect((play.currentIndex, play.currentElapsedMs), (1, 0));
+
+        await h.kill(tester);
+        await h.pump(tester);
+        await tapKey(tester, 'play');
+        await settle(tester);
+        await tapKey(tester, 'start');
+        await settle(tester, const Duration(seconds: 3));
+        final daily = container().read(dailyControllerProvider.notifier);
+        final savingDaily = daily.submit(null);
+        daily.pause();
+        await settle(tester);
+        await savingDaily;
+        final session = (await ProgressRepository(h.db).session('2027-01-07'))!;
+        expect((session.currentIndex, session.currentElapsedMs), (1, 0));
+      });
+    },
+  );
 
   for (final (label, size) in [
     ('small 360×640', const Size(360, 640)),
