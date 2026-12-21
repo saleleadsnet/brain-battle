@@ -1,0 +1,1511 @@
+{
+  "scoringVersion": 1,
+  "cases": [
+    {
+      "puzzleId": "mem-000001",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1,
+          2,
+          8
+        ]
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 3,
+        "cDen": 3,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "mem-000001",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          1,
+          2
+        ]
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 3,
+        "timeMs": 900,
+        "base": 33,
+        "speed": 33
+      }
+    },
+    {
+      "puzzleId": "mem-000001",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1
+        ]
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 3,
+        "timeMs": 900,
+        "base": 33,
+        "speed": 33
+      }
+    },
+    {
+      "puzzleId": "mem-000001",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          3
+        ]
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 3,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000005",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          2,
+          8
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 3,
+        "cDen": 3,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "mem-000005",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          1,
+          2
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 3,
+        "timeMs": 7000,
+        "base": 33,
+        "speed": 33
+      }
+    },
+    {
+      "puzzleId": "mem-000005",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 3,
+        "timeMs": 7000,
+        "base": 33,
+        "speed": 33
+      }
+    },
+    {
+      "puzzleId": "mem-000005",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1,
+          3
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 3,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000009",
+      "answer": {
+        "kind": "choice",
+        "option": "hexagon"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000009",
+      "answer": {
+        "kind": "choice",
+        "option": "plus"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000009",
+      "answer": {
+        "kind": "choice",
+        "option": "triangle"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 80
+      }
+    },
+    {
+      "puzzleId": "mem-000013",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1,
+          8,
+          11,
+          13
+        ]
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 4,
+        "cDen": 4,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 4
+      }
+    },
+    {
+      "puzzleId": "mem-000013",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          1,
+          8,
+          11
+        ]
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 2,
+        "cDen": 4,
+        "timeMs": 29000,
+        "base": 50,
+        "speed": 2
+      }
+    },
+    {
+      "puzzleId": "mem-000013",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1
+        ]
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 4,
+        "timeMs": 29000,
+        "base": 25,
+        "speed": 1
+      }
+    },
+    {
+      "puzzleId": "mem-000013",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          2
+        ]
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 4,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000017",
+      "answer": {
+        "kind": "choice",
+        "option": "heart"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "mem-000017",
+      "answer": {
+        "kind": "choice",
+        "option": "circle"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000017",
+      "answer": {
+        "kind": "choice",
+        "option": "heart"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "mem-000021",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          6,
+          8,
+          9,
+          13
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 4,
+        "cDen": 4,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "mem-000021",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          6,
+          8,
+          9
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 2,
+        "cDen": 4,
+        "timeMs": 7000,
+        "base": 50,
+        "speed": 50
+      }
+    },
+    {
+      "puzzleId": "mem-000021",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          6
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 4,
+        "timeMs": 7000,
+        "base": 25,
+        "speed": 25
+      }
+    },
+    {
+      "puzzleId": "mem-000021",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          1
+        ]
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 4,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000025",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          13
+        ]
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 6,
+        "cDen": 6,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 80
+      }
+    },
+    {
+      "puzzleId": "mem-000025",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 4,
+        "cDen": 6,
+        "timeMs": 12345,
+        "base": 66,
+        "speed": 53
+      }
+    },
+    {
+      "puzzleId": "mem-000025",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          0
+        ]
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 6,
+        "timeMs": 12345,
+        "base": 16,
+        "speed": 13
+      }
+    },
+    {
+      "puzzleId": "mem-000025",
+      "answer": {
+        "kind": "multi",
+        "cells": [
+          1,
+          6
+        ]
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 6,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000029",
+      "answer": {
+        "kind": "choice",
+        "option": "square"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "mem-000029",
+      "answer": {
+        "kind": "choice",
+        "option": "triangle"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 4
+      }
+    },
+    {
+      "puzzleId": "mem-000029",
+      "answer": {
+        "kind": "choice",
+        "option": "triangle"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 4
+      }
+    },
+    {
+      "puzzleId": "num-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "+"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "−"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "−"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "38"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "37"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "38"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "37"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "34"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "36"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 93
+      }
+    },
+    {
+      "puzzleId": "num-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "+"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "−"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "×"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 45
+      }
+    },
+    {
+      "puzzleId": "num-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "120"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "82"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "80"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "158"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "161"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "159"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "num-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "+"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "−"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "num-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "×"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 93
+      }
+    },
+    {
+      "puzzleId": "odd-000001",
+      "answer": {
+        "kind": "tap",
+        "cell": 8
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 4
+      }
+    },
+    {
+      "puzzleId": "odd-000001",
+      "answer": {
+        "kind": "tap",
+        "cell": 0
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000005",
+      "answer": {
+        "kind": "tap",
+        "cell": 0
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "odd-000005",
+      "answer": {
+        "kind": "tap",
+        "cell": 1
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000009",
+      "answer": {
+        "kind": "tap",
+        "cell": 3
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 95
+      }
+    },
+    {
+      "puzzleId": "odd-000009",
+      "answer": {
+        "kind": "tap",
+        "cell": 4
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000013",
+      "answer": {
+        "kind": "tap",
+        "cell": 7
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 73
+      }
+    },
+    {
+      "puzzleId": "odd-000013",
+      "answer": {
+        "kind": "tap",
+        "cell": 8
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000017",
+      "answer": {
+        "kind": "tap",
+        "cell": 7
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 4
+      }
+    },
+    {
+      "puzzleId": "odd-000017",
+      "answer": {
+        "kind": "tap",
+        "cell": 8
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000021",
+      "answer": {
+        "kind": "tap",
+        "cell": 6
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "odd-000021",
+      "answer": {
+        "kind": "tap",
+        "cell": 7
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000025",
+      "answer": {
+        "kind": "tap",
+        "cell": 5
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 95
+      }
+    },
+    {
+      "puzzleId": "odd-000025",
+      "answer": {
+        "kind": "tap",
+        "cell": 6
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "odd-000029",
+      "answer": {
+        "kind": "tap",
+        "cell": 13
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 73
+      }
+    },
+    {
+      "puzzleId": "odd-000029",
+      "answer": {
+        "kind": "tap",
+        "cell": 5
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "apple"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "banana"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000003",
+      "answer": {
+        "kind": "choice",
+        "option": "carrot"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 68
+      }
+    },
+    {
+      "puzzleId": "log-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "2nd"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "3rd"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000007",
+      "answer": {
+        "kind": "choice",
+        "option": "3rd"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "All zips are zops"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "Some zips are zops"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000011",
+      "answer": {
+        "kind": "choice",
+        "option": "None of these must be true"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "Ana"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "Bo"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000015",
+      "answer": {
+        "kind": "choice",
+        "option": "Cy"
+      },
+      "answerTimeMs": 12345,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 12345,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "The light is green"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "The light is not green"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 68
+      }
+    },
+    {
+      "puzzleId": "log-000019",
+      "answer": {
+        "kind": "choice",
+        "option": "The light is not green"
+      },
+      "answerTimeMs": 29000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 29000,
+        "base": 100,
+        "speed": 68
+      }
+    },
+    {
+      "puzzleId": "log-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "Ali went"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "Ali did not go"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000023",
+      "answer": {
+        "kind": "choice",
+        "option": "Ali did not go"
+      },
+      "answerTimeMs": 900,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 900,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "log-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "X is a square"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "X is a rectangle"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 0,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "log-000027",
+      "answer": {
+        "kind": "choice",
+        "option": "X is not a square"
+      },
+      "answerTimeMs": 7000,
+      "expected": {
+        "cNum": 1,
+        "cDen": 1,
+        "timeMs": 7000,
+        "base": 100,
+        "speed": 100
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          250,
+          260,
+          270,
+          280,
+          290
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 5,
+        "cDen": 5,
+        "timeMs": 270,
+        "base": 100,
+        "speed": 96
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          99,
+          100,
+          1000,
+          1001,
+          null
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 2,
+        "cDen": 5,
+        "timeMs": 550,
+        "base": 40,
+        "speed": 18
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 0,
+        "cDen": 5,
+        "timeMs": 800,
+        "base": 0,
+        "speed": 0
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          300,
+          310,
+          null,
+          330,
+          340
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 4,
+        "cDen": 5,
+        "timeMs": 320,
+        "base": 80,
+        "speed": 69
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          120,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 1,
+        "cDen": 5,
+        "timeMs": 120,
+        "base": 20,
+        "speed": 20
+      }
+    },
+    {
+      "puzzleId": "rea-000001",
+      "answer": {
+        "kind": "reaction",
+        "trialsMs": [
+          90,
+          80,
+          70,
+          60,
+          50
+        ]
+      },
+      "answerTimeMs": 0,
+      "expected": {
+        "cNum": 0,
+        "cDen": 5,
+        "timeMs": 800,
+        "base": 0,
+        "speed": 0
+      }
+    }
+  ]
+}

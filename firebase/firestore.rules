@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Brain Battle rules (docs/FIREBASE_SCHEMA.md §3). Everything competitive is
+// written by Cloud Functions with the Admin SDK, which bypasses these rules.
+// Clients get the least they need; anything not matched is denied.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function validSettings(s) {
+      return s is map
+        && s.keys().hasOnly(['sound', 'haptics', 'reducedMotion'])
+        && s.get('sound', true) is bool
+        && s.get('haptics', true) is bool
+        && s.get('reducedMotion', false) is bool;
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow update: if isOwner(uid)
+        && resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['settings'])
+        && validSettings(request.resource.data.settings);
+
+      // Finished-day history for restoring progress on a new phone.
+      match /progress/{month} {
+        allow read: if isOwner(uid);
+      }
+    }
+
+    match /challengeAttempts/{id} {
+      allow get: if signedIn() && resource != null && resource.data.uid == request.auth.uid;
+      allow list: if signedIn() && resource.data.uid == request.auth.uid
+        && request.query.limit <= 50;
+    }
+
+    // Public fields only. The page size is capped so that one client cannot
+    // read a whole board in a single query.
+    match /leaderboards/{period}/entries/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 50;
+    }
+
+    // dailyChallenges, competitivePuzzles, puzzleAnswers, friendChallenges
+    // and rateLimits are server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

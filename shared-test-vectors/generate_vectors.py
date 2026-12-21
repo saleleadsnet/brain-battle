@@ -320,6 +320,71 @@ def challenge_vectors_v2():
     }
 
 
+def grade(p, answer):
+    """(cNum, cDen, reaction median or None), written from GDD §2/§5."""
+    fmt = p["answerFormat"]
+    if fmt == "mcq":
+        return int(answer["option"] in p["accepted"]), 1, None
+    if fmt == "single_tap":
+        return int(str(answer["cell"]) == p["accepted"][0]), 1, None
+    if fmt == "multi_select":
+        targets = set(p["content"]["targets"])
+        right = len(targets & set(answer["cells"]))
+        return max(0, right - (len(answer["cells"]) - right)), len(targets), None
+    valid = sorted(t for t in answer["trialsMs"] if t is not None and 100 <= t <= 1000)
+    n = len(valid)
+    median = 800 if n == 0 else valid[n // 2] if n % 2 else (valid[n // 2 - 1] + valid[n // 2]) // 2
+    return n, p["content"]["trials"], median
+
+
+def grading_vectors(bank):
+    """Real puzzles from the bundled bank with right, wrong and partial answers."""
+    cases = []
+    by_id = {p["id"]: p for p in bank["puzzles"]}
+
+    def add(pid, answer, time_ms):
+        p = by_id[pid]
+        c_num, c_den, median = grade(p, answer)
+        t = median if median is not None else min(time_ms, p["timeLimitMs"])
+        base, speed = score(c_num, c_den, t, p["timeLimitMs"], p["parMs"])
+        cases.append({"puzzleId": pid, "answer": answer, "answerTimeMs": time_ms,
+                      "expected": {"cNum": c_num, "cDen": c_den, "timeMs": t, "base": base, "speed": speed}})
+
+    times = [900, 7000, 12345, 29000]
+    for i, p in enumerate(bank["puzzles"]):
+        if i % 4 != 0:
+            continue
+        t = times[(i // 4) % 4]
+        if p["answerFormat"] == "mcq":
+            for o in p["options"][:2] + p["accepted"]:
+                add(p["id"], {"kind": "choice", "option": o}, t)
+        elif p["answerFormat"] == "single_tap":
+            add(p["id"], {"kind": "tap", "cell": int(p["accepted"][0])}, t)
+            add(p["id"], {"kind": "tap", "cell": (int(p["accepted"][0]) + 1) % 9}, t)
+        elif p["answerFormat"] == "multi_select":
+            targets = p["content"]["targets"]
+            other = [c for c in range(9) if c not in targets]
+            add(p["id"], {"kind": "multi", "cells": targets}, t)
+            add(p["id"], {"kind": "multi", "cells": sorted(targets[:-1] + other[:1])}, t)
+            add(p["id"], {"kind": "multi", "cells": targets[:1]}, t)
+            add(p["id"], {"kind": "multi", "cells": other[:2]}, t)
+    rea = "rea-000001"
+    for trials in ([250, 260, 270, 280, 290], [99, 100, 1000, 1001, None], [None] * 5,
+                   [300, 310, None, 330, 340], [120, None, None, None, None], [90, 80, 70, 60, 50]):
+        add(rea, {"kind": "reaction", "trialsMs": trials}, 0)
+    return {"scoringVersion": 1, "cases": cases}
+
+
+def day_vectors():
+    """ISO weeks from Python's own calendar, around every year change."""
+    days = []
+    for y in range(2026, 2034):
+        days += [datetime.date(y, 12, 27) + datetime.timedelta(days=i) for i in range(12)]
+    days.append(datetime.date(2028, 2, 29))
+    return {"cases": [{"dateKey": d.isoformat(), "weekday": d.isoweekday(),
+                       "isoWeek": f"{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}"} for d in days]}
+
+
 def main():
     hashing = {
         "fnv1a32": [{"input": s, "hash": fnv1a32(s)} for s in
@@ -361,6 +426,8 @@ def main():
     }
     for name, data in [("hashing_v1.json", hashing), ("scoring_v1.json", {"scoringVersion": 1, "cases": scoring}),
                        ("daily_selection_v1.json", selection),
+                       ("grading_v1.json", grading_vectors(bank)),
+                       ("days_v1.json", day_vectors()),
                        ("challenge_codes_v1.json", challenge_vectors()),
                        ("challenge_codes_v2.json", challenge_vectors_v2())]:
         with open(os.path.join(ROOT, "shared-test-vectors", name), "w") as f:

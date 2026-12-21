@@ -1,0 +1,1148 @@
+{
+ "bankVersion": "test-1",
+ "puzzles": [
+  {
+   "id": "tstmem-000001",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Remember where the stars are, then tap those 3 tiles.",
+   "content": {
+    "type": "memory_grid",
+    "rows": 3,
+    "cols": 3,
+    "targets": [
+     0,
+     4,
+     8
+    ],
+    "symbol": "star",
+    "displayMs": 2100
+   },
+   "answerFormat": "multi_select",
+   "options": [],
+   "accepted": [
+    "0",
+    "4",
+    "8"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000001",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "100, 107, 114, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "120",
+    "121",
+    "122",
+    "128"
+   ],
+   "accepted": [
+    "121"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000001",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 90,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "1"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000001",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 1: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000001",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1050,
+     1050,
+     1050,
+     1050,
+     1050
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  },
+  {
+   "id": "tstmem-000002",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Watch the symbols. Which one was 2nd?",
+   "content": {
+    "type": "memory_sequence",
+    "items": [
+     "heart",
+     "moon",
+     "plus",
+     "square"
+    ],
+    "itemMs": 900,
+    "askPosition": 2
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "moon",
+    "hexagon",
+    "diamond",
+    "arrow"
+   ],
+   "accepted": [
+    "moon"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000002",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "110, 117, 124, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "130",
+    "131",
+    "132",
+    "138"
+   ],
+   "accepted": [
+    "131"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000002",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 90,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "2"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000002",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 2: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000002",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 1,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1060,
+     1060,
+     1060,
+     1060,
+     1060
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  },
+  {
+   "id": "tstmem-000003",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Remember where the stars are, then tap those 3 tiles.",
+   "content": {
+    "type": "memory_grid",
+    "rows": 3,
+    "cols": 3,
+    "targets": [
+     0,
+     5,
+     8
+    ],
+    "symbol": "star",
+    "displayMs": 2200
+   },
+   "answerFormat": "multi_select",
+   "options": [],
+   "accepted": [
+    "0",
+    "5",
+    "8"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000003",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "200, 207, 214, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "220",
+    "221",
+    "222",
+    "228"
+   ],
+   "accepted": [
+    "221"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000003",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 180,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "2"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000003",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 3: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000003",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1100,
+     1100,
+     1100,
+     1100,
+     1100
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  },
+  {
+   "id": "tstmem-000004",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Watch the symbols. Which one was 2nd?",
+   "content": {
+    "type": "memory_sequence",
+    "items": [
+     "circle",
+     "heart",
+     "moon",
+     "plus",
+     "square"
+    ],
+    "itemMs": 900,
+    "askPosition": 2
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "heart",
+    "hexagon",
+    "diamond",
+    "arrow"
+   ],
+   "accepted": [
+    "heart"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000004",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "210, 217, 224, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "230",
+    "231",
+    "232",
+    "238"
+   ],
+   "accepted": [
+    "231"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000004",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 180,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "3"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000004",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 4: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000004",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 2,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1110,
+     1110,
+     1110,
+     1110,
+     1110
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  },
+  {
+   "id": "tstmem-000005",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Remember where the stars are, then tap those 3 tiles.",
+   "content": {
+    "type": "memory_grid",
+    "rows": 3,
+    "cols": 3,
+    "targets": [
+     0,
+     6,
+     8
+    ],
+    "symbol": "star",
+    "displayMs": 2300
+   },
+   "answerFormat": "multi_select",
+   "options": [],
+   "accepted": [
+    "0",
+    "6",
+    "8"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000005",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "300, 307, 314, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "320",
+    "321",
+    "322",
+    "328"
+   ],
+   "accepted": [
+    "321"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000005",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 270,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 1
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "3"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000005",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 5: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000005",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1150,
+     1150,
+     1150,
+     1150,
+     1150
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  },
+  {
+   "id": "tstmem-000006",
+   "category": "memory",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Watch the symbols. Which one was 2nd?",
+   "content": {
+    "type": "memory_sequence",
+    "items": [
+     "star",
+     "circle",
+     "heart",
+     "moon",
+     "plus",
+     "square"
+    ],
+    "itemMs": 900,
+    "askPosition": 2
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "circle",
+    "hexagon",
+    "diamond",
+    "arrow"
+   ],
+   "accepted": [
+    "circle"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 8000,
+   "rev": 1
+  },
+  {
+   "id": "tstnum-000006",
+   "category": "number_logic",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "310, 317, 324, ?",
+   "content": {
+    "type": "sequence"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "330",
+    "331",
+    "332",
+    "338"
+   ],
+   "accepted": [
+    "331"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 45000,
+   "parMs": 10000,
+   "rev": 1
+  },
+  {
+   "id": "tstodd-000006",
+   "category": "odd_one_out",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Which tile is different from all the others?",
+   "content": {
+    "type": "odd_one_out",
+    "size": 3,
+    "cells": [
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 270,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     },
+     {
+      "shape": "arrow",
+      "rotation": 0,
+      "fill": "solid",
+      "count": 2
+     }
+    ]
+   },
+   "answerFormat": "single_tap",
+   "options": [],
+   "accepted": [
+    "4"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 30000,
+   "parMs": 6000,
+   "rev": 1
+  },
+  {
+   "id": "tstlog-000006",
+   "category": "logic",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Test question 6: which word is a colour?",
+   "content": {
+    "type": "text"
+   },
+   "answerFormat": "mcq",
+   "options": [
+    "Table",
+    "Blue",
+    "Seven"
+   ],
+   "accepted": [
+    "Blue"
+   ],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 60000,
+   "parMs": 15000,
+   "rev": 1
+  },
+  {
+   "id": "tstrea-000006",
+   "category": "reaction",
+   "pool": "competitive",
+   "difficulty": 3,
+   "locale": "en",
+   "status": "approved",
+   "prompt": "Tap as soon as the star appears. Don't tap early!",
+   "content": {
+    "type": "reaction",
+    "trials": 5,
+    "delaysMs": [
+     1160,
+     1160,
+     1160,
+     1160,
+     1160
+    ],
+    "target": "star"
+   },
+   "answerFormat": "reaction",
+   "options": [],
+   "accepted": [],
+   "explanation": "Test puzzle.",
+   "timeLimitMs": 800,
+   "parMs": 250,
+   "rev": 1
+  }
+ ]
+}
