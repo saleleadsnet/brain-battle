@@ -111,6 +111,42 @@ class $DailySessionsTable extends DailySessions
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _attemptIdMeta = const VerificationMeta('attemptId');
+  @override
+  late final GeneratedColumn<String> attemptId = GeneratedColumn<String>(
+    'attempt_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta('idempotencyKey');
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _verifiedAtMeta = const VerificationMeta('verifiedAt');
+  @override
+  late final GeneratedColumn<DateTime> verifiedAt = GeneratedColumn<DateTime>(
+    'verified_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncedAtMeta = const VerificationMeta('syncedAt');
+  @override
+  late final GeneratedColumn<DateTime> syncedAt = GeneratedColumn<DateTime>(
+    'synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     dateKey,
@@ -124,6 +160,10 @@ class $DailySessionsTable extends DailySessions
     totalScore,
     startedAt,
     completedAt,
+    attemptId,
+    idempotencyKey,
+    verifiedAt,
+    syncedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -206,6 +246,30 @@ class $DailySessionsTable extends DailySessions
         completedAt.isAcceptableOrUnknown(data['completed_at']!, _completedAtMeta),
       );
     }
+    if (data.containsKey('attempt_id')) {
+      context.handle(
+        _attemptIdMeta,
+        attemptId.isAcceptableOrUnknown(data['attempt_id']!, _attemptIdMeta),
+      );
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(data['idempotency_key']!, _idempotencyKeyMeta),
+      );
+    }
+    if (data.containsKey('verified_at')) {
+      context.handle(
+        _verifiedAtMeta,
+        verifiedAt.isAcceptableOrUnknown(data['verified_at']!, _verifiedAtMeta),
+      );
+    }
+    if (data.containsKey('synced_at')) {
+      context.handle(
+        _syncedAtMeta,
+        syncedAt.isAcceptableOrUnknown(data['synced_at']!, _syncedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -256,6 +320,22 @@ class $DailySessionsTable extends DailySessions
         DriftSqlType.dateTime,
         data['${effectivePrefix}completed_at'],
       ),
+      attemptId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attempt_id'],
+      ),
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      ),
+      verifiedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}verified_at'],
+      ),
+      syncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}synced_at'],
+      ),
     );
   }
 
@@ -286,11 +366,23 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
   /// `in_progress` or `completed`.
   final String status;
 
-  /// `local` (offline). Phase 3 adds `verified`.
+  /// `local` (offline, never ranked) or `verified` (scored by the server).
   final String mode;
   final int? totalScore;
   final DateTime startedAt;
   final DateTime? completedAt;
+
+  /// Verified mode (schema v4): the server's attempt and the key that makes
+  /// submitting it repeatable without counting twice.
+  final String? attemptId;
+  final String? idempotencyKey;
+
+  /// When the server confirmed the final score. Null on a finished verified
+  /// session means the confirmation still has to be fetched.
+  final DateTime? verifiedAt;
+
+  /// When this day reached the player's account. Null = not yet.
+  final DateTime? syncedAt;
   const DailySessionRow({
     required this.dateKey,
     required this.bankVersion,
@@ -303,6 +395,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
     this.totalScore,
     required this.startedAt,
     this.completedAt,
+    this.attemptId,
+    this.idempotencyKey,
+    this.verifiedAt,
+    this.syncedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -322,6 +418,18 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
     if (!nullToAbsent || completedAt != null) {
       map['completed_at'] = Variable<DateTime>(completedAt);
     }
+    if (!nullToAbsent || attemptId != null) {
+      map['attempt_id'] = Variable<String>(attemptId);
+    }
+    if (!nullToAbsent || idempotencyKey != null) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey);
+    }
+    if (!nullToAbsent || verifiedAt != null) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt);
+    }
+    if (!nullToAbsent || syncedAt != null) {
+      map['synced_at'] = Variable<DateTime>(syncedAt);
+    }
     return map;
   }
 
@@ -338,6 +446,12 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
       totalScore: totalScore == null && nullToAbsent ? const Value.absent() : Value(totalScore),
       startedAt: Value(startedAt),
       completedAt: completedAt == null && nullToAbsent ? const Value.absent() : Value(completedAt),
+      attemptId: attemptId == null && nullToAbsent ? const Value.absent() : Value(attemptId),
+      idempotencyKey: idempotencyKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(idempotencyKey),
+      verifiedAt: verifiedAt == null && nullToAbsent ? const Value.absent() : Value(verifiedAt),
+      syncedAt: syncedAt == null && nullToAbsent ? const Value.absent() : Value(syncedAt),
     );
   }
 
@@ -355,6 +469,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
       totalScore: serializer.fromJson<int?>(json['totalScore']),
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+      attemptId: serializer.fromJson<String?>(json['attemptId']),
+      idempotencyKey: serializer.fromJson<String?>(json['idempotencyKey']),
+      verifiedAt: serializer.fromJson<DateTime?>(json['verifiedAt']),
+      syncedAt: serializer.fromJson<DateTime?>(json['syncedAt']),
     );
   }
   @override
@@ -372,6 +490,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
       'totalScore': serializer.toJson<int?>(totalScore),
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'completedAt': serializer.toJson<DateTime?>(completedAt),
+      'attemptId': serializer.toJson<String?>(attemptId),
+      'idempotencyKey': serializer.toJson<String?>(idempotencyKey),
+      'verifiedAt': serializer.toJson<DateTime?>(verifiedAt),
+      'syncedAt': serializer.toJson<DateTime?>(syncedAt),
     };
   }
 
@@ -387,6 +509,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
     Value<int?> totalScore = const Value.absent(),
     DateTime? startedAt,
     Value<DateTime?> completedAt = const Value.absent(),
+    Value<String?> attemptId = const Value.absent(),
+    Value<String?> idempotencyKey = const Value.absent(),
+    Value<DateTime?> verifiedAt = const Value.absent(),
+    Value<DateTime?> syncedAt = const Value.absent(),
   }) => DailySessionRow(
     dateKey: dateKey ?? this.dateKey,
     bankVersion: bankVersion ?? this.bankVersion,
@@ -399,6 +525,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
     totalScore: totalScore.present ? totalScore.value : this.totalScore,
     startedAt: startedAt ?? this.startedAt,
     completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    attemptId: attemptId.present ? attemptId.value : this.attemptId,
+    idempotencyKey: idempotencyKey.present ? idempotencyKey.value : this.idempotencyKey,
+    verifiedAt: verifiedAt.present ? verifiedAt.value : this.verifiedAt,
+    syncedAt: syncedAt.present ? syncedAt.value : this.syncedAt,
   );
   DailySessionRow copyWithCompanion(DailySessionsCompanion data) {
     return DailySessionRow(
@@ -415,6 +545,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
       totalScore: data.totalScore.present ? data.totalScore.value : this.totalScore,
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
       completedAt: data.completedAt.present ? data.completedAt.value : this.completedAt,
+      attemptId: data.attemptId.present ? data.attemptId.value : this.attemptId,
+      idempotencyKey: data.idempotencyKey.present ? data.idempotencyKey.value : this.idempotencyKey,
+      verifiedAt: data.verifiedAt.present ? data.verifiedAt.value : this.verifiedAt,
+      syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
     );
   }
 
@@ -431,7 +565,11 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
           ..write('mode: $mode, ')
           ..write('totalScore: $totalScore, ')
           ..write('startedAt: $startedAt, ')
-          ..write('completedAt: $completedAt')
+          ..write('completedAt: $completedAt, ')
+          ..write('attemptId: $attemptId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('syncedAt: $syncedAt')
           ..write(')'))
         .toString();
   }
@@ -449,6 +587,10 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
     totalScore,
     startedAt,
     completedAt,
+    attemptId,
+    idempotencyKey,
+    verifiedAt,
+    syncedAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -464,7 +606,11 @@ class DailySessionRow extends DataClass implements Insertable<DailySessionRow> {
           other.mode == this.mode &&
           other.totalScore == this.totalScore &&
           other.startedAt == this.startedAt &&
-          other.completedAt == this.completedAt);
+          other.completedAt == this.completedAt &&
+          other.attemptId == this.attemptId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.verifiedAt == this.verifiedAt &&
+          other.syncedAt == this.syncedAt);
 }
 
 class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
@@ -479,6 +625,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
   final Value<int?> totalScore;
   final Value<DateTime> startedAt;
   final Value<DateTime?> completedAt;
+  final Value<String?> attemptId;
+  final Value<String?> idempotencyKey;
+  final Value<DateTime?> verifiedAt;
+  final Value<DateTime?> syncedAt;
   final Value<int> rowid;
   const DailySessionsCompanion({
     this.dateKey = const Value.absent(),
@@ -492,6 +642,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
     this.totalScore = const Value.absent(),
     this.startedAt = const Value.absent(),
     this.completedAt = const Value.absent(),
+    this.attemptId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.syncedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DailySessionsCompanion.insert({
@@ -506,6 +660,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
     this.totalScore = const Value.absent(),
     required DateTime startedAt,
     this.completedAt = const Value.absent(),
+    this.attemptId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.syncedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : dateKey = Value(dateKey),
        bankVersion = Value(bankVersion),
@@ -525,6 +683,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
     Expression<int>? totalScore,
     Expression<DateTime>? startedAt,
     Expression<DateTime>? completedAt,
+    Expression<String>? attemptId,
+    Expression<String>? idempotencyKey,
+    Expression<DateTime>? verifiedAt,
+    Expression<DateTime>? syncedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -539,6 +701,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
       if (totalScore != null) 'total_score': totalScore,
       if (startedAt != null) 'started_at': startedAt,
       if (completedAt != null) 'completed_at': completedAt,
+      if (attemptId != null) 'attempt_id': attemptId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (verifiedAt != null) 'verified_at': verifiedAt,
+      if (syncedAt != null) 'synced_at': syncedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -555,6 +721,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
     Value<int?>? totalScore,
     Value<DateTime>? startedAt,
     Value<DateTime?>? completedAt,
+    Value<String?>? attemptId,
+    Value<String?>? idempotencyKey,
+    Value<DateTime?>? verifiedAt,
+    Value<DateTime?>? syncedAt,
     Value<int>? rowid,
   }) {
     return DailySessionsCompanion(
@@ -569,6 +739,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
       totalScore: totalScore ?? this.totalScore,
       startedAt: startedAt ?? this.startedAt,
       completedAt: completedAt ?? this.completedAt,
+      attemptId: attemptId ?? this.attemptId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      verifiedAt: verifiedAt ?? this.verifiedAt,
+      syncedAt: syncedAt ?? this.syncedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -609,6 +783,18 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
     if (completedAt.present) {
       map['completed_at'] = Variable<DateTime>(completedAt.value);
     }
+    if (attemptId.present) {
+      map['attempt_id'] = Variable<String>(attemptId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (verifiedAt.present) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt.value);
+    }
+    if (syncedAt.present) {
+      map['synced_at'] = Variable<DateTime>(syncedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -629,6 +815,10 @@ class DailySessionsCompanion extends UpdateCompanion<DailySessionRow> {
           ..write('totalScore: $totalScore, ')
           ..write('startedAt: $startedAt, ')
           ..write('completedAt: $completedAt, ')
+          ..write('attemptId: $attemptId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('syncedAt: $syncedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1300,6 +1490,342 @@ class PuzzleResultsCompanion extends UpdateCompanion<PuzzleResultRow> {
           ..write('speedScore: $speedScore, ')
           ..write('answerJson: $answerJson, ')
           ..write('answeredAt: $answeredAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CloudDaysTable extends CloudDays with TableInfo<$CloudDaysTable, CloudDayRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CloudDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dateKeyMeta = const VerificationMeta('dateKey');
+  @override
+  late final GeneratedColumn<String> dateKey = GeneratedColumn<String>(
+    'date_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scoreMeta = const VerificationMeta('score');
+  @override
+  late final GeneratedColumn<int> score = GeneratedColumn<int>(
+    'score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta('correct');
+  @override
+  late final GeneratedColumn<int> correct = GeneratedColumn<int>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _verifiedMeta = const VerificationMeta('verified');
+  @override
+  late final GeneratedColumn<bool> verified = GeneratedColumn<bool>(
+    'verified',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("verified" IN (0, 1))'),
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta('completedAt');
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [dateKey, score, correct, verified, completedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cloud_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CloudDayRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('date_key')) {
+      context.handle(_dateKeyMeta, dateKey.isAcceptableOrUnknown(data['date_key']!, _dateKeyMeta));
+    } else if (isInserting) {
+      context.missing(_dateKeyMeta);
+    }
+    if (data.containsKey('score')) {
+      context.handle(_scoreMeta, score.isAcceptableOrUnknown(data['score']!, _scoreMeta));
+    } else if (isInserting) {
+      context.missing(_scoreMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(_correctMeta, correct.isAcceptableOrUnknown(data['correct']!, _correctMeta));
+    } else if (isInserting) {
+      context.missing(_correctMeta);
+    }
+    if (data.containsKey('verified')) {
+      context.handle(
+        _verifiedMeta,
+        verified.isAcceptableOrUnknown(data['verified']!, _verifiedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_verifiedMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(data['completed_at']!, _completedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_completedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {dateKey};
+  @override
+  CloudDayRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CloudDayRow(
+      dateKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_key'],
+      )!,
+      score: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}score'])!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}correct'],
+      )!,
+      verified: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}verified'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CloudDaysTable createAlias(String alias) {
+    return $CloudDaysTable(attachedDatabase, alias);
+  }
+}
+
+class CloudDayRow extends DataClass implements Insertable<CloudDayRow> {
+  final String dateKey;
+  final int score;
+  final int correct;
+  final bool verified;
+  final DateTime completedAt;
+  const CloudDayRow({
+    required this.dateKey,
+    required this.score,
+    required this.correct,
+    required this.verified,
+    required this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date_key'] = Variable<String>(dateKey);
+    map['score'] = Variable<int>(score);
+    map['correct'] = Variable<int>(correct);
+    map['verified'] = Variable<bool>(verified);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    return map;
+  }
+
+  CloudDaysCompanion toCompanion(bool nullToAbsent) {
+    return CloudDaysCompanion(
+      dateKey: Value(dateKey),
+      score: Value(score),
+      correct: Value(correct),
+      verified: Value(verified),
+      completedAt: Value(completedAt),
+    );
+  }
+
+  factory CloudDayRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CloudDayRow(
+      dateKey: serializer.fromJson<String>(json['dateKey']),
+      score: serializer.fromJson<int>(json['score']),
+      correct: serializer.fromJson<int>(json['correct']),
+      verified: serializer.fromJson<bool>(json['verified']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'dateKey': serializer.toJson<String>(dateKey),
+      'score': serializer.toJson<int>(score),
+      'correct': serializer.toJson<int>(correct),
+      'verified': serializer.toJson<bool>(verified),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+    };
+  }
+
+  CloudDayRow copyWith({
+    String? dateKey,
+    int? score,
+    int? correct,
+    bool? verified,
+    DateTime? completedAt,
+  }) => CloudDayRow(
+    dateKey: dateKey ?? this.dateKey,
+    score: score ?? this.score,
+    correct: correct ?? this.correct,
+    verified: verified ?? this.verified,
+    completedAt: completedAt ?? this.completedAt,
+  );
+  CloudDayRow copyWithCompanion(CloudDaysCompanion data) {
+    return CloudDayRow(
+      dateKey: data.dateKey.present ? data.dateKey.value : this.dateKey,
+      score: data.score.present ? data.score.value : this.score,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      verified: data.verified.present ? data.verified.value : this.verified,
+      completedAt: data.completedAt.present ? data.completedAt.value : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CloudDayRow(')
+          ..write('dateKey: $dateKey, ')
+          ..write('score: $score, ')
+          ..write('correct: $correct, ')
+          ..write('verified: $verified, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(dateKey, score, correct, verified, completedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CloudDayRow &&
+          other.dateKey == this.dateKey &&
+          other.score == this.score &&
+          other.correct == this.correct &&
+          other.verified == this.verified &&
+          other.completedAt == this.completedAt);
+}
+
+class CloudDaysCompanion extends UpdateCompanion<CloudDayRow> {
+  final Value<String> dateKey;
+  final Value<int> score;
+  final Value<int> correct;
+  final Value<bool> verified;
+  final Value<DateTime> completedAt;
+  final Value<int> rowid;
+  const CloudDaysCompanion({
+    this.dateKey = const Value.absent(),
+    this.score = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.verified = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CloudDaysCompanion.insert({
+    required String dateKey,
+    required int score,
+    required int correct,
+    required bool verified,
+    required DateTime completedAt,
+    this.rowid = const Value.absent(),
+  }) : dateKey = Value(dateKey),
+       score = Value(score),
+       correct = Value(correct),
+       verified = Value(verified),
+       completedAt = Value(completedAt);
+  static Insertable<CloudDayRow> custom({
+    Expression<String>? dateKey,
+    Expression<int>? score,
+    Expression<int>? correct,
+    Expression<bool>? verified,
+    Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (dateKey != null) 'date_key': dateKey,
+      if (score != null) 'score': score,
+      if (correct != null) 'correct': correct,
+      if (verified != null) 'verified': verified,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CloudDaysCompanion copyWith({
+    Value<String>? dateKey,
+    Value<int>? score,
+    Value<int>? correct,
+    Value<bool>? verified,
+    Value<DateTime>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return CloudDaysCompanion(
+      dateKey: dateKey ?? this.dateKey,
+      score: score ?? this.score,
+      correct: correct ?? this.correct,
+      verified: verified ?? this.verified,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (dateKey.present) {
+      map['date_key'] = Variable<String>(dateKey.value);
+    }
+    if (score.present) {
+      map['score'] = Variable<int>(score.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<int>(correct.value);
+    }
+    if (verified.present) {
+      map['verified'] = Variable<bool>(verified.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CloudDaysCompanion(')
+          ..write('dateKey: $dateKey, ')
+          ..write('score: $score, ')
+          ..write('correct: $correct, ')
+          ..write('verified: $verified, ')
+          ..write('completedAt: $completedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3397,6 +3923,532 @@ class ChallengesCompanion extends UpdateCompanion<ChallengeRow> {
   }
 }
 
+class $VerifiedChallengesTable extends VerifiedChallenges
+    with TableInfo<$VerifiedChallengesTable, VerifiedChallengeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VerifiedChallengesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateKeyMeta = const VerificationMeta('dateKey');
+  @override
+  late final GeneratedColumn<String> dateKey = GeneratedColumn<String>(
+    'date_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creatorNameMeta = const VerificationMeta('creatorName');
+  @override
+  late final GeneratedColumn<String> creatorName = GeneratedColumn<String>(
+    'creator_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creatorScoreMeta = const VerificationMeta('creatorScore');
+  @override
+  late final GeneratedColumn<int> creatorScore = GeneratedColumn<int>(
+    'creator_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _myScoreMeta = const VerificationMeta('myScore');
+  @override
+  late final GeneratedColumn<int> myScore = GeneratedColumn<int>(
+    'my_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta('expiresAt');
+  @override
+  late final GeneratedColumn<DateTime> expiresAt = GeneratedColumn<DateTime>(
+    'expires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addedAtMeta = const VerificationMeta('addedAt');
+  @override
+  late final GeneratedColumn<DateTime> addedAt = GeneratedColumn<DateTime>(
+    'added_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sharedAtMeta = const VerificationMeta('sharedAt');
+  @override
+  late final GeneratedColumn<DateTime> sharedAt = GeneratedColumn<DateTime>(
+    'shared_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    code,
+    role,
+    dateKey,
+    creatorName,
+    creatorScore,
+    myScore,
+    expiresAt,
+    addedAt,
+    sharedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'verified_challenges';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VerifiedChallengeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('code')) {
+      context.handle(_codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(_roleMeta, role.isAcceptableOrUnknown(data['role']!, _roleMeta));
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('date_key')) {
+      context.handle(_dateKeyMeta, dateKey.isAcceptableOrUnknown(data['date_key']!, _dateKeyMeta));
+    } else if (isInserting) {
+      context.missing(_dateKeyMeta);
+    }
+    if (data.containsKey('creator_name')) {
+      context.handle(
+        _creatorNameMeta,
+        creatorName.isAcceptableOrUnknown(data['creator_name']!, _creatorNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creatorNameMeta);
+    }
+    if (data.containsKey('creator_score')) {
+      context.handle(
+        _creatorScoreMeta,
+        creatorScore.isAcceptableOrUnknown(data['creator_score']!, _creatorScoreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creatorScoreMeta);
+    }
+    if (data.containsKey('my_score')) {
+      context.handle(_myScoreMeta, myScore.isAcceptableOrUnknown(data['my_score']!, _myScoreMeta));
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiresAtMeta);
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(_addedAtMeta, addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta));
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    if (data.containsKey('shared_at')) {
+      context.handle(
+        _sharedAtMeta,
+        sharedAt.isAcceptableOrUnknown(data['shared_at']!, _sharedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {code};
+  @override
+  VerifiedChallengeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VerifiedChallengeRow(
+      code: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}code'])!,
+      role: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}role'])!,
+      dateKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_key'],
+      )!,
+      creatorName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}creator_name'],
+      )!,
+      creatorScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}creator_score'],
+      )!,
+      myScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}my_score'],
+      ),
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expires_at'],
+      )!,
+      addedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}added_at'],
+      )!,
+      sharedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}shared_at'],
+      ),
+    );
+  }
+
+  @override
+  $VerifiedChallengesTable createAlias(String alias) {
+    return $VerifiedChallengesTable(attachedDatabase, alias);
+  }
+}
+
+class VerifiedChallengeRow extends DataClass implements Insertable<VerifiedChallengeRow> {
+  /// 8 characters, first one G–Z (never a valid offline code).
+  final String code;
+
+  /// `created` or `received`.
+  final String role;
+  final String dateKey;
+  final String creatorName;
+  final int creatorScore;
+  final int? myScore;
+  final DateTime expiresAt;
+  final DateTime addedAt;
+
+  /// When the creator first shared the code.
+  final DateTime? sharedAt;
+  const VerifiedChallengeRow({
+    required this.code,
+    required this.role,
+    required this.dateKey,
+    required this.creatorName,
+    required this.creatorScore,
+    this.myScore,
+    required this.expiresAt,
+    required this.addedAt,
+    this.sharedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['code'] = Variable<String>(code);
+    map['role'] = Variable<String>(role);
+    map['date_key'] = Variable<String>(dateKey);
+    map['creator_name'] = Variable<String>(creatorName);
+    map['creator_score'] = Variable<int>(creatorScore);
+    if (!nullToAbsent || myScore != null) {
+      map['my_score'] = Variable<int>(myScore);
+    }
+    map['expires_at'] = Variable<DateTime>(expiresAt);
+    map['added_at'] = Variable<DateTime>(addedAt);
+    if (!nullToAbsent || sharedAt != null) {
+      map['shared_at'] = Variable<DateTime>(sharedAt);
+    }
+    return map;
+  }
+
+  VerifiedChallengesCompanion toCompanion(bool nullToAbsent) {
+    return VerifiedChallengesCompanion(
+      code: Value(code),
+      role: Value(role),
+      dateKey: Value(dateKey),
+      creatorName: Value(creatorName),
+      creatorScore: Value(creatorScore),
+      myScore: myScore == null && nullToAbsent ? const Value.absent() : Value(myScore),
+      expiresAt: Value(expiresAt),
+      addedAt: Value(addedAt),
+      sharedAt: sharedAt == null && nullToAbsent ? const Value.absent() : Value(sharedAt),
+    );
+  }
+
+  factory VerifiedChallengeRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VerifiedChallengeRow(
+      code: serializer.fromJson<String>(json['code']),
+      role: serializer.fromJson<String>(json['role']),
+      dateKey: serializer.fromJson<String>(json['dateKey']),
+      creatorName: serializer.fromJson<String>(json['creatorName']),
+      creatorScore: serializer.fromJson<int>(json['creatorScore']),
+      myScore: serializer.fromJson<int?>(json['myScore']),
+      expiresAt: serializer.fromJson<DateTime>(json['expiresAt']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+      sharedAt: serializer.fromJson<DateTime?>(json['sharedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'code': serializer.toJson<String>(code),
+      'role': serializer.toJson<String>(role),
+      'dateKey': serializer.toJson<String>(dateKey),
+      'creatorName': serializer.toJson<String>(creatorName),
+      'creatorScore': serializer.toJson<int>(creatorScore),
+      'myScore': serializer.toJson<int?>(myScore),
+      'expiresAt': serializer.toJson<DateTime>(expiresAt),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+      'sharedAt': serializer.toJson<DateTime?>(sharedAt),
+    };
+  }
+
+  VerifiedChallengeRow copyWith({
+    String? code,
+    String? role,
+    String? dateKey,
+    String? creatorName,
+    int? creatorScore,
+    Value<int?> myScore = const Value.absent(),
+    DateTime? expiresAt,
+    DateTime? addedAt,
+    Value<DateTime?> sharedAt = const Value.absent(),
+  }) => VerifiedChallengeRow(
+    code: code ?? this.code,
+    role: role ?? this.role,
+    dateKey: dateKey ?? this.dateKey,
+    creatorName: creatorName ?? this.creatorName,
+    creatorScore: creatorScore ?? this.creatorScore,
+    myScore: myScore.present ? myScore.value : this.myScore,
+    expiresAt: expiresAt ?? this.expiresAt,
+    addedAt: addedAt ?? this.addedAt,
+    sharedAt: sharedAt.present ? sharedAt.value : this.sharedAt,
+  );
+  VerifiedChallengeRow copyWithCompanion(VerifiedChallengesCompanion data) {
+    return VerifiedChallengeRow(
+      code: data.code.present ? data.code.value : this.code,
+      role: data.role.present ? data.role.value : this.role,
+      dateKey: data.dateKey.present ? data.dateKey.value : this.dateKey,
+      creatorName: data.creatorName.present ? data.creatorName.value : this.creatorName,
+      creatorScore: data.creatorScore.present ? data.creatorScore.value : this.creatorScore,
+      myScore: data.myScore.present ? data.myScore.value : this.myScore,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+      sharedAt: data.sharedAt.present ? data.sharedAt.value : this.sharedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VerifiedChallengeRow(')
+          ..write('code: $code, ')
+          ..write('role: $role, ')
+          ..write('dateKey: $dateKey, ')
+          ..write('creatorName: $creatorName, ')
+          ..write('creatorScore: $creatorScore, ')
+          ..write('myScore: $myScore, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('sharedAt: $sharedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    code,
+    role,
+    dateKey,
+    creatorName,
+    creatorScore,
+    myScore,
+    expiresAt,
+    addedAt,
+    sharedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VerifiedChallengeRow &&
+          other.code == this.code &&
+          other.role == this.role &&
+          other.dateKey == this.dateKey &&
+          other.creatorName == this.creatorName &&
+          other.creatorScore == this.creatorScore &&
+          other.myScore == this.myScore &&
+          other.expiresAt == this.expiresAt &&
+          other.addedAt == this.addedAt &&
+          other.sharedAt == this.sharedAt);
+}
+
+class VerifiedChallengesCompanion extends UpdateCompanion<VerifiedChallengeRow> {
+  final Value<String> code;
+  final Value<String> role;
+  final Value<String> dateKey;
+  final Value<String> creatorName;
+  final Value<int> creatorScore;
+  final Value<int?> myScore;
+  final Value<DateTime> expiresAt;
+  final Value<DateTime> addedAt;
+  final Value<DateTime?> sharedAt;
+  final Value<int> rowid;
+  const VerifiedChallengesCompanion({
+    this.code = const Value.absent(),
+    this.role = const Value.absent(),
+    this.dateKey = const Value.absent(),
+    this.creatorName = const Value.absent(),
+    this.creatorScore = const Value.absent(),
+    this.myScore = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.sharedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VerifiedChallengesCompanion.insert({
+    required String code,
+    required String role,
+    required String dateKey,
+    required String creatorName,
+    required int creatorScore,
+    this.myScore = const Value.absent(),
+    required DateTime expiresAt,
+    required DateTime addedAt,
+    this.sharedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : code = Value(code),
+       role = Value(role),
+       dateKey = Value(dateKey),
+       creatorName = Value(creatorName),
+       creatorScore = Value(creatorScore),
+       expiresAt = Value(expiresAt),
+       addedAt = Value(addedAt);
+  static Insertable<VerifiedChallengeRow> custom({
+    Expression<String>? code,
+    Expression<String>? role,
+    Expression<String>? dateKey,
+    Expression<String>? creatorName,
+    Expression<int>? creatorScore,
+    Expression<int>? myScore,
+    Expression<DateTime>? expiresAt,
+    Expression<DateTime>? addedAt,
+    Expression<DateTime>? sharedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (code != null) 'code': code,
+      if (role != null) 'role': role,
+      if (dateKey != null) 'date_key': dateKey,
+      if (creatorName != null) 'creator_name': creatorName,
+      if (creatorScore != null) 'creator_score': creatorScore,
+      if (myScore != null) 'my_score': myScore,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (addedAt != null) 'added_at': addedAt,
+      if (sharedAt != null) 'shared_at': sharedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VerifiedChallengesCompanion copyWith({
+    Value<String>? code,
+    Value<String>? role,
+    Value<String>? dateKey,
+    Value<String>? creatorName,
+    Value<int>? creatorScore,
+    Value<int?>? myScore,
+    Value<DateTime>? expiresAt,
+    Value<DateTime>? addedAt,
+    Value<DateTime?>? sharedAt,
+    Value<int>? rowid,
+  }) {
+    return VerifiedChallengesCompanion(
+      code: code ?? this.code,
+      role: role ?? this.role,
+      dateKey: dateKey ?? this.dateKey,
+      creatorName: creatorName ?? this.creatorName,
+      creatorScore: creatorScore ?? this.creatorScore,
+      myScore: myScore ?? this.myScore,
+      expiresAt: expiresAt ?? this.expiresAt,
+      addedAt: addedAt ?? this.addedAt,
+      sharedAt: sharedAt ?? this.sharedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (dateKey.present) {
+      map['date_key'] = Variable<String>(dateKey.value);
+    }
+    if (creatorName.present) {
+      map['creator_name'] = Variable<String>(creatorName.value);
+    }
+    if (creatorScore.present) {
+      map['creator_score'] = Variable<int>(creatorScore.value);
+    }
+    if (myScore.present) {
+      map['my_score'] = Variable<int>(myScore.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<DateTime>(expiresAt.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<DateTime>(addedAt.value);
+    }
+    if (sharedAt.present) {
+      map['shared_at'] = Variable<DateTime>(sharedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VerifiedChallengesCompanion(')
+          ..write('code: $code, ')
+          ..write('role: $role, ')
+          ..write('dateKey: $dateKey, ')
+          ..write('creatorName: $creatorName, ')
+          ..write('creatorScore: $creatorScore, ')
+          ..write('myScore: $myScore, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('sharedAt: $sharedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $AchievementsTable extends Achievements with TableInfo<$AchievementsTable, AchievementRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -3653,9 +4705,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $DailySessionsTable dailySessions = $DailySessionsTable(this);
   late final $PuzzleResultsTable puzzleResults = $PuzzleResultsTable(this);
+  late final $CloudDaysTable cloudDays = $CloudDaysTable(this);
   late final $PlaySessionsTable playSessions = $PlaySessionsTable(this);
   late final $PlayResultsTable playResults = $PlayResultsTable(this);
   late final $ChallengesTable challenges = $ChallengesTable(this);
+  late final $VerifiedChallengesTable verifiedChallenges = $VerifiedChallengesTable(this);
   late final $AchievementsTable achievements = $AchievementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -3664,9 +4718,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     dailySessions,
     puzzleResults,
+    cloudDays,
     playSessions,
     playResults,
     challenges,
+    verifiedChallenges,
     achievements,
   ];
   @override
@@ -3694,6 +4750,10 @@ typedef $$DailySessionsTableCreateCompanionBuilder = DailySessionsCompanion Func
   Value<int?> totalScore,
   required DateTime startedAt,
   Value<DateTime?> completedAt,
+  Value<String?> attemptId,
+  Value<String?> idempotencyKey,
+  Value<DateTime?> verifiedAt,
+  Value<DateTime?> syncedAt,
   Value<int> rowid,
 });
 typedef $$DailySessionsTableUpdateCompanionBuilder = DailySessionsCompanion Function({
@@ -3708,6 +4768,10 @@ typedef $$DailySessionsTableUpdateCompanionBuilder = DailySessionsCompanion Func
   Value<int?> totalScore,
   Value<DateTime> startedAt,
   Value<DateTime?> completedAt,
+  Value<String?> attemptId,
+  Value<String?> idempotencyKey,
+  Value<DateTime?> verifiedAt,
+  Value<DateTime?> syncedAt,
   Value<int> rowid,
 });
 
@@ -3776,6 +4840,18 @@ class $$DailySessionsTableFilterComposer extends Composer<_$AppDatabase, $DailyS
   ColumnFilters<DateTime> get completedAt =>
       $composableBuilder(column: $table.completedAt, builder: (column) => ColumnFilters(column));
 
+  ColumnFilters<String> get attemptId =>
+      $composableBuilder(column: $table.attemptId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get idempotencyKey =>
+      $composableBuilder(column: $table.idempotencyKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => ColumnFilters(column));
+
   Expression<bool> puzzleResultsRefs(
     Expression<bool> Function($$PuzzleResultsTableFilterComposer f) f,
   ) {
@@ -3841,6 +4917,20 @@ class $$DailySessionsTableOrderingComposer extends Composer<_$AppDatabase, $Dail
 
   ColumnOrderings<DateTime> get completedAt =>
       $composableBuilder(column: $table.completedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get attemptId =>
+      $composableBuilder(column: $table.attemptId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => ColumnOrderings(column));
 }
 
 class $$DailySessionsTableAnnotationComposer extends Composer<_$AppDatabase, $DailySessionsTable> {
@@ -3883,6 +4973,18 @@ class $$DailySessionsTableAnnotationComposer extends Composer<_$AppDatabase, $Da
 
   GeneratedColumn<DateTime> get completedAt =>
       $composableBuilder(column: $table.completedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get attemptId =>
+      $composableBuilder(column: $table.attemptId, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey =>
+      $composableBuilder(column: $table.idempotencyKey, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get verifiedAt =>
+      $composableBuilder(column: $table.verifiedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => column);
 
   Expression<T> puzzleResultsRefs<T extends Object>(
     Expression<T> Function($$PuzzleResultsTableAnnotationComposer a) f,
@@ -3943,6 +5045,10 @@ class $$DailySessionsTableTableManager
                 Value<int?> totalScore = const Value.absent(),
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
+                Value<String?> attemptId = const Value.absent(),
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DailySessionsCompanion(
                 dateKey: dateKey,
@@ -3956,6 +5062,10 @@ class $$DailySessionsTableTableManager
                 totalScore: totalScore,
                 startedAt: startedAt,
                 completedAt: completedAt,
+                attemptId: attemptId,
+                idempotencyKey: idempotencyKey,
+                verifiedAt: verifiedAt,
+                syncedAt: syncedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3971,6 +5081,10 @@ class $$DailySessionsTableTableManager
                 Value<int?> totalScore = const Value.absent(),
                 required DateTime startedAt,
                 Value<DateTime?> completedAt = const Value.absent(),
+                Value<String?> attemptId = const Value.absent(),
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DailySessionsCompanion.insert(
                 dateKey: dateKey,
@@ -3984,6 +5098,10 @@ class $$DailySessionsTableTableManager
                 totalScore: totalScore,
                 startedAt: startedAt,
                 completedAt: completedAt,
+                attemptId: attemptId,
+                idempotencyKey: idempotencyKey,
+                verifiedAt: verifiedAt,
+                syncedAt: syncedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4415,6 +5533,178 @@ typedef $$PuzzleResultsTableProcessedTableManager =
       (PuzzleResultRow, $$PuzzleResultsTableReferences),
       PuzzleResultRow,
       PrefetchHooks Function({bool dateKey})
+    >;
+typedef $$CloudDaysTableCreateCompanionBuilder = CloudDaysCompanion Function({
+  required String dateKey,
+  required int score,
+  required int correct,
+  required bool verified,
+  required DateTime completedAt,
+  Value<int> rowid,
+});
+typedef $$CloudDaysTableUpdateCompanionBuilder = CloudDaysCompanion Function({
+  Value<String> dateKey,
+  Value<int> score,
+  Value<int> correct,
+  Value<bool> verified,
+  Value<DateTime> completedAt,
+  Value<int> rowid,
+});
+
+class $$CloudDaysTableFilterComposer extends Composer<_$AppDatabase, $CloudDaysTable> {
+  $$CloudDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get verified =>
+      $composableBuilder(column: $table.verified, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$CloudDaysTableOrderingComposer extends Composer<_$AppDatabase, $CloudDaysTable> {
+  $$CloudDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get verified =>
+      $composableBuilder(column: $table.verified, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CloudDaysTableAnnotationComposer extends Composer<_$AppDatabase, $CloudDaysTable> {
+  $$CloudDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => column);
+
+  GeneratedColumn<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => column);
+
+  GeneratedColumn<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumn<bool> get verified =>
+      $composableBuilder(column: $table.verified, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => column);
+}
+
+class $$CloudDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CloudDaysTable,
+          CloudDayRow,
+          $$CloudDaysTableFilterComposer,
+          $$CloudDaysTableOrderingComposer,
+          $$CloudDaysTableAnnotationComposer,
+          $$CloudDaysTableCreateCompanionBuilder,
+          $$CloudDaysTableUpdateCompanionBuilder,
+          (CloudDayRow, BaseReferences<_$AppDatabase, $CloudDaysTable, CloudDayRow>),
+          CloudDayRow,
+          PrefetchHooks Function()
+        > {
+  $$CloudDaysTableTableManager(_$AppDatabase db, $CloudDaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$CloudDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CloudDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CloudDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> dateKey = const Value.absent(),
+                Value<int> score = const Value.absent(),
+                Value<int> correct = const Value.absent(),
+                Value<bool> verified = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CloudDaysCompanion(
+                dateKey: dateKey,
+                score: score,
+                correct: correct,
+                verified: verified,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String dateKey,
+                required int score,
+                required int correct,
+                required bool verified,
+                required DateTime completedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CloudDaysCompanion.insert(
+                dateKey: dateKey,
+                score: score,
+                correct: correct,
+                verified: verified,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CloudDaysTable, CloudDayRow>(table),
+                  BaseReferences<_$AppDatabase, $CloudDaysTable, CloudDayRow>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CloudDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CloudDaysTable,
+      CloudDayRow,
+      $$CloudDaysTableFilterComposer,
+      $$CloudDaysTableOrderingComposer,
+      $$CloudDaysTableAnnotationComposer,
+      $$CloudDaysTableCreateCompanionBuilder,
+      $$CloudDaysTableUpdateCompanionBuilder,
+      (CloudDayRow, BaseReferences<_$AppDatabase, $CloudDaysTable, CloudDayRow>),
+      CloudDayRow,
+      PrefetchHooks Function()
     >;
 typedef $$PlaySessionsTableCreateCompanionBuilder = PlaySessionsCompanion Function({
   Value<int> id,
@@ -5646,6 +6936,253 @@ typedef $$ChallengesTableProcessedTableManager =
       ChallengeRow,
       PrefetchHooks Function({bool sessionId})
     >;
+typedef $$VerifiedChallengesTableCreateCompanionBuilder = VerifiedChallengesCompanion Function({
+  required String code,
+  required String role,
+  required String dateKey,
+  required String creatorName,
+  required int creatorScore,
+  Value<int?> myScore,
+  required DateTime expiresAt,
+  required DateTime addedAt,
+  Value<DateTime?> sharedAt,
+  Value<int> rowid,
+});
+typedef $$VerifiedChallengesTableUpdateCompanionBuilder = VerifiedChallengesCompanion Function({
+  Value<String> code,
+  Value<String> role,
+  Value<String> dateKey,
+  Value<String> creatorName,
+  Value<int> creatorScore,
+  Value<int?> myScore,
+  Value<DateTime> expiresAt,
+  Value<DateTime> addedAt,
+  Value<DateTime?> sharedAt,
+  Value<int> rowid,
+});
+
+class $$VerifiedChallengesTableFilterComposer
+    extends Composer<_$AppDatabase, $VerifiedChallengesTable> {
+  $$VerifiedChallengesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get creatorName =>
+      $composableBuilder(column: $table.creatorName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get creatorScore =>
+      $composableBuilder(column: $table.creatorScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get myScore =>
+      $composableBuilder(column: $table.myScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$VerifiedChallengesTableOrderingComposer
+    extends Composer<_$AppDatabase, $VerifiedChallengesTable> {
+  $$VerifiedChallengesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get creatorName =>
+      $composableBuilder(column: $table.creatorName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get creatorScore =>
+      $composableBuilder(column: $table.creatorScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get myScore =>
+      $composableBuilder(column: $table.myScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$VerifiedChallengesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $VerifiedChallengesTable> {
+  $$VerifiedChallengesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => column);
+
+  GeneratedColumn<String> get creatorName =>
+      $composableBuilder(column: $table.creatorName, builder: (column) => column);
+
+  GeneratedColumn<int> get creatorScore =>
+      $composableBuilder(column: $table.creatorScore, builder: (column) => column);
+
+  GeneratedColumn<int> get myScore =>
+      $composableBuilder(column: $table.myScore, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sharedAt =>
+      $composableBuilder(column: $table.sharedAt, builder: (column) => column);
+}
+
+class $$VerifiedChallengesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $VerifiedChallengesTable,
+          VerifiedChallengeRow,
+          $$VerifiedChallengesTableFilterComposer,
+          $$VerifiedChallengesTableOrderingComposer,
+          $$VerifiedChallengesTableAnnotationComposer,
+          $$VerifiedChallengesTableCreateCompanionBuilder,
+          $$VerifiedChallengesTableUpdateCompanionBuilder,
+          (
+            VerifiedChallengeRow,
+            BaseReferences<_$AppDatabase, $VerifiedChallengesTable, VerifiedChallengeRow>,
+          ),
+          VerifiedChallengeRow,
+          PrefetchHooks Function()
+        > {
+  $$VerifiedChallengesTableTableManager(_$AppDatabase db, $VerifiedChallengesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VerifiedChallengesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VerifiedChallengesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VerifiedChallengesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> code = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> dateKey = const Value.absent(),
+                Value<String> creatorName = const Value.absent(),
+                Value<int> creatorScore = const Value.absent(),
+                Value<int?> myScore = const Value.absent(),
+                Value<DateTime> expiresAt = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+                Value<DateTime?> sharedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VerifiedChallengesCompanion(
+                code: code,
+                role: role,
+                dateKey: dateKey,
+                creatorName: creatorName,
+                creatorScore: creatorScore,
+                myScore: myScore,
+                expiresAt: expiresAt,
+                addedAt: addedAt,
+                sharedAt: sharedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String code,
+                required String role,
+                required String dateKey,
+                required String creatorName,
+                required int creatorScore,
+                Value<int?> myScore = const Value.absent(),
+                required DateTime expiresAt,
+                required DateTime addedAt,
+                Value<DateTime?> sharedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VerifiedChallengesCompanion.insert(
+                code: code,
+                role: role,
+                dateKey: dateKey,
+                creatorName: creatorName,
+                creatorScore: creatorScore,
+                myScore: myScore,
+                expiresAt: expiresAt,
+                addedAt: addedAt,
+                sharedAt: sharedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VerifiedChallengesTable, VerifiedChallengeRow>(table),
+                  BaseReferences<_$AppDatabase, $VerifiedChallengesTable, VerifiedChallengeRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$VerifiedChallengesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $VerifiedChallengesTable,
+      VerifiedChallengeRow,
+      $$VerifiedChallengesTableFilterComposer,
+      $$VerifiedChallengesTableOrderingComposer,
+      $$VerifiedChallengesTableAnnotationComposer,
+      $$VerifiedChallengesTableCreateCompanionBuilder,
+      $$VerifiedChallengesTableUpdateCompanionBuilder,
+      (
+        VerifiedChallengeRow,
+        BaseReferences<_$AppDatabase, $VerifiedChallengesTable, VerifiedChallengeRow>,
+      ),
+      VerifiedChallengeRow,
+      PrefetchHooks Function()
+    >;
 typedef $$AchievementsTableCreateCompanionBuilder = AchievementsCompanion Function({
   required String id,
   required DateTime unlockedAt,
@@ -5796,12 +7333,15 @@ class $AppDatabaseManager {
       $$DailySessionsTableTableManager(_db, _db.dailySessions);
   $$PuzzleResultsTableTableManager get puzzleResults =>
       $$PuzzleResultsTableTableManager(_db, _db.puzzleResults);
+  $$CloudDaysTableTableManager get cloudDays => $$CloudDaysTableTableManager(_db, _db.cloudDays);
   $$PlaySessionsTableTableManager get playSessions =>
       $$PlaySessionsTableTableManager(_db, _db.playSessions);
   $$PlayResultsTableTableManager get playResults =>
       $$PlayResultsTableTableManager(_db, _db.playResults);
   $$ChallengesTableTableManager get challenges =>
       $$ChallengesTableTableManager(_db, _db.challenges);
+  $$VerifiedChallengesTableTableManager get verifiedChallenges =>
+      $$VerifiedChallengesTableTableManager(_db, _db.verifiedChallenges);
   $$AchievementsTableTableManager get achievements =>
       $$AchievementsTableTableManager(_db, _db.achievements);
 }

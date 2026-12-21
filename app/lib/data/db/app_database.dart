@@ -26,11 +26,37 @@ class DailySessions extends Table {
   /// `in_progress` or `completed`.
   TextColumn get status => text()();
 
-  /// `local` (offline). Phase 3 adds `verified`.
+  /// `local` (offline, never ranked) or `verified` (scored by the server).
   TextColumn get mode => text().withDefault(const Constant('local'))();
   IntColumn get totalScore => integer().nullable()();
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get completedAt => dateTime().nullable()();
+
+  /// Verified mode (schema v4): the server's attempt and the key that makes
+  /// submitting it repeatable without counting twice.
+  TextColumn get attemptId => text().nullable()();
+  TextColumn get idempotencyKey => text().nullable()();
+
+  /// When the server confirmed the final score. Null on a finished verified
+  /// session means the confirmation still has to be fetched.
+  DateTimeColumn get verifiedAt => dateTime().nullable()();
+
+  /// When this day reached the player's account. Null = not yet.
+  DateTimeColumn get syncedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {dateKey};
+}
+
+/// A finished day restored from the player's account that was not played on
+/// this phone (schema v4). Only the totals are known.
+@DataClassName('CloudDayRow')
+class CloudDays extends Table {
+  TextColumn get dateKey => text()();
+  IntColumn get score => integer()();
+  IntColumn get correct => integer()();
+  BoolColumn get verified => boolean()();
+  DateTimeColumn get completedAt => dateTime()();
 
   @override
   Set<Column<Object>> get primaryKey => {dateKey};
@@ -150,6 +176,29 @@ class Challenges extends Table {
   Set<Column<Object>> get primaryKey => {code};
 }
 
+/// Verified friend challenges seen on this phone (schema v4, GDD §8.2). The
+/// server holds the truth; this is the last known state for the list.
+@DataClassName('VerifiedChallengeRow')
+class VerifiedChallenges extends Table {
+  /// 8 characters, first one G–Z (never a valid offline code).
+  TextColumn get code => text()();
+
+  /// `created` or `received`.
+  TextColumn get role => text()();
+  TextColumn get dateKey => text()();
+  TextColumn get creatorName => text()();
+  IntColumn get creatorScore => integer()();
+  IntColumn get myScore => integer().nullable()();
+  DateTimeColumn get expiresAt => dateTime()();
+  DateTimeColumn get addedAt => dateTime()();
+
+  /// When the creator first shared the code.
+  DateTimeColumn get sharedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {code};
+}
+
 /// Unlocked achievements (GDD §7). One row per achievement, written once.
 @DataClassName('AchievementRow')
 class Achievements extends Table {
@@ -165,7 +214,16 @@ class Achievements extends Table {
 }
 
 @DriftDatabase(
-  tables: [DailySessions, PuzzleResults, PlaySessions, PlayResults, Challenges, Achievements],
+  tables: [
+    DailySessions,
+    PuzzleResults,
+    CloudDays,
+    PlaySessions,
+    PlayResults,
+    Challenges,
+    VerifiedChallenges,
+    Achievements,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -175,10 +233,11 @@ class AppDatabase extends _$AppDatabase {
 
   /// v1: Phase 1 (Daily). v2: Phase 2 adds Practice/challenge plays,
   /// challenges and achievements. v3: the hint flag of the current puzzle in
-  /// play_sessions. Schemas are exported to app/drift_schemas/
+  /// play_sessions. v4: Phase 3 adds the server attempt and sync state of a
+  /// Daily, days restored from the account and verified challenges. Schemas are exported to app/drift_schemas/
   /// and every upgrade is tested from each older version.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -193,6 +252,14 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(achievements);
       } else if (from < 3) {
         await m.addColumn(playSessions, playSessions.currentHintUsed);
+      }
+      if (from < 4) {
+        await m.addColumn(dailySessions, dailySessions.attemptId);
+        await m.addColumn(dailySessions, dailySessions.idempotencyKey);
+        await m.addColumn(dailySessions, dailySessions.verifiedAt);
+        await m.addColumn(dailySessions, dailySessions.syncedAt);
+        await m.createTable(cloudDays);
+        await m.createTable(verifiedChallenges);
       }
     },
     beforeOpen: (details) async {

@@ -21,6 +21,10 @@ class StoredSession {
     required this.status,
     required this.totalScore,
     required this.outcomes,
+    this.isVerified = false,
+    this.attemptId,
+    this.idempotencyKey,
+    this.verifiedAt,
   });
 
   final String dateKey;
@@ -32,7 +36,52 @@ class StoredSession {
   final int? totalScore;
   final List<PuzzleOutcome> outcomes;
 
+  /// Played online and scored by the server (GDD §6.4).
+  final bool isVerified;
+  final String? attemptId;
+  final String? idempotencyKey;
+  final DateTime? verifiedAt;
+
   bool get isCompleted => status == SessionStatus.completed;
+
+  /// Finished online, but the server's confirmation has not arrived yet.
+  bool get awaitsVerification => isVerified && isCompleted && verifiedAt == null;
+}
+
+/// A finished day as it travels to and from the player's account.
+class ProgressDay {
+  const ProgressDay({
+    required this.dateKey,
+    required this.score,
+    required this.correct,
+    required this.verified,
+    required this.completedAt,
+  });
+
+  factory ProgressDay.fromJson(Map<String, Object?> j) => ProgressDay(
+    dateKey: j['dateKey']! as String,
+    score: (j['score']! as num).toInt(),
+    correct: (j['correct']! as num).toInt(),
+    verified: j['verified'] == true,
+    completedAt: DateTime.fromMillisecondsSinceEpoch(
+      (j['completedAt']! as num).toInt(),
+      isUtc: true,
+    ),
+  );
+
+  final String dateKey;
+  final int score;
+  final int correct;
+  final bool verified;
+  final DateTime completedAt;
+
+  Map<String, Object?> toJson() => {
+    'dateKey': dateKey,
+    'score': score,
+    'correct': correct,
+    'verified': verified,
+    'completedAt': completedAt.millisecondsSinceEpoch,
+  };
 }
 
 /// Offline progress: Daily 5 sessions and per-puzzle results (Drift).
@@ -77,6 +126,69 @@ class ProgressRepository {
         );
     return (await session(dateKey))!;
   }
+
+  /// Creates the session of a verified Daily unless the day has one already.
+  Future<StoredSession> startVerifiedSession({
+    required String dateKey,
+    required String attemptId,
+    required String idempotencyKey,
+    required String bankVersion,
+    required int scoringVersion,
+    required List<String> puzzleIds,
+    required DateTime nowUtc,
+  }) async {
+    await _db
+        .into(_db.dailySessions)
+        .insert(
+          DailySessionsCompanion.insert(
+            dateKey: dateKey,
+            bankVersion: bankVersion,
+            scoringVersion: scoringVersion,
+            puzzleIds: jsonEncode(puzzleIds),
+            status: 'in_progress',
+            startedAt: nowUtc,
+            mode: const Value('verified'),
+            attemptId: Value(attemptId),
+            idempotencyKey: Value(idempotencyKey),
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+    return (await session(dateKey))!;
+  }
+
+  /// Removes an unfinished online Daily so the day can be played offline.
+  Future<void> discardUnfinishedVerified(String dateKey) =>
+      (_db.delete(_db.dailySessions)..where(
+            (s) =>
+                s.dateKey.equals(dateKey) &
+                s.mode.equals('verified') &
+                s.status.equals('in_progress'),
+          ))
+          .go();
+
+  /// Finished online sessions the server has not confirmed yet.
+  Future<List<StoredSession>> awaitingVerification() async {
+    final rows =
+        await (_db.select(_db.dailySessions)..where(
+              (s) =>
+                  s.mode.equals('verified') & s.status.equals('completed') & s.verifiedAt.isNull(),
+            ))
+            .get();
+    return [for (final r in rows) (await session(r.dateKey))!];
+  }
+
+  /// Records the server's final word on a verified Daily.
+  Future<void> markVerified(String dateKey, {required int score, required DateTime nowUtc}) =>
+      (_db.update(_db.dailySessions)
+            ..where((s) => s.dateKey.equals(dateKey) & s.mode.equals('verified')))
+          .write(DailySessionsCompanion(totalScore: Value(score), verifiedAt: Value(nowUtc)));
+
+  /// The server will never confirm this day (e.g. its account was deleted):
+  /// keep the result, but as an ordinary offline one.
+  Future<void> markUnverified(String dateKey) =>
+      (_db.update(_db.dailySessions)..where((s) => s.dateKey.equals(dateKey))).write(
+        const DailySessionsCompanion(mode: Value('local')),
+      );
 
   /// Saves the time already spent on the current puzzle.
   Future<void> saveElapsed(String dateKey, int elapsedMs) async {
@@ -162,13 +274,121 @@ class ProgressRepository {
     );
   }
 
-  /// Day key → score for every completed Daily 5.
+  /// Day key → score for every completed Daily 5: played on this phone or
+  /// restored from the player's account. If a day exists in both, a verified
+  /// result beats an offline one, otherwise this phone's result counts.
   Future<Map<String, int>> completedScores() async {
-    final rows = await (_db.select(
-      _db.dailySessions,
-    )..where((s) => s.status.equals('completed'))).get();
-    return {for (final r in rows) r.dateKey: r.totalScore ?? 0};
+    final rows = await _completedRows();
+    final cloud = await _db.select(_db.cloudDays).get();
+    final verifiedHere = {
+      for (final r in rows)
+        if (r.mode == 'verified') r.dateKey,
+    };
+    return {
+      for (final d in cloud) d.dateKey: d.score,
+      for (final r in rows)
+        if (!cloud.any((d) => d.dateKey == r.dateKey && d.verified) ||
+            verifiedHere.contains(r.dateKey))
+          r.dateKey: r.totalScore ?? 0,
+    };
   }
+
+  Future<List<DailySessionRow>> _completedRows() =>
+      (_db.select(_db.dailySessions)..where((s) => s.status.equals('completed'))).get();
+
+  /// The latest day finished on this phone. Only these days can show that
+  /// the clock was moved back; restored days come from other clocks.
+  Future<String?> latestPlayedDay() async {
+    final keys = [for (final r in await _completedRows()) r.dateKey]..sort();
+    return keys.isEmpty ? null : keys.last;
+  }
+
+  /// A day restored from the account, or null.
+  Future<ProgressDay?> cloudDay(String dateKey) async {
+    final r = await (_db.select(
+      _db.cloudDays,
+    )..where((d) => d.dateKey.equals(dateKey))).getSingleOrNull();
+    return r == null ? null : _cloudDay(r);
+  }
+
+  static ProgressDay _cloudDay(CloudDayRow r) => ProgressDay(
+    dateKey: r.dateKey,
+    score: r.score,
+    correct: r.correct,
+    verified: r.verified,
+    completedAt: r.completedAt,
+  );
+
+  /// Finished days that have not reached the account yet, oldest first. A day
+  /// still waiting for the server's confirmation is held back, so it can
+  /// never be stored as an unverified one.
+  Future<List<ProgressDay>> unsyncedDays({int limit = 400}) async {
+    final rows =
+        await (_db.select(_db.dailySessions)
+              ..where(
+                (s) =>
+                    s.status.equals('completed') &
+                    s.syncedAt.isNull() &
+                    (s.mode.equals('verified').not() | s.verifiedAt.isNotNull()),
+              )
+              ..orderBy([(s) => OrderingTerm.asc(s.dateKey)])
+              ..limit(limit))
+            .get();
+    final days = <ProgressDay>[];
+    for (final r in rows) {
+      final s = (await session(r.dateKey))!;
+      days.add(
+        ProgressDay(
+          dateKey: r.dateKey,
+          score: r.totalScore ?? 0,
+          correct: s.outcomes.where((o) => o.isFullyCorrect).length,
+          verified: s.isVerified,
+          completedAt: r.completedAt ?? r.startedAt,
+        ),
+      );
+    }
+    return days;
+  }
+
+  Future<List<ProgressDay>> cloudDays() async => [
+    for (final r in await _db.select(_db.cloudDays).get()) _cloudDay(r),
+  ];
+
+  /// Stores the merged account history after a sync: marks [sent] as synced
+  /// and keeps every day this phone did not play itself.
+  Future<void> saveSynced({
+    required Iterable<String> sent,
+    required List<ProgressDay> merged,
+    required DateTime nowUtc,
+  }) => _db.transaction(() async {
+    await (_db.update(
+      _db.dailySessions,
+    )..where((s) => s.dateKey.isIn(sent))).write(DailySessionsCompanion(syncedAt: Value(nowUtc)));
+    final played = {for (final r in await _completedRows()) r.dateKey: r};
+    for (final d in merged) {
+      final mine = played[d.dateKey];
+      // Kept beside this phone's own result only if it is worth more.
+      if (mine != null && (!d.verified || mine.mode == 'verified')) continue;
+      await _db
+          .into(_db.cloudDays)
+          .insertOnConflictUpdate(
+            CloudDaysCompanion.insert(
+              dateKey: d.dateKey,
+              score: d.score,
+              correct: d.correct,
+              verified: d.verified,
+              completedAt: d.completedAt,
+            ),
+          );
+    }
+  });
+
+  /// Another account signs in: send this phone's days to it, and drop the
+  /// days restored from the previous account if [forgetCloud].
+  Future<void> resetSync({required bool forgetCloud}) => _db.transaction(() async {
+    await _db.update(_db.dailySessions).write(const DailySessionsCompanion(syncedAt: Value(null)));
+    if (forgetCloud) await _db.delete(_db.cloudDays).go();
+  });
 
   StoredSession _toStored(DailySessionRow row, List<PuzzleResultRow> results) {
     return StoredSession(
@@ -179,6 +399,10 @@ class ProgressRepository {
       currentElapsedMs: row.currentElapsedMs,
       status: row.status == 'completed' ? SessionStatus.completed : SessionStatus.inProgress,
       totalScore: row.totalScore,
+      isVerified: row.mode == 'verified',
+      attemptId: row.attemptId,
+      idempotencyKey: row.idempotencyKey,
+      verifiedAt: row.verifiedAt,
       outcomes: [
         for (final r in results)
           PuzzleOutcome(

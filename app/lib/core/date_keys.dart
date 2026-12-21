@@ -38,3 +38,12 @@ DateTime nextUtcMidnight(DateTime instant) {
   final utc = instant.toUtc();
   return DateTime.utc(utc.year, utc.month, utc.day + 1);
 }
+
+/// ISO 8601 week of a day key, e.g. `2026-W53` for 2027-01-01. Weeks start
+/// on Monday; the week belongs to the year that holds its Thursday.
+String isoWeekKey(String key) {
+  final day = parseDateKey(key);
+  final thursday = day.add(Duration(days: 4 - day.weekday));
+  final week = thursday.difference(DateTime.utc(thursday.year)).inDays ~/ 7 + 1;
+  return '${thursday.year}-W${week.toString().padLeft(2, '0')}';
+}

@@ -11,6 +11,7 @@ import '../../data/play_repository.dart';
 import '../../domain/models/puzzle_category.dart';
 import '../daily/daily_controller.dart' show DailyPhase;
 import '../daily/feedback_view.dart';
+import '../puzzles/puzzle_intro.dart';
 import '../puzzles/puzzle_view.dart';
 import 'play_controller.dart';
 
@@ -152,7 +153,17 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final controller = _controller;
     switch (s.phase) {
       case DailyPhase.intro:
-        return _PlayIntro(state: s, onStart: controller.startPuzzle);
+        final label = s.isPractice ? 'Practice' : 'Friend challenge';
+        return PuzzleIntroView(
+          category: s.puzzle.category,
+          progress:
+              '${s.retrying ? 'Retry' : label} · puzzle ${s.index + 1} of ${s.puzzles.length}',
+          limitText: puzzleLimitText(s.puzzle),
+          footnote: s.isPractice && s.puzzle.category != PuzzleCategory.reaction
+              ? 'Stuck? Tap the bulb for a hint (that puzzle then gets no speed bonus).'
+              : null,
+          onStart: controller.startPuzzle,
+        );
       case DailyPhase.playing:
         final showTimer = s.answerPhaseStarted && s.puzzle.category != PuzzleCategory.reaction;
         return Stack(
@@ -252,77 +263,6 @@ class _HintBanner extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _PlayIntro extends StatelessWidget {
-  const _PlayIntro({required this.state, required this.onStart});
-
-  final PlayState state;
-  final VoidCallback onStart;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = state.puzzle;
-    final c = context.colors;
-    final text = Theme.of(context).textTheme;
-    final color = c.category(p.category);
-    final limit = p.category == PuzzleCategory.reaction
-        ? '5 taps · each counts if under 1 second'
-        : 'Time limit ${p.timeLimitMs ~/ 1000} s · full speed bonus under ${p.parMs ~/ 1000} s';
-    final label = state.isPractice ? 'Practice' : 'Friend challenge';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const SizedBox(height: Insets.xl),
-                Container(
-                  width: 112,
-                  height: 112,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(categoryIcon(p.category), size: 56, color: color),
-                ),
-                const SizedBox(height: Insets.xl),
-                Text(
-                  state.retrying
-                      ? 'Retry · puzzle ${state.index + 1} of ${state.puzzles.length}'
-                      : '$label · puzzle ${state.index + 1} of ${state.puzzles.length}',
-                  style: text.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: Insets.xs),
-                Text(p.category.label, style: text.headlineMedium, textAlign: TextAlign.center),
-                const SizedBox(height: Insets.md),
-                Text(categoryRule(p.category), style: text.bodyLarge, textAlign: TextAlign.center),
-                const SizedBox(height: Insets.lg),
-                Text(limit, style: text.bodyMedium, textAlign: TextAlign.center),
-                if (state.isPractice && p.category != PuzzleCategory.reaction) ...[
-                  const SizedBox(height: Insets.md),
-                  Text(
-                    'Stuck? Tap the bulb for a hint (that puzzle then gets no speed bonus).',
-                    style: text.bodySmall,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        PrimaryButton(
-          key: const ValueKey('start'),
-          label: 'Start',
-          onPressed: onStart,
-          icon: Icons.play_arrow_rounded,
-        ),
-        const SizedBox(height: Insets.lg),
-      ],
     );
   }
 }

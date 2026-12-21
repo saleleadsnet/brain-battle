@@ -12,6 +12,7 @@ import '../../app/theme/brain_colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/date_keys.dart';
 import '../../domain/daily_selection.dart';
+import '../account/account_controller.dart';
 import 'home_status.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -57,14 +58,15 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _HomeBody extends StatelessWidget {
+class _HomeBody extends ConsumerWidget {
   const _HomeBody({required this.status});
 
   final HomeStatus status;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
+    final online = ref.watch(backendProvider).isConfigured;
     final brain = status.brainScore;
     return ListView(
       padding: const EdgeInsets.only(bottom: Insets.xl),
@@ -108,6 +110,14 @@ class _HomeBody extends StatelessWidget {
         Card(
           child: Column(
             children: [
+              if (online)
+                _NavTile(
+                  key: const ValueKey('open-leaderboard'),
+                  icon: Icons.leaderboard_rounded,
+                  title: 'Leaderboard',
+                  subtitle: 'Verified scores of today and this week.',
+                  onTap: () => context.push(Routes.leaderboard),
+                ),
               _NavTile(
                 key: const ValueKey('open-practice'),
                 icon: Icons.fitness_center_rounded,
@@ -143,11 +153,18 @@ class _HomeBody extends StatelessWidget {
         const SizedBox(height: Insets.xl),
         Row(
           children: [
-            Icon(Icons.wifi_off_rounded, size: 18, color: c.textMid),
+            Icon(
+              online ? Icons.verified_rounded : Icons.wifi_off_rounded,
+              size: 18,
+              color: c.textMid,
+            ),
             const SizedBox(width: Insets.sm),
             Expanded(
               child: Text(
-                'Works fully offline. Results are saved on this device.',
+                online
+                    ? 'With a connection your Daily 5 is checked by the server and ranked. '
+                          'No connection? Play offline.'
+                    : 'Works fully offline. Results are saved on this device.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -167,6 +184,11 @@ class _HeroCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final text = Theme.of(context).textTheme;
+    // Online first when this build has a server; a Daily that was started
+    // offline (or online) continues the same way.
+    final online = ref.watch(backendProvider).isConfigured;
+    void playOnline() => context.go(Routes.dailyOnline);
+    void playOffline() => context.go(Routes.daily);
     final (String headline, String body, Widget action) = switch (status.today) {
       TodayState.notStarted => (
         'Today\'s Daily 5',
@@ -175,7 +197,7 @@ class _HeroCard extends ConsumerWidget {
           key: const ValueKey('play'),
           label: 'Play',
           icon: Icons.play_arrow_rounded,
-          onPressed: () => context.go(Routes.daily),
+          onPressed: online ? playOnline : playOffline,
         ),
       ),
       TodayState.inProgress => (
@@ -185,7 +207,7 @@ class _HeroCard extends ConsumerWidget {
           key: const ValueKey('resume'),
           label: 'Resume ${status.nextIndex + 1}/5',
           icon: Icons.play_arrow_rounded,
-          onPressed: () => context.go(Routes.daily),
+          onPressed: status.isOnline ? playOnline : playOffline,
         ),
       ),
       TodayState.completed => (

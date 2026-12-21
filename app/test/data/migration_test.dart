@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../generated_migrations/schema.dart';
 import '../generated_migrations/schema_v1.dart' as v1;
 import '../generated_migrations/schema_v2.dart' as v2;
+import '../generated_migrations/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -17,11 +18,11 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  for (final from in [1, 2]) {
-    test('v$from → v3 matches the exported v3 schema', () async {
+  for (final from in [1, 2, 3]) {
+    test('v$from → v4 matches the exported v4 schema', () async {
       final schema = await verifier.schemaAt(from);
       final db = AppDatabase(schema.newConnection());
-      await verifier.migrateAndValidate(db, 3);
+      await verifier.migrateAndValidate(db, 4);
       await db.close();
     });
   }
@@ -37,9 +38,46 @@ void main() {
     await old.close();
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     final play = (await PlayRepository(db).unfinished(PlayKind.practice))!;
     expect((play.currentIndex, play.currentElapsedMs, play.currentHintUsed), (1, 2500, false));
+    await db.close();
+  });
+
+  test('upgrading from Phase 2 (v3) keeps everything and treats it as offline, unsynced', () async {
+    final schema = await verifier.schemaAt(3);
+    final old = v3.DatabaseAtV3(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO daily_sessions (date_key, bank_version, scoring_version, puzzle_ids, '
+      'current_index, current_elapsed_ms, status, mode, total_score, started_at, completed_at) '
+      "VALUES ('2027-01-01', '2026.12.0', 1, '[\"a\"]', 1, 0, 'completed', 'local', 640, "
+      '1798800000, 1798800100)',
+    );
+    await old.customStatement(
+      'INSERT INTO puzzle_results (date_key, position, puzzle_id, category, c_num, c_den, '
+      'time_ms, timed_out, base_score, speed_score, answer_json, answered_at) '
+      "VALUES ('2027-01-01', 0, 'a', 'logic', 1, 1, 5000, 0, 100, 90, NULL, 1798800050)",
+    );
+    await old.customStatement(
+      "INSERT INTO challenges (code, role, bank_major, seed, created_at) VALUES ('20000001', "
+      "'created', 1, 5, 1798800000)",
+    );
+    await old.customStatement(
+      "INSERT INTO achievements (id, unlocked_at) VALUES ('first_daily', 1798800100)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 4);
+    final progress = ProgressRepository(db);
+    final s = (await progress.session('2027-01-01'))!;
+    expect((s.isCompleted, s.isVerified, s.awaitsVerification), (true, false, false));
+    expect(await progress.awaitingVerification(), isEmpty);
+    final day = (await progress.unsyncedDays()).single;
+    expect((day.dateKey, day.score, day.correct, day.verified), ('2027-01-01', 640, 1, false));
+    expect(await AchievementRepository(db).unsynced(), {'first_daily': 1798800100000});
+    expect(await db.select(db.challenges).get(), hasLength(1));
+    expect(await db.select(db.verifiedChallenges).get(), isEmpty);
     await db.close();
   });
 
@@ -75,7 +113,7 @@ void main() {
     await old.close();
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
 
     final progress = ProgressRepository(db);
     expect(await progress.completedScores(), {

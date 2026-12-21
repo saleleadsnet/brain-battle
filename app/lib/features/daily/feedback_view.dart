@@ -25,6 +25,7 @@ class FeedbackView extends StatefulWidget {
     required this.onNext,
     this.onRetry,
     this.note,
+    this.hiddenAnswerText,
   });
 
   final Puzzle puzzle;
@@ -39,6 +40,10 @@ class FeedbackView extends StatefulWidget {
 
   /// Extra line under the points, e.g. "Hint used: no speed bonus".
   final String? note;
+
+  /// Verified play: shown instead of the correct answer and explanation,
+  /// which the server keeps to itself while the set can still be played.
+  final String? hiddenAnswerText;
 
   @override
   State<FeedbackView> createState() => _FeedbackViewState();
@@ -115,14 +120,16 @@ class _FeedbackViewState extends State<FeedbackView> {
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(Insets.lg),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _CorrectAnswer(puzzle: puzzle, outcome: outcome, answer: answer),
-                          const SizedBox(height: Insets.md),
-                          Text(puzzle.explanation, style: text.bodyLarge),
-                        ],
-                      ),
+                      child: widget.hiddenAnswerText != null
+                          ? Text(widget.hiddenAnswerText!, style: text.bodyLarge)
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _CorrectAnswer(puzzle: puzzle, outcome: outcome, answer: answer),
+                                const SizedBox(height: Insets.md),
+                                Text(puzzle.explanation, style: text.bodyLarge),
+                              ],
+                            ),
                     ),
                   ),
               ],

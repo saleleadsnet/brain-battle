@@ -5,9 +5,11 @@ import 'package:brain_battle/app/app.dart';
 import 'package:brain_battle/app/providers.dart';
 import 'package:brain_battle/data/db/app_database.dart';
 import 'package:brain_battle/domain/models/puzzle.dart';
+import 'package:brain_battle/features/account/account_controller.dart';
 import 'package:brain_battle/features/challenges/challenges_screen.dart';
 import 'package:brain_battle/features/practice/practice_screen.dart';
 import 'package:brain_battle/features/share/share_sheet.dart';
+import 'package:brain_battle/services/backend/backend.dart';
 import 'package:brain_battle/services/share_service.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -73,6 +75,9 @@ class AppHarness {
   final SharedPreferences prefs;
   final FakeShareService share = FakeShareService();
 
+  /// The server; null = a build without Firebase, like CI and Phase 2.
+  Backend? backend;
+
   /// Deterministic Practice picks and challenge seeds.
   Random random = Random(7);
 
@@ -92,6 +97,7 @@ class AppHarness {
     cardRendererProvider.overrideWithValue((_) async => fakePng),
     practiceRandomProvider.overrideWithValue(random),
     challengeRandomProvider.overrideWithValue(random),
+    if (backend != null) backendProvider.overrideWithValue(backend!),
   ];
 
   Future<void> pump(WidgetTester tester) async {

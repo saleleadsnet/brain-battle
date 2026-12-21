@@ -11,6 +11,7 @@ import '../data/challenge_repository.dart';
 import '../data/play_repository.dart';
 import '../data/progress_repository.dart';
 import '../data/settings/settings_repository.dart';
+import '../data/verified_challenge_repository.dart';
 import '../domain/models/puzzle.dart';
 import '../services/feedback_service.dart';
 
@@ -51,6 +52,10 @@ final playRepositoryProvider = Provider<PlayRepository>(
 
 final challengeRepositoryProvider = Provider<ChallengeRepository>(
   (ref) => ChallengeRepository(ref.watch(databaseProvider), ref.watch(playRepositoryProvider)),
+);
+
+final verifiedChallengeRepositoryProvider = Provider<VerifiedChallengeRepository>(
+  (ref) => VerifiedChallengeRepository(ref.watch(databaseProvider)),
 );
 
 final achievementRepositoryProvider = Provider<AchievementRepository>(

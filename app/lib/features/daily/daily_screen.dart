@@ -8,6 +8,7 @@ import '../../app/theme/app_theme.dart';
 import '../../app/theme/brain_colors.dart';
 import '../../app/widgets/common.dart';
 import '../../domain/models/puzzle_category.dart';
+import '../puzzles/puzzle_intro.dart';
 import '../puzzles/puzzle_view.dart';
 import 'daily_controller.dart';
 import 'feedback_view.dart';
@@ -128,7 +129,13 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
     final controller = ref.read(dailyControllerProvider.notifier);
     switch (s.phase) {
       case DailyPhase.intro:
-        return _Intro(state: s, onStart: controller.startPuzzle);
+        return PuzzleIntroView(
+          category: s.puzzle.category,
+          progress: 'Puzzle ${s.index + 1} of 5',
+          limitText: puzzleLimitText(s.puzzle),
+          banner: s.resumed ? 'Welcome back! Continuing puzzle ${s.index + 1} of 5.' : null,
+          onStart: controller.startPuzzle,
+        );
       case DailyPhase.playing:
         final showTimer = s.answerPhaseStarted && s.puzzle.category != PuzzleCategory.reaction;
         return Stack(
@@ -182,75 +189,6 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
       case DailyPhase.completed:
         return const StateView.loading();
     }
-  }
-}
-
-class _Intro extends StatelessWidget {
-  const _Intro({required this.state, required this.onStart});
-
-  final DailyPlayState state;
-  final VoidCallback onStart;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = state.puzzle;
-    final c = context.colors;
-    final text = Theme.of(context).textTheme;
-    final color = c.category(p.category);
-    final limit = p.category == PuzzleCategory.reaction
-        ? '5 taps · each counts if under 1 second'
-        : 'Time limit ${p.timeLimitMs ~/ 1000} s · full speed bonus under ${p.parMs ~/ 1000} s';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const SizedBox(height: Insets.xl),
-                if (state.resumed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: Insets.lg),
-                    child: Card(
-                      child: ListTile(
-                        leading: Icon(Icons.restore_rounded, color: c.primary),
-                        title: Text(
-                          'Welcome back! Continuing puzzle ${state.index + 1} of 5.',
-                          style: text.bodyLarge,
-                        ),
-                      ),
-                    ),
-                  ),
-                Container(
-                  width: 112,
-                  height: 112,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(categoryIcon(p.category), size: 56, color: color),
-                ),
-                const SizedBox(height: Insets.xl),
-                Text('Puzzle ${state.index + 1} of 5', style: text.bodyMedium),
-                const SizedBox(height: Insets.xs),
-                Text(p.category.label, style: text.headlineMedium, textAlign: TextAlign.center),
-                const SizedBox(height: Insets.md),
-                Text(categoryRule(p.category), style: text.bodyLarge, textAlign: TextAlign.center),
-                const SizedBox(height: Insets.lg),
-                Text(limit, style: text.bodyMedium, textAlign: TextAlign.center),
-              ],
-            ),
-          ),
-        ),
-        PrimaryButton(
-          key: const ValueKey('start'),
-          label: 'Start',
-          onPressed: onStart,
-          icon: Icons.play_arrow_rounded,
-        ),
-        const SizedBox(height: Insets.lg),
-      ],
-    );
   }
 }
 

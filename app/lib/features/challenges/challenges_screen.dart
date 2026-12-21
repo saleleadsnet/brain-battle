@@ -16,10 +16,13 @@ import '../../data/play_repository.dart';
 import '../../domain/challenge_code.dart';
 import '../../domain/challenge_selection.dart';
 import '../../domain/scoring.dart';
+import '../../services/backend/online_models.dart';
+import '../account/account_controller.dart';
 import '../achievements/achievement_notifier.dart';
 import '../practice/practice_screen.dart' show formatLocalDate;
 import '../share/result_card.dart';
 import '../share/share_sheet.dart';
+import 'verified_challenge_screen.dart';
 
 /// Random source for new challenge seeds; tests override it.
 final challengeRandomProvider = Provider<Random>((ref) => Random.secure());
@@ -82,6 +85,7 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
 
   Widget _screen(BuildContext context) {
     final history = ref.watch(challengeHistoryProvider);
+    final online = ref.watch(backendProvider).isConfigured;
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
@@ -107,7 +111,18 @@ class _ChallengesScreenState extends ConsumerState<ChallengesScreen> {
             const SizedBox(height: Insets.xl),
             const _EnterCodeCard(),
             const SizedBox(height: Insets.xl),
-            Text('Your challenges', style: text.titleMedium),
+            if (online)
+              Text(
+                'Verified challenges come from a finished online Daily 5: open its results and tap '
+                '"Challenge a friend".',
+                style: text.bodySmall,
+              ),
+            const VerifiedHistorySection(),
+            if (online) const SizedBox(height: Insets.xl),
+            Text(
+              online ? 'Offline challenges (unverified)' : 'Your challenges',
+              style: text.titleMedium,
+            ),
             const SizedBox(height: Insets.sm),
             switch (history) {
               AsyncData(:final value) when value.isEmpty => Text(
@@ -187,6 +202,13 @@ class _EnterCodeCardState extends ConsumerState<_EnterCodeCard> {
   }
 
   Future<void> _submit() async {
+    final verified = ref.read(backendProvider).isConfigured
+        ? parseVerifiedCode(_controller.text)
+        : null;
+    if (verified != null) {
+      context.go(Routes.verifiedChallenge(verified));
+      return;
+    }
     final SharedChallenge shared;
     try {
       shared = parseChallengeInput(_controller.text);
