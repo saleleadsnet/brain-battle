@@ -109,7 +109,7 @@ Install: `cd app && flutter run --flavor dev` (USB debugging on), or install `ap
 | 12 | Results and streak: next UTC day, play again → streak 2; Brain Score shows provisional until 3 days | ✅ (2 days) |
 | 13 | Airplane mode: everything works offline | ✅ |
 
-Status of every item: **NEEDS MANUAL TESTING**. None has been performed.
+Status on 2026-12-19: **NEEDS MANUAL TESTING** for every item. **Update 2026-12-21:** the owner reported a general pass on a physical phone; the items above were not confirmed one by one (see §11).
 
 ## 7. Daily and Practice content gaps (content readiness)
 | | Now | Launch target (GDD §2) | Gap |
@@ -136,3 +136,13 @@ Status of every item: **NEEDS MANUAL TESTING**. None has been performed.
 
 ## 10. Final recommendation
 **Accept Phase 1 at code level (PASS on all automated gates, no open critical/high issues).** Mark it fully accepted after Faiz completes the §6 phone checklist and decides the §5 items. Content expansion of the Daily pool is scheduled for Phases 3–4 (§7).
+
+## 11. Update 2026-12-21 (Phase 2 final acceptance review)
+- **Owner Physical Device Smoke Test: PASS (owner-reported).** Faiz ran the current app (Phase 1 and Phase 2 features) on a physical Android phone; it runs correctly and no obvious functional problem was found. Claude did not test on a device.
+- **Still not individually confirmed (NOT RUN):** §6 items 3 to 5 (kill, background, phone call), 9 and 10 (largest font, TalkBack), 11 (other phone sizes), 12 (streak over two days), 13 (airplane mode).
+- **Regression:** `main`'s 249 Phase 1 tests, unmodified, pass against the Phase 2 code.
+- **One Phase 1 defect found and FIXED on the Phase 2 branch:** leaving the app in the moment a Daily answer was being saved carried the old time onto the next puzzle (PHASE2_REPORT §19.3, D-59).
+- **The nine puzzle decisions of §5** were checked again in the shipped file: all applied, IDs unchanged.
+- **Daily content gap:** 150 of 600; 450 puzzles to add before final release (§7).
+
+**Phase 1 status: accepted** on automated checks and the owner's smoke test. The unconfirmed checks above stay on the list for the Phase 5 device pass.

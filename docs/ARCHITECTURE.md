@@ -85,7 +85,7 @@ brain-battle/
 | `challenges` | Code (canonical, primary key), role created/received, bank major, seed, claimed score (unverified), shared time, own play id |
 | `achievements` | Stable id (primary key), unlocked time, `synced_at` (null; for Phase 3 sync) |
 
-Upgrade v1 → v2 only creates tables (DECISIONS D-45); v2 → v3 only adds `play_sessions.current_hint_used` (D-56). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
+Upgrade v1 → v2 only creates tables (DECISIONS D-45); v2 → v3 only adds `play_sessions.current_hint_used` (D-56). Challenge codes are stored in their canonical form and re-parsed on load, so a saved code keeps its format version (v1 CRC-4 or v2 GF(32), D-47 to D-50) with no schema change. Elapsed time is saved every 2 s and on pause, but never while an answer is being saved, so it cannot land on the next puzzle (D-59). Repositories: `ProgressRepository` (Daily), `PlayRepository`, `ChallengeRepository`, `AchievementRepository`; domain rules live in `lib/domain/` (practice, hints, challenge codes and selection, achievements, progression) and have no Flutter imports.
 
 ## 5. Backend (Phase 3)
 
@@ -116,6 +116,8 @@ If offline at start, the app plays the local daily; the result is stored locally
 
 ### 5.3 Answer secrecy
 The bundled bank includes answers (needed offline), so bundled puzzles cannot be competitive. The **competitive pool lives only on the server**: public puzzle content in `dailyChallenges/{dateKey}` is returned only via `startAttempt` (not readable before the day starts), answers in `puzzleAnswers/{puzzleId}` are readable only by the Admin SDK. Online daily = server set; offline daily = local set; they differ, and the UI says which one the player has.
+
+**Content status (2026-12-21):** the bundled Daily bank has 150 of the 600 puzzles planned for launch; 450 are still to be added before final release. The server-only competitive pool does not exist yet and must be separate content, because the bundled bank and this repository are public.
 
 ## 6. Threat model (STRIDE-lite)
 

@@ -37,7 +37,7 @@ dart run build_runner build                  # after changing the Drift schema
 | [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md) | Phase 1 implementation, test results, build evidence, handover |
 | [docs/PHASE1_FINAL_REVIEW.md](docs/PHASE1_FINAL_REVIEW.md) | Phase 1 review before merge (fixes, puzzle review) |
 | [docs/PHASE1_FINAL_ACCEPTANCE_REPORT.md](docs/PHASE1_FINAL_ACCEPTANCE_REPORT.md) | Phase 1 acceptance on `main`, content readiness, phone checklist |
-| [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) | Phase 2 features, schema v2, challenge codes, tests, builds, manual test steps |
+| [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) | Phase 2 features, schema, challenge codes, tests, builds, manual test steps; final acceptance in §19 |
 
 ## Layout
 `app/` Flutter app · `content/` puzzle authoring sources · `shared-test-vectors/` scoring, Daily selection and challenge-code vectors shared with the future backend · `.github/workflows/ci.yml` CI. `firebase/` arrives in Phase 3. See ARCHITECTURE.md §3.

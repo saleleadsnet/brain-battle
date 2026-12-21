@@ -134,3 +134,19 @@ Made in Faiz's "Phase 2 Final Review, Required Fixes & Acceptance Preparation" b
 | D-56 | Drift schema v3 adds `play_sessions.current_hint_used`, set with the hint and cleared when the session advances | Leaving after a hint and resuming used to give the speed bonus back |
 | D-57 | The score a friend sends back has its own wording ("I scored N on your Brain Battle challenge BB-…"). A player's own message, recognised by its wording and score, is never stored as the friend's score. One friend score is kept per challenge; a different one asks "Keep / Use" | The creator's own message used to count as the friend's score, and a second friend's score was dropped while the app said it was added |
 | D-58 | Unfinished challenges with different codes stay resumable side by side; only a new play of the same code replaces the old one. Practice still keeps one unfinished session | Starting friend B's challenge used to discard the saved answers of friend A's, although the Leave dialog promises they are kept |
+
+## Phase 2 final acceptance additions (2026-12-21)
+
+| ID | Decision | Why |
+|---|---|---|
+| D-59 | `pause()` in the Daily and Practice/challenge controllers is ignored while an answer is being saved | The timer has already stopped, and saving its value then wrote it onto the next puzzle (PHASE2_REPORT §19.3) |
+| D-60 | CI builds all three APK variants (dev debug, prod debug, prod release), checks package id and name, and fails if the release APK asks for INTERNET | The release build and "fully offline" were only checked by hand. **Phase 3 must change the INTERNET check on purpose**, because Firebase needs the network |
+| D-61 | The owner's phone test is recorded as "Owner Physical Device Smoke Test: PASS (owner-reported)"; unconfirmed phone checks stay NOT RUN | Keeps reported and verified results apart |
+
+**Daily content gap:** 150 of 600; 450 to add before final release. Not generated in Phase 2.
+
+### Open before Phase 3
+| ID | Question | Default if no answer |
+|---|---|---|
+| Q8 | Sign-in: the Phase 3 brief lists registration, login and password reset, but D-11 approved Google sign-in only (no passwords), with a guest account linked later (D-10). Keep D-11, or add email and password? | Keep D-11: less personal data, no password handling. Adding email changes FIREBASE_SCHEMA §1 ("No email … stored") and the privacy text |
+| Q9 | Who creates the Firebase projects (dev and prod) and enables Blaze billing? | Faiz creates them; development starts on the Firebase emulator |

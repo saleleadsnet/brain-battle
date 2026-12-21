@@ -1,6 +1,6 @@
 # Phase 2 Report – Retention and Sharing (offline)
 
-**Date:** 2026-12-19 · **Branch:** `claude/phase-2-retention-sharing` (from `main` `6291130`) · **PR:** #3 against `main`, **not merged** (awaiting Faiz's approval; final review in §18) · **Device testing:** not performed (no Android phone/emulator here)
+**Date:** 2026-12-19 · **Branch:** `claude/phase-2-retention-sharing` (from `main` `6291130`) · **PR:** #3 against `main`, **not merged** (awaiting Faiz's approval; **latest status: final acceptance in §19**) · **Device testing:** Owner Physical Device Smoke Test PASS (owner-reported, 2026-12-21); detailed phone checks still open (§19.6)
 
 Phase 2 stays offline-first: no Firebase, AdMob, analytics, leaderboards, cloud sync, IAP, subscriptions or server scoring were added.
 
@@ -26,6 +26,8 @@ Home gains a profile icon and a "More ways to play" card (Practice, Challenge a 
 - Decisions recorded as D-32 to D-46 in `docs/DECISIONS.md`; ARCHITECTURE §4.1 (schema) and GDD §7/§8 notes updated.
 
 ## 4. Database schema and migration
+*First delivery. The current schema is v3 (D-56): one added column, `play_sessions.current_hint_used`; see §19.4.*
+
 Drift `schemaVersion` 1 → **2**. Added tables `play_sessions`, `play_results`, `challenges`, `achievements` (ARCHITECTURE §4.1). The upgrade only creates tables; Phase 1 tables are untouched (D-45). Exported schema `app/drift_schemas/drift_schema_v2.json`; generated test helpers in `app/test/generated_migrations/`. `test/data/migration_test.dart` (a) validates v1 → v2 against the exported schema with `SchemaVerifier`, and (b) seeds a v1 database with 3 completed Dailies and one unfinished Daily, upgrades, and checks every score, result and the resume point survive and that achievements unlock from that history.
 
 ## 5. Practice bank size and validation
@@ -83,7 +85,7 @@ Checked with `aapt2 dump badging`. CI (`.github/workflows/ci.yml`) now also chec
 Bugs found by the new tests and fixed before the PR: Profile freeze title overflowed on narrow screens/large text; copying a challenge with no clipboard access threw instead of explaining; a Practice item too close to a Daily one.
 
 Known limitations:
-1. Not tested on a real Android phone (share sheet, gallery save, TalkBack, lifecycle) – see §13.
+1. Owner smoke test on a real phone passed (2026-12-21, owner-reported); share sheet, gallery save, TalkBack and lifecycle are not individually confirmed – see §19.6.
 2. Offline challenge scores are self-reported and can be edited by anyone; shown as "Unverified". Verified challenges are Phase 3.
 3. ~~A 4-bit checksum misses about 3% of single-character typos.~~ Fixed in the final review: new codes (format v2) detect every single-character substitution (§18.4). Old v1 codes keep the CRC-4 behaviour.
 4. Achievements unlocked before this update are dated at first launch of Phase 2, not at the original play.
@@ -233,3 +235,111 @@ Daily has 30 puzzles per category (150); the launch target is 120 per category (
 ### 18.10 Known issues needing Faiz's decision
 1. Practice near-repeats and difficulty review (18.3).
 2. Merge PR #3 after phone testing, or before. Phase 3 has not been started.
+
+## 19. Final Acceptance Review (2026-12-21)
+*For Faiz's brief "Phase 2 Final Acceptance Review + Phase 3 Development", Part 1. Statuses: PASS, FIXED, NOT RUN, NEEDS OWNER DECISION, BLOCKED. This section replaces older statuses above where they differ.*
+
+### 19.1 Owner's phone test
+**Owner Physical Device Smoke Test: PASS (owner-reported, 2026-12-21).** Faiz ran the app on a physical Android phone: it runs correctly and no obvious functional problem was found. The test build handed over was the dev debug APK of commit `dfc4154`. Claude has not tested on a physical device. The fixes in §19.3 are newer than that build.
+
+### 19.2 Checklist
+| Area | Status | Evidence |
+|---|---|---|
+| Practice mode and its separate 300-puzzle pool | PASS | `practice_and_challenge_test`, `every_puzzle_test`, bank validator |
+| Practice hints, retry, resume | PASS | `phase2_flow_test`, `phase2_repositories_test` (hint survives leaving; a retry never costs points) |
+| Daily and Practice isolation | PASS | Loader and validator reject shared ids or content; "Practice never changes Daily scores, streak or Brain Score" |
+| XP and the 100/day Practice cap | PASS | "stats, play counts and the 100 XP daily cap"; challenges earn no XP |
+| Achievements and profile | PASS | `achievements_test`; unlocked once; Practice never unlocks Daily achievements |
+| Streak freezes (1 per 7 days, max 2) | PASS | `progression_test` |
+| Result image sharing and saving | PASS (automated) | `result_card_test` renders real PNGs; share success, cancel, failure and save tested with a fake platform. Real share sheet and gallery: §19.6 |
+| Offline challenge codes | PASS | §19.5 |
+| Friend score always "Unverified" | FIXED | §19.3 (R7); the challenge screen, history list and score dialog all say it, checked by a widget test |
+| Migration to the current schema, Phase 1 progress kept | PASS | v1 → v3 and v2 → v3 against exported schemas; seeded Phase 1 database keeps every result and an unfinished Daily |
+| Offline use and persistence | PASS (automated) | No INTERNET permission in the release APK; kill and resume tests |
+| No Phase 3/4 features | PASS | No Firebase, AdMob, leaderboard or purchase package or code in `app/` |
+| Timer after leaving during an answer save | FIXED | §19.3 |
+| The 14 flagged puzzles | PASS (fixed earlier) | §19.5 |
+| Integration tests on Android | NOT RUN | No phone or emulator here; run on Linux desktop instead |
+| Individual phone checks | NOT RUN | §19.6 |
+| Practice near-repeats (§18.3) | NEEDS OWNER DECISION | Not blocking |
+| Merge of PR #3 | NEEDS OWNER DECISION | Phase 3 starts only after it |
+
+No critical or high-priority issue is open. Nothing is BLOCKED in Phase 2.
+
+### 19.3 Defect found and fixed in this review
+| # | Severity | Defect | Fix | Status |
+|---|---|---|---|---|
+| R6 | Medium | If the app went to the background (or the Leave dialog opened) in the moment an answer was being saved, the old puzzle's time was written onto the next puzzle. After closing and reopening the app, that puzzle had less time left, and a Memory puzzle skipped showing its symbols. Daily, Practice and challenges were affected; the Daily part dates from Phase 1 | `pause()` does nothing while an answer is being saved; the timer has already stopped (D-59) | FIXED (`f2815e6`; the new widget test failed with 3050 ms carried over before the fix, passes after) |
+| R7 | Low | The challenge history list showed a friend's score ("You won · 812 vs 640") without the word "unverified" | The list and the "Use the new score?" dialog now say it | FIXED (`00ecc98`; the widget test failed before the fix) |
+
+The nine defects of the 2026-12-21 review (commit `aa5f33a`, D-55 to D-58) were re-read and their tests pass: hint kept on resume, retry score, own message, second friend's score, parallel unfinished challenges, code shown once on the card, double taps, achievement banners, system Back.
+
+### 19.4 Schema
+Drift `schemaVersion` is **3**. v1 → v2 creates four tables (D-45); v2 → v3 adds `play_sessions.current_hint_used` (D-56). No Phase 1 table is altered. This review changed no schema.
+
+### 19.5 Previously flagged issues, rechecked
+**Challenge codes (all PASS, no change needed):** format v2 catches every single-character typo (exhaustive test); codes are still `BB-XXXX-XXXX`; v1 codes are still accepted, select the same puzzles, and saved ones still load; the version is explicit in the first 4 bits; vectors for both formats regenerate with no diff from the Python reference; the independent TypeScript verifier matches 59 checks. Two or more wrong characters are not guaranteed to be caught.
+
+**Puzzles (all fixed in `ff92f51`, checked again in the shipped file):**
+| Puzzle | Now |
+|---|---|
+| log-000019 | "If the light is green, cars are allowed to go. Cars are not allowed to go. What follows?" |
+| log-000017 | Starts with "A, B and C are children of the same parents." |
+| num-000013, num-000027 | Difficulty 1 |
+| num-000005 / num-000011 | Difficulty 2 / 1 |
+| mem-000014, 017, 022, 029 | Ask the 3rd, 4th, 3rd, 4th symbol |
+| odd-000004 / odd-000010 | Circle among arrows / heart among hexagons |
+| odd-000016 / odd-000020 | 3 among 2 pluses / 2 among 3 hearts |
+
+IDs are unchanged. The validator passes for both banks.
+
+### 19.6 Phone checks the owner has not confirmed one by one
+The owner reported a general pass. These specific checks have no individual confirmation, so they are **NOT RUN**: updating over an older install and keeping progress; share sheet with WhatsApp and cancelling; "Save image" in the gallery; a challenge between two phones; system Back on Practice and Challenge; hint, leave, return; achievement banner closing by itself; phone call or app switch during a puzzle; TalkBack and largest font; airplane mode; streak across two UTC days. Steps are in §13 and §18.8.
+
+### 19.7 Test results (actually run, 2026-12-21)
+Flutter 3.50.3, on the code of commit `00ecc98`. Later commits change only documents.
+
+| Command (from `app/`) | Result |
+|---|---|
+| `flutter analyze --fatal-infos` | No issues found |
+| `flutter test --coverage` | **654 passed, 0 failed** (653 before this review, plus 1 new) |
+| Phase 1 regression: `main`'s original `app/test` folder against this code | **249 passed, 0 failed** |
+| `dart run tool/validate_bank.dart` | OK: Daily 150, Practice 300, no shared ids or content |
+| `dart run tool/generate_bank.dart`, `git status` | No diff |
+| `python3 -I shared-test-vectors/generate_vectors.py`, `git status` | No diff |
+| `node --experimental-strip-types shared-test-vectors/ts/verify_challenge_codes.ts` | 59 checks match |
+| `flutter test integration_test/app_test.dart -d linux` (xvfb, temporary Linux copy) | 3 passed. **Android: NOT RUN** |
+
+| Area | Tests passed |
+|---|---|
+| Every puzzle through the UI (150 Daily + 300 Practice) | 450 |
+| Challenge codes: compatibility and typo detection | 27 |
+| Practice selection, isolation, challenge selection | 19 |
+| Repositories: Practice/Daily isolation, XP cap, persistence | 16 |
+| Phase 1 progress repository | 5 |
+| Database migration | 4 |
+| Achievements / streak, freezes, XP, levels | 9 / 17 |
+| Phase 2 screens (hint, retry, resume, share, challenges) | 18 |
+| Result image rendering | 3 |
+| Puzzle validator | 23 |
+
+Line coverage without generated code: `lib/domain` 91.8%, `lib/data` 83.1%, `lib/features` 90.3%, `lib/app` 95.9%, `lib/services` 27.3% (platform sharing code, which needs a phone).
+
+**APK builds:** built on GitHub CI from commit `00ecc98` ([run 50896341401](https://github.com/saleleadsnet/brain-battle/actions/runs/50896341401), all 4 jobs passed). They could not be built in the review container, where the Android SDK download is blocked. Values are from `aapt2 dump badging`; all have minSdk 24 and targetSdk 36.
+
+| APK | Command | Package | Size | INTERNET permission |
+|---|---|---|---|---|
+| dev debug | `flutter build apk --debug --flavor dev` | `com.inodes.brainbattle.dev`, "Brain Battle Dev" | 179.1 MB | Yes (Flutter debug tools) |
+| prod debug | `flutter build apk --debug --flavor prod` | `com.inodes.brainbattle`, "Brain Battle" | 179.1 MB | Yes (Flutter debug tools) |
+| prod release | `flutter build apk --release --flavor prod` | `com.inodes.brainbattle`, "Brain Battle" | 60.7 MB | **No** |
+
+CI signs each build with a new debug key, so a newer test APK does not install over an older one: the old "Brain Battle Dev" must be removed first, which deletes its data. Checking an update over an older install therefore needs two builds from the same computer.
+
+### 19.8 Daily content gap
+150 Daily puzzles available, 600 needed at launch: **450 to add before final release** (90 per category). None were generated in this task. Plan: §18.9.
+
+### 19.9 Decisions needed before Phase 3
+1. Approve Phase 2 and merge PR #3.
+2. **Sign-in method.** The Phase 3 brief asks for registration, login and password reset. The approved design (D-11) is Google sign-in only, with no passwords, and an anonymous guest account that is linked later. See DECISIONS Q8.
+3. Firebase projects do not exist yet. Cloud Functions need the Blaze plan with a payment card (COST_AND_RELEASE_PLAN §1 and §2). Emulator work can start without them.
+4. Not blocking: Practice near-repeats and difficulty labels (§18.3).
