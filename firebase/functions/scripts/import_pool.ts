@@ -2,6 +2,9 @@
 //
 //   npm run import-pool -- --project <id> --file private/pool.json [--write]
 //
+// A project without "dev" in its id counts as production and also needs
+// --production <id>. See import_rules.ts for what is refused.
+//
 // Without --write it only checks the file. Uses the operator's own Google
 // login (`gcloud auth application-default login`) or the emulator when
 // FIRESTORE_EMULATOR_HOST is set; no key file is needed. Keep real pools in
@@ -14,12 +17,14 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { checkPool, writePool } from '../src/pool.ts';
 import type { Pool } from '../src/pool.ts';
 import { publishDailyChallenges } from '../src/publish.ts';
+import { couldBeCommitted, targetProblems } from './import_rules.ts';
 
 const { values } = parseArgs({
   options: {
     project: { type: 'string' },
     file: { type: 'string' },
     write: { type: 'boolean', default: false },
+    production: { type: 'string' },
   },
 });
 if (!values.project || !values.file) {
@@ -32,11 +37,17 @@ const banks = ['bank_v1.json', 'practice_v1.json'].map((f) =>
   readJson(new URL(`../../../app/assets/puzzles/${f}`, import.meta.url)),
 );
 const issues = checkPool(pool, banks);
-const isTestPool = pool.bankVersion.startsWith('test') || pool.puzzles.some((p) => p.id.startsWith('tst'));
-const emulator = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
-if (isTestPool && !emulator && !/(^|-)dev(-|$)/.test(values.project)) {
-  issues.push('the test pool is public: it may only go to an emulator or a project with "dev" in its id');
-}
+issues.push(
+  ...targetProblems({
+    pool,
+    testPool: readJson(new URL('../testdata/competitive_pool.test.json', import.meta.url)),
+    project: values.project,
+    emulator: Boolean(process.env.FIRESTORE_EMULATOR_HOST),
+    couldBeCommitted: couldBeCommitted(values.file),
+    write: values.write,
+    confirmed: values.production,
+  }),
+);
 if (issues.length > 0) {
   console.error(`FAIL ${issues.length} issue(s):\n  ${issues.join('\n  ')}`);
   process.exit(1);
@@ -47,5 +58,5 @@ if (values.write) {
   const db = getFirestore();
   await writePool(db, pool);
   const days = await publishDailyChallenges({ db, auth: getAuth(), now: () => new Date() });
-  console.log(`Imported. Published: ${days.join(', ') || 'nothing new'}`);
+  console.log(`Imported into ${values.project}. Published: ${days.join(', ') || 'nothing new'}`);
 }

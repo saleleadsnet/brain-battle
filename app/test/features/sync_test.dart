@@ -234,6 +234,49 @@ void main() {
   );
 
   test(
+    'phone clock ahead of the server: only the days the server kept count as synced',
+    () => at(() async {
+      final a = await phone();
+      server.serverToday = '2028-05-20';
+      await a.addDay('2028-06-01', 700);
+      await a.addDay('2028-05-01', 500);
+      await a.account.signInWithGoogle();
+      expect(await a.sync(), isTrue);
+      expect((await a.repo.unsyncedDays()).single.dateKey, '2028-06-01');
+      server.serverToday = null;
+      expect(await a.sync(), isTrue);
+      expect(await a.repo.unsyncedDays(), isEmpty);
+      expect(server.progress['google1']!.keys, containsAll(['2028-05-01', '2028-06-01']));
+    }),
+  );
+
+  test(
+    'account deleted on another phone: days restored here go to the next account',
+    () => at(() async {
+      final a = await phone();
+      server.progress['google1'] = {
+        '2028-04-01': {
+          'dateKey': '2028-04-01',
+          'score': 800,
+          'correct': 5,
+          'verified': true,
+          'completedAt': 0,
+        },
+      };
+      await a.account.signInWithGoogle();
+      await a.sync();
+      server.deleted.add('google1');
+      expect(await a.sync(), isFalse);
+      expect(a.container.read(accountProvider).value!.user, isNull);
+      server.existingGoogleUid = 'new';
+      await a.account.signInWithGoogle();
+      expect(await a.sync(), isTrue);
+      expect(await a.scores(), {'2028-04-01': 800});
+      expect(server.progress['new']!.keys, ['2028-04-01']);
+    }),
+  );
+
+  test(
     'another account on the same phone gets this phone\'s days, not the old account\'s',
     () => at(() async {
       final a = await phone();

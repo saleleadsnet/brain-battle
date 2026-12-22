@@ -361,9 +361,12 @@ class ProgressRepository {
     required List<ProgressDay> merged,
     required DateTime nowUtc,
   }) => _db.transaction(() async {
-    await (_db.update(
-      _db.dailySessions,
-    )..where((s) => s.dateKey.isIn(sent))).write(DailySessionsCompanion(syncedAt: Value(nowUtc)));
+    // The server leaves out days that have not begun yet by its clock.
+    final stored = {for (final d in merged) d.dateKey};
+    final arrived = sent.where(stored.contains).toList();
+    await (_db.update(_db.dailySessions)..where((s) => s.dateKey.isIn(arrived))).write(
+      DailySessionsCompanion(syncedAt: Value(nowUtc)),
+    );
     final played = {for (final r in await _completedRows()) r.dateKey: r};
     for (final d in merged) {
       final mine = played[d.dateKey];

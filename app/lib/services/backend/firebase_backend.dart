@@ -6,6 +6,7 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_sign_in/google_sign_in.dart';
 
 import 'backend.dart';
@@ -195,6 +196,9 @@ class FirebaseBackend implements Backend {
       throw BackendException(reasonForCode(e.code));
     } on FirebaseException catch (e) {
       debugPrint('Firebase failed: ${e.plugin}/${e.code}');
+      throw BackendException(reasonForCode(e.code));
+    } on PlatformException catch (e) {
+      debugPrint('Plugin failed: ${e.code}');
       throw BackendException(reasonForCode(e.code));
     }
   }

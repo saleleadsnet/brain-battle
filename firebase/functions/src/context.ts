@@ -113,6 +113,8 @@ const LIMITS = {
   updateProfile: { max: 10, windowMs: 24 * HOUR },
   getMyRank: { max: 120, windowMs: HOUR },
   syncProgress: { max: 60, windowMs: HOUR },
+  // Play requests that did nothing new: repeats and refusals (see `play`).
+  repeat: { max: 120, windowMs: HOUR },
 } as const;
 
 /** Counts one call in a fixed window (fixed UTC windows) and rejects it over the limit. */

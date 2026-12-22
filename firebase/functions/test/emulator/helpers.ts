@@ -5,6 +5,7 @@ import { deleteApp, initializeApp } from 'firebase-admin/app';
 import type { Auth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { markPuzzleStart, startAttempt, submitAnswer, submitAttempt } from '../../src/attempts.ts';
+import './indexes.ts';
 import type { Caller, Ctx } from '../../src/context.ts';
 import { displayMs } from '../../src/domain/puzzle.ts';
 import { writePool } from '../../src/pool.ts';

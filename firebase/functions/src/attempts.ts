@@ -53,6 +53,28 @@ export interface Attempt {
 export const dailyAttemptId = (uid: string, dateKey: string): string => `${uid}_${dateKey}`;
 export const friendAttemptId = (uid: string, code: string): string => `${uid}_f_${code}`;
 
+/**
+ * Runs one play request. The useful ones are bounded by the game itself
+ * (eleven per attempt), so they pay for no counter. Repeats and refusals are
+ * not bounded by anything and count against a limit.
+ */
+async function play<T>(ctx: Ctx, caller: Caller, run: (repeated: () => void) => Promise<T>): Promise<T> {
+  let repeats = false;
+  let result: T;
+  try {
+    result = await run(() => {
+      repeats = true;
+    });
+  } catch (e) {
+    // A deleted player gets no new counter document.
+    const reason = (e as { details?: { reason?: string } }).details?.reason;
+    if (reason !== 'no-profile' && reason !== 'account-deleting') await rateLimit(ctx, caller.uid, 'repeat');
+    throw e;
+  }
+  if (repeats) await rateLimit(ctx, caller.uid, 'repeat');
+  return result;
+}
+
 const attemptRef = (ctx: Ctx, id: string): DocumentReference => ctx.db.collection('challengeAttempts').doc(id);
 
 function view(ctx: Ctx, attemptId: string, a: Attempt) {
@@ -181,7 +203,10 @@ function ownAttempt(raw: FirebaseFirestore.DocumentData | undefined, caller: Cal
  * Puzzles open strictly in order, so nobody can read ahead before a clock
  * runs. Asking again returns the same start time.
  */
-export async function markPuzzleStart(ctx: Ctx, caller: Caller, data: unknown) {
+export const markPuzzleStart = (ctx: Ctx, caller: Caller, data: unknown) =>
+  play(ctx, caller, (repeated) => markPuzzleStartOnce(ctx, caller, data, repeated));
+
+async function markPuzzleStartOnce(ctx: Ctx, caller: Caller, data: unknown, repeated: () => void) {
   const p = payload(data, ['attemptId', 'index']);
   const ref = attemptRef(ctx, stringField(p, 'attemptId', ATTEMPT_ID));
   const { attempt, elapsedMs, index } = await ctx.db.runTransaction(async (tx) => {
@@ -192,7 +217,10 @@ export async function markPuzzleStart(ctx: Ctx, caller: Caller, data: unknown) {
     if (a.status !== 'started' || i !== a.answers.length) throw fail('failed-precondition', 'wrong-index');
     if (now >= a.closesAt.toDate()) throw fail('failed-precondition', 'attempt-closed');
     const started = a.puzzleStarts[i];
-    if (started) return { attempt: a, index: i, elapsedMs: now.getTime() - started.toMillis() };
+    if (started) {
+      repeated();
+      return { attempt: a, index: i, elapsedMs: now.getTime() - started.toMillis() };
+    }
     tx.update(ref, { puzzleStarts: [...a.puzzleStarts, Timestamp.fromDate(now)] });
     return { attempt: a, index: i, elapsedMs: 0 };
   });
@@ -208,7 +236,10 @@ export async function markPuzzleStart(ctx: Ctx, caller: Caller, data: unknown) {
  * again (a retry after a lost reply, or a second try) returns the stored
  * outcome. The reply never contains the correct answer.
  */
-export async function submitAnswer(ctx: Ctx, caller: Caller, data: unknown) {
+export const submitAnswer = (ctx: Ctx, caller: Caller, data: unknown) =>
+  play(ctx, caller, (repeated) => submitAnswerOnce(ctx, caller, data, repeated));
+
+async function submitAnswerOnce(ctx: Ctx, caller: Caller, data: unknown, repeated: () => void) {
   const receivedAt = ctx.now();
   const p = payload(data, ['attemptId', 'index', 'answer', 'clientMs']);
   const ref = attemptRef(ctx, stringField(p, 'attemptId', ATTEMPT_ID));
@@ -219,7 +250,10 @@ export async function submitAnswer(ctx: Ctx, caller: Caller, data: unknown) {
   const peek = ownAttempt((await ref.get()).data(), caller);
   const index = readIndex(p, peek.puzzleIds.length);
   const stored = peek.answers[index];
-  if (stored) return { index, outcome: stored.outcome };
+  if (stored) {
+    repeated();
+    return { index, outcome: stored.outcome };
+  }
 
   const puzzleId = peek.puzzleIds[index]!;
   const [day, key] = await Promise.all([
@@ -269,7 +303,10 @@ export async function submitAnswer(ctx: Ctx, caller: Caller, data: unknown) {
  * client sends no score, answers or times here. A repeat with the same key
  * returns the stored result; another key is refused.
  */
-export async function submitAttempt(ctx: Ctx, caller: Caller, data: unknown) {
+export const submitAttempt = (ctx: Ctx, caller: Caller, data: unknown) =>
+  play(ctx, caller, (repeated) => submitAttemptOnce(ctx, caller, data, repeated));
+
+async function submitAttemptOnce(ctx: Ctx, caller: Caller, data: unknown, repeated: () => void) {
   const p = payload(data, ['attemptId', 'idempotencyKey']);
   const id = stringField(p, 'attemptId', ATTEMPT_ID);
   const key = stringField(p, 'idempotencyKey', /^[A-Za-z0-9_-]{16,64}$/);
@@ -279,6 +316,7 @@ export async function submitAttempt(ctx: Ctx, caller: Caller, data: unknown) {
     const a = ownAttempt((await tx.get(ref)).data(), caller);
     if (a.status === 'final') {
       if (a.idempotencyKey !== key) throw fail('already-exists', 'already-submitted');
+      repeated();
       return a;
     }
     if (a.answers.length < a.puzzleIds.length) throw fail('failed-precondition', 'incomplete');

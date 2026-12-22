@@ -35,19 +35,22 @@ export async function writePool(db: Firestore, pool: Pool): Promise<void> {
   const refs = pool.puzzles.map((p) => db.collection('competitivePuzzles').doc(p.id));
   const existing = await db.getAll(...refs);
   const writer = db.bulkWriter();
-  pool.puzzles.forEach((p, i) => {
+  const writes = pool.puzzles.flatMap((p, i) => {
     const old = existing[i]!;
-    void writer.set(refs[i]!, {
-      ...toPublic(p),
-      bankVersion: pool.bankVersion,
-      lastUsed: old.exists ? old.get('lastUsed') : '',
-    });
-    void writer.set(db.collection('puzzleAnswers').doc(p.id), {
-      accepted: p.accepted,
-      explanation: p.explanation,
-      rev: p.rev,
-      scoringVersion: SCORING_VERSION,
-    });
+    return [
+      writer.set(refs[i]!, {
+        ...toPublic(p),
+        bankVersion: pool.bankVersion,
+        lastUsed: old.exists ? old.get('lastUsed') : '',
+      }),
+      writer.set(db.collection('puzzleAnswers').doc(p.id), {
+        accepted: p.accepted,
+        explanation: p.explanation,
+        rev: p.rev,
+        scoringVersion: SCORING_VERSION,
+      }),
+    ];
   });
-  await writer.close();
+  // Every write is awaited, so that a failed one stops the import.
+  await Promise.all([...writes, writer.close()]);
 }

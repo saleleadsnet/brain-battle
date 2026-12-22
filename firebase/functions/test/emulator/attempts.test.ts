@@ -260,3 +260,18 @@ test('starting attempts is rate limited', async () => {
   w.advance(3_600_000);
   await startAttempt(w, ann, { dateKey: DAY });
 });
+
+test('repeats and refusals of play requests are rate limited, a normal game is not counted', async () => {
+  w.set('2027-03-10T12:00:00Z');
+  const game = await playDaily(w, ann);
+  assert.equal((await db.doc('rateLimits/ann').get()).get('repeat'), undefined);
+  const { attemptId } = game;
+  for (let i = 0; i < 120; i++) {
+    if (i % 2) await submitAnswer(w, ann, { attemptId, index: 0, answer: null, clientMs: 1 });
+    else await rejects(markPuzzleStart(w, ann, { attemptId, index: 9 }), 'bad-request');
+  }
+  await rejects(submitAnswer(w, ann, { attemptId, index: 0, answer: null, clientMs: 1 }), 'rate-limited');
+  await rejects(submitAttempt(w, ann, { attemptId, idempotencyKey: KEY }), 'rate-limited');
+  w.advance(3_600_000);
+  assert.equal((await submitAttempt(w, ann, { attemptId, idempotencyKey: KEY })).score, game.score);
+});

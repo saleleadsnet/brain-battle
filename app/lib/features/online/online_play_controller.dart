@@ -118,7 +118,7 @@ class OnlinePlayController extends AsyncNotifier<OnlinePlayState> {
   final String? code;
 
   static const _tick = Duration(milliseconds: 200);
-  static const connectTimeout = Duration(seconds: 8);
+  static const connectTimeout = Duration(seconds: 15);
   static const _retryDelays = [Duration(seconds: 1), Duration(seconds: 2), Duration(seconds: 4)];
 
   Timer? _ticker;

@@ -200,9 +200,17 @@ describe('progress sync', () => {
     await syncProgress(w, me, { days: [day(DAY, 1000)] });
     assert.equal((await db.collectionGroup('entries').get()).size, 0);
   });
+  test('a phone with a clock ahead syncs its other days; the future day is left out', async () => {
+    const merged = await syncProgress(w, me, {
+      days: [day(DAY, 500), day('2027-03-20', 900)],
+      achievements: { first_daily: 4_000_000_000_000 },
+    });
+    assert.deepEqual(merged.days.map((d) => d.dateKey), [DAY]);
+    assert.ok(merged.days[0]!.completedAt <= w.time && merged.achievements.first_daily! <= w.time);
+  });
   test('guests cannot sync and bad data is refused', async () => {
     await rejects(syncProgress(w, ann, { days: [day(DAY, 1)] }), 'guest-account');
-    for (const bad of [day('2027-03-20', 1), day(DAY, 1001), day(DAY, -1), day(DAY, 1.5), day('x', 1), null, day(DAY, 1, { correct: 6 })]) {
+    for (const bad of [day(DAY, 1001), day(DAY, -1), day(DAY, 1.5), day('x', 1), null, day(DAY, 1, { correct: 6 })]) {
       await rejects(syncProgress(w, me, { days: [bad] }), 'bad-request');
     }
     await rejects(syncProgress(w, me, { days: Array.from({ length: 401 }, () => day(DAY, 1)) }), 'bad-request');
@@ -232,6 +240,22 @@ describe('account deletion', () => {
     assert.equal((await db.doc(`friendChallenges/${code}`).get()).exists, false);
     assert.equal((await db.collectionGroup('entries').get()).size, 2, 'bob keeps both entries');
     assert.ok((await db.doc('users/bob').get()).exists);
+  });
+  test('a delete that fails is reported, and the retry removes the leaderboard rows', async () => {
+    await playDaily(w, ann);
+    const real = w.db.bulkWriter;
+    w.db.bulkWriter = () => {
+      const writer = real.call(w.db);
+      writer.delete = () => Promise.reject(new Error('unavailable'));
+      return writer;
+    };
+    try {
+      await assert.rejects(deleteAccount(w, ann, { confirm: true }), /unavailable/);
+    } finally {
+      w.db.bulkWriter = real;
+    }
+    await deleteAccount(w, ann, { confirm: true });
+    assert.equal((await db.collectionGroup('entries').get()).size, 0);
   });
   test('an old token cannot bring the account back; repeating is safe', async () => {
     await playDaily(w, ann);

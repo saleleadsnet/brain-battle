@@ -29,7 +29,7 @@ class SyncState {
 /// 2. for a Google account, merge finished days and achievements. A finished
 ///    day never changes, so there is no newer copy to overwrite.
 class SyncController extends Notifier<SyncState> {
-  static const _kUid = 'sync.uid';
+  static const _kUid = AccountController.syncedUidKey;
   static const _kAt = 'sync.at';
   static const _batch = 400;
 

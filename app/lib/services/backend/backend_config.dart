@@ -3,6 +3,9 @@
 /// config/example.json). They identify the project and are not secrets:
 /// access is controlled by the security rules, App Check and the functions.
 ///
+/// The Android build refuses settings of the wrong environment
+/// (android/app/build.gradle.kts).
+///
 /// A build without them has no backend at all and works fully offline.
 class BackendConfig {
   const BackendConfig({
@@ -10,7 +13,7 @@ class BackendConfig {
     required this.apiKey,
     required this.appId,
     required this.senderId,
-    this.googleServerClientId = '',
+    required this.googleServerClientId,
     this.emulatorHost = '',
   });
 
@@ -33,5 +36,9 @@ class BackendConfig {
   final String emulatorHost;
 
   bool get isComplete =>
-      projectId.isNotEmpty && apiKey.isNotEmpty && appId.isNotEmpty && senderId.isNotEmpty;
+      projectId.isNotEmpty &&
+      apiKey.isNotEmpty &&
+      appId.isNotEmpty &&
+      senderId.isNotEmpty &&
+      googleServerClientId.isNotEmpty;
 }

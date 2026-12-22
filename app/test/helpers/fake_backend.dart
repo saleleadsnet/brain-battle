@@ -53,6 +53,9 @@ class FakeBackend implements Backend {
   final Map<String, String> names = {};
   final Set<String> deleted = {};
 
+  /// The server's date if it differs from the phone's: later days stay out.
+  String? serverToday;
+
   /// Other players on every board, best first.
   List<LeaderboardEntry> others = [];
 
@@ -303,6 +306,7 @@ class FakeBackend implements Backend {
     for (final raw in d['days']! as List) {
       final day = Map<String, Object?>.from(raw as Map);
       final key = day['dateKey']! as String;
+      if (serverToday != null && key.compareTo(serverToday!) > 0) continue;
       day['verified'] = attempts['${user!.uid}_$key']?['final'] == true;
       final have = days[key];
       if (have == null || (day['verified'] == true && have['verified'] != true)) days[key] = day;

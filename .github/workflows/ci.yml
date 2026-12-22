@@ -20,6 +20,8 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the private-content check reads the history
 
       # Official SDK archive from Google's release bucket (no third-party action).
       - name: Install Flutter ${{ env.FLUTTER_VERSION }}
@@ -40,6 +42,10 @@ jobs:
 
       - name: Validate Daily and Practice banks
         run: dart run tool/validate_bank.dart
+
+      - name: No real competitive puzzles in the repository
+        working-directory: .
+        run: python3 -I tools/check_no_private_content.py
 
       - name: Shared test vectors are up to date (independent Python reference)
         working-directory: .
@@ -165,6 +171,35 @@ jobs:
               echo 'The release APK must not allow plain HTTP' && exit 1
             fi
           fi
+      # The guard in app/android/app/build.gradle.kts, with invented settings.
+      - name: Settings of the wrong environment are refused
+        if: matrix.flavor == 'prod'
+        run: |
+          refused() {
+            if flutter build apk "--$1" --flavor "$2" --dart-define-from-file="$3" > out.txt 2>&1; then
+              echo "Built $2 $1 with $3" && exit 1
+            fi
+            grep "Firebase settings refused for .*: $4" out.txt || { tail -40 out.txt; exit 1; }
+          }
+          settings() {
+            printf '{"FIREBASE_PROJECT_ID":"%s","FIREBASE_API_KEY":"x","FIREBASE_APP_ID":"x","FIREBASE_SENDER_ID":"1","GOOGLE_SERVER_CLIENT_ID":"x","FIREBASE_EMULATOR_HOST":"%s"}' "$1" "$2"
+          }
+          settings ci-dev-x '' > dev.json
+          settings ci-x '' > prod.json
+          settings ci-x 10.0.2.2 > emulator.json
+          if [ "${{ matrix.mode }}" = release ]; then
+            refused release prod dev.json "the prod flavor can't use a dev project"
+            refused release prod emulator.json 'FIREBASE_EMULATOR_HOST is only for dev debug builds'
+          else
+            refused debug prod prod.json 'the production project only accepts release builds'
+            refused debug dev prod.json 'the dev flavor needs a project with "dev" in its id'
+          fi
+      # Online puzzles live on the server only; the app holds the public banks.
+      - name: No competitive puzzles in the APK
+        run: |
+          mkdir apk && unzip -q "$APK" -d apk
+          ls apk/assets/flutter_assets/assets/puzzles
+          if grep -rlE '"pool": ?"competitive"|tst(mem|num|odd|log|rea)-[0-9]{6}' apk; then exit 1; fi
       - name: Keep the APK for phone tests
         if: matrix.flavor == 'dev'
         uses: actions/upload-artifact@v4

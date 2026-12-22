@@ -1,3 +1,4 @@
+import type { DocumentReference } from 'firebase-admin/firestore';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import type { Caller, Ctx } from './context.ts';
 import { activeProfile, ensureProfile, fail, isAvatar, payload, rateLimit, userRef } from './context.ts';
@@ -71,23 +72,26 @@ export async function syncProgress(ctx: Ctx, caller: Caller, data: unknown) {
   const claimed: string[] = [];
   for (const d of days as Record<string, unknown>[]) {
     const date = parseDateKey(d?.dateKey);
-    // One day of slack: the phone may finish a day right at midnight.
-    if (!date || date.getTime() > now + DAY_MS) throw fail('invalid-argument', 'bad-request', 'bad day');
-    if (!isInt(d.score, 0, 1000) || !isInt(d.correct, 0, 5) || !isInt(d.completedAt, 0, now + DAY_MS)) {
+    if (!date) throw fail('invalid-argument', 'bad-request', 'bad day');
+    if (!isInt(d.score, 0, 1000) || !isInt(d.correct, 0, 5) || !isInt(d.completedAt, 0, Number.MAX_SAFE_INTEGER)) {
       throw fail('invalid-argument', 'bad-request', 'bad day values');
     }
+    // A phone whose clock is ahead must not lose the sync of its other days.
+    // The day is left out of the reply, so the phone sends it again later.
+    // One day of slack: the phone may finish a day right at midnight.
+    if (date.getTime() > now + DAY_MS) continue;
     const key = d.dateKey as string;
     if (d.verified === true) claimed.push(key);
     const month = key.slice(0, 7);
     if (!months.has(month)) months.set(month, {});
-    months.get(month)![key] = { s: d.score, c: d.correct, m: 'local', t: d.completedAt };
+    months.get(month)![key] = { s: d.score, c: d.correct, m: 'local', t: Math.min(d.completedAt, now) };
   }
   const unlocked: Record<string, number> = {};
   const entries = Object.entries(achievements);
   if (entries.length > 100) throw fail('invalid-argument', 'bad-request', 'too many achievements');
   for (const [id, at] of entries) {
-    if (!ACHIEVEMENT.test(id) || !isInt(at, 0, now + DAY_MS)) throw fail('invalid-argument', 'bad-request', 'bad achievement');
-    unlocked[id] = at;
+    if (!ACHIEVEMENT.test(id) || !isInt(at, 0, Number.MAX_SAFE_INTEGER)) throw fail('invalid-argument', 'bad-request', 'bad achievement');
+    unlocked[id] = Math.min(at, now);
   }
 
   const profile = await ensureProfile(ctx, caller);
@@ -161,7 +165,13 @@ export async function deleteAccount(ctx: Ctx, caller: Caller, data: unknown) {
 
   const attempts = await db.collection('challengeAttempts').where('uid', '==', uid).get();
   const challenges = await db.collection('friendChallenges').where('creatorUid', '==', uid).get();
-  const writer = db.bulkWriter();
+  // Every delete is awaited: a failed one must stop here, while the attempts
+  // that name the boards still exist, so that a retry finds everything.
+  const removeAll = async (refs: DocumentReference[]) => {
+    const writer = db.bulkWriter();
+    const deletes = refs.map((ref) => writer.delete(ref));
+    await Promise.all([...deletes, writer.close()]);
+  };
   // Attempts outlive every board (90 days against 30 and 84), so they name
   // all boards this player can be on.
   const boards = new Set<string>();
@@ -170,13 +180,12 @@ export async function deleteAccount(ctx: Ctx, caller: Caller, data: unknown) {
     boards.add(dailyBoard(a.get('dateKey')));
     boards.add(weeklyBoard(a.get('dateKey')));
   }
-  for (const b of boards) void writer.delete(entryRef(ctx, b, uid));
-  for (const c of challenges.docs) void writer.delete(c.ref);
-  void writer.delete(db.collection('rateLimits').doc(uid));
-  await writer.flush();
-  // Attempts go after the boards they point to, so a retry still finds them.
-  for (const a of attempts.docs) void writer.delete(a.ref);
-  await writer.close();
+  await removeAll([
+    ...[...boards].map((b) => entryRef(ctx, b, uid)),
+    ...challenges.docs.map((c) => c.ref),
+    db.collection('rateLimits').doc(uid),
+  ]);
+  await removeAll(attempts.docs.map((a) => a.ref));
   await db.recursiveDelete(user);
   try {
     await ctx.auth.deleteUser(uid);

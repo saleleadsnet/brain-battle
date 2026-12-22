@@ -45,6 +45,9 @@ class AccountController extends AsyncNotifier<AccountState> {
   static const _kName = 'account.name';
   static const _kAvatar = 'account.avatar';
 
+  /// The account whose days this phone holds; see SyncController.
+  static const syncedUidKey = 'sync.uid';
+
   Backend get _backend => ref.read(backendProvider);
 
   @override
@@ -93,6 +96,11 @@ class AccountController extends AsyncNotifier<AccountState> {
       return await _backend.call(name, data);
     } on BackendException catch (e) {
       if (e.reason == 'account-deleted' || e.reason == 'signed-out') {
+        if (e.reason == 'account-deleted') {
+          // Deleted on another phone: the days restored here are the only
+          // copy now, so the next account must not discard them.
+          await ref.read(sharedPreferencesProvider).remove(syncedUidKey);
+        }
         await _backend.signOut();
         await _signedOut();
       }

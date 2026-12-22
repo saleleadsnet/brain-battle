@@ -10,6 +10,14 @@
       ]
     },
     {
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "score", "order": "ASCENDING" },
+        { "fieldPath": "totalTimeMs", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "challengeAttempts",
       "queryScope": "COLLECTION",
       "fields": [
