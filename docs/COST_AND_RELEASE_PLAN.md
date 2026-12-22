@@ -35,7 +35,7 @@ First saving if reads grow: keep the top 50 of each board in one document, refre
 - [ ] Separate `brain-battle-dev` and `brain-battle-prod` projects.
 - [ ] Cloud Billing budget with alerts at 25%, 50%, 90%, 100% of **USD 10/month**. These alerts only notify. Cloud Functions also offers a **spend cap budget** that pauses the functions for the rest of the month; set one. Firestore has none.
 - [ ] Functions spend cap / `maxInstances` (5–10) per function, small memory, short timeouts.
-- [ ] App Check enforced on callable functions and Firestore once rollout metrics look healthy.
+- [ ] App Check enforced on callable functions (always) and on Firestore **straight after the first phone works**, not weeks later: guests can sign up freely, and Firestore has no spend cap (D-78).
 - [ ] No realtime listeners on leaderboards; page size 50; 60 s client cache.
 - [ ] Firestore TTL policies for attempts/leaderboards (FIREBASE_SCHEMA.md §5).
 - [ ] Remote Config fetch interval ≥ 12 h in production (stays far under 100k/day).

@@ -38,6 +38,14 @@ $E --only auth,firestore,functions "npm --prefix functions run test:e2e"
 $E --only auth,firestore,functions "npm --prefix functions run test:app"   # the app against the server
 ```
 
+Development project, once it exists (it refuses any other project):
+```bash
+node firebase/dev.mjs config <google-services.json>   # writes config/dev.json (ignored by Git)
+node firebase/dev.mjs login
+node firebase/dev.mjs deploy
+node firebase/dev.mjs verify
+```
+
 ## Docs
 | File | Contents |
 |---|---|
@@ -56,11 +64,13 @@ $E --only auth,firestore,functions "npm --prefix functions run test:app"   # the
 | [docs/PHASE1_FINAL_ACCEPTANCE_REPORT.md](docs/PHASE1_FINAL_ACCEPTANCE_REPORT.md) | Phase 1 acceptance on `main`, content readiness, phone checklist |
 | [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) | Phase 2 features, schema, challenge codes, tests, builds, manual test steps; final acceptance in §19 |
 | [docs/PHASE3_PLAN.md](docs/PHASE3_PLAN.md) | Phase 3 plan and design conflicts |
-| [docs/PHASE3_SETUP.md](docs/PHASE3_SETUP.md) | Creating the Firebase projects, deploying, App Check |
+| [docs/PHASE3_SETUP.md](docs/PHASE3_SETUP.md) | Creating the development project, deploying, TTL, App Check |
+| [docs/PHASE3_PHONE_TESTS.md](docs/PHASE3_PHONE_TESTS.md) | The 15 phone tests: who does them and results |
+| [docs/COMPETITIVE_CONTENT_PLAN.md](docs/COMPETITIVE_CONTENT_PLAN.md) | How the private online puzzles get written, reviewed and imported |
 | [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md) | Phase 3 result, tests, security review, manual steps |
 
 ## Layout
 `app/` Flutter app · `content/` puzzle authoring sources · `shared-test-vectors/` scoring, Daily selection and challenge-code vectors shared with the future backend · `.github/workflows/ci.yml` CI. `firebase/` functions, rules, indexes, account-deletion page · `config/` settings per Firebase project (only the example is committed). See ARCHITECTURE.md §3.
 
 ## Secrets
-Never commit service-account keys, signing keys, `config/*.json` with real IDs, or `key.properties`. See `.gitignore`.
+Never commit service-account keys, signing keys, `config/*.json` with real IDs, `google-services.json`, `key.properties`, or a real online puzzle. See `.gitignore`.

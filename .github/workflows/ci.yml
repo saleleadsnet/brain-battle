@@ -208,3 +208,9 @@ jobs:
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
           if-no-files-found: error
           retention-days: 7
+      # The build the owner makes for phone tests, with invented settings.
+      - name: A dev build with dev settings is accepted
+        if: matrix.flavor == 'dev'
+        run: |
+          echo '{"FIREBASE_PROJECT_ID":"ci-dev-x","FIREBASE_API_KEY":"x","FIREBASE_APP_ID":"x","FIREBASE_SENDER_ID":"1","GOOGLE_SERVER_CLIENT_ID":"x","FIREBASE_EMULATOR_HOST":""}' > dev.json
+          flutter build apk --debug --flavor dev --dart-define-from-file=dev.json

@@ -162,8 +162,20 @@ Made in Faiz's "Phase 2 Final Review, Required Fixes & Acceptance Preparation" b
 | D-72 | Not built: clean-up of inactive guest accounts, settings sync, a total-time cap on Reaction | Small value now; listed as residual risks in PHASE3_REPORT |
 | D-73 | CI compares the release APK's permissions with an exact list and refuses plain HTTP (replaces the INTERNET check of D-60) | A plugin can't add a permission unnoticed. The list: INTERNET and ACCESS_NETWORK_STATE (online play); USE_BIOMETRIC, USE_FINGERPRINT, WAKE_LOCK, `c2dm.permission.RECEIVE`, READ_GSERVICES, added by Google's sign-in and Firebase libraries. None of them shows the player a question, and the app itself uses only the first two. The last five are kept because removing them can't be tried without a phone |
 
+## Phase 3 final review (2026-12-22)
+
+| ID | Decision | Why |
+|---|---|---|
+| D-74 | Tests compare every Firestore query with `firestore.indexes.json` | The index for the own rank was missing. The emulator answers such queries, production refuses them |
+| D-75 | The Android build refuses Firebase settings that don't belong to the flavor: dev needs a project with `dev` in its id, prod must not have one, a production project only in release builds, an emulator address only in dev debug. Settings must be complete | A production app with debug App Check or an emulator can't be built by mistake |
+| D-76 | The pool import recognises test puzzles by content, refuses real puzzles in a file Git could commit, and needs `--production <id>` for production. CI searches the whole history and the APKs | The old check looked at the id prefix and version only |
+| D-77 | Repeated and refused play requests count against a limit of 120 an hour | They were the only calls nothing bounded |
+| D-78 | App Check for Firestore is enforced as soon as the first phone works | Anyone can become a guest with the public API key, and Firestore reads have no spend cap |
+| D-79 | `firebase/dev.mjs` sets up, deploys and verifies the development project only. There is no production command | One wrong project id would be a production deployment |
+| D-80 | Days a phone sends from the future are left out instead of failing the whole sync, and stay marked as not synced | One wrong clock blocked all other days |
+
 ### Open questions
 | ID | Question | Default if no answer |
 |---|---|---|
 | Q9 | Who creates the Firebase projects (dev and prod) and enables Blaze billing? | Faiz creates them with docs/PHASE3_SETUP.md; until then only emulators are used |
-| Q10 | Who writes the real competitive puzzle pool, and where is it kept? It can't be in this public repository. Two weeks without repeats need at least 70 puzzles (14 per category) | Production stays without a pool, so players get the offline Daily |
+| Q10 | Who writes the real competitive puzzle pool, and where is it kept? It can't be in this public repository. Plan and numbers: COMPETITIVE_CONTENT_PLAN (300 recommended) | Production stays without a pool, so players get the offline Daily |

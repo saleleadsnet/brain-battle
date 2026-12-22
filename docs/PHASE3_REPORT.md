@@ -1,7 +1,90 @@
 # Brain Battle – Phase 3 Report
 
-Date: 2026-12-21 · Branch `claude/project-thread-wypl0l` · Pull request [#4](https://github.com/saleleadsnet/brain-battle/pull/4) (not merged) · Base: `main` at `5222eef`
+Date: 2026-12-21, final review 2026-12-22 · Branch `claude/project-thread-wypl0l` · Pull request [#4](https://github.com/saleleadsnet/brain-battle/pull/4) (not merged) · Base: `main` at `5222eef`
 Status words: **PASS** = run and passed, **NOT RUN** = nobody ran it, **BLOCKED** = can't be run until the named thing exists.
+
+**In short:** a second, independent review of PR #4 found and fixed ten defects. One would have broken "your rank" on the real server although every emulator test passed. Nothing is deployed and nothing has been tried on a phone: both wait for the development project, which the owner creates (docs/PHASE3_SETUP.md §2). PR #4 is not merged, no production project exists, Phase 4 is not started.
+
+# Final review, 2026-12-22
+
+## R1. Review findings
+| Area | Result |
+|---|---|
+| 1. Firebase start-up and settings | Defect 3 fixed |
+| 2. Guest, Google linking and switching | Defects 7 and 9 fixed |
+| 3. Google OAuth and fingerprints | PASS by documentation. Leaving out `google-services.json` is correct: the app gives Google sign-in the **Web** client ID directly, as the plugin's documentation asks for. SHA-1 is needed for Google sign-in, SHA-256 for Play Integrity |
+| 4. App Check | PASS in the code: debug builds use the debug provider, all others Play Integrity; no token anywhere in the source; functions always demand it. Defect 3 made mix-ups impossible to build |
+| 5. Daily delivery, timing, grading | PASS |
+| 6. Leaderboards | Defect 1 fixed |
+| 7. Verified challenges | PASS |
+| 8. Migration and sync | Defects 6 and 7 fixed |
+| 9. Account deletion | Defects 2 and 5 fixed |
+| 10. Rules, indexes, TTL | Defect 1 fixed; TTL see R4 |
+| 11. Cost, limits, abuse | Defect 4 fixed; the guide now enforces App Check for Firestore at once |
+| 12. Release permissions, plain HTTP | PASS (checked by CI on the built APK) |
+
+## R2. Defects fixed
+| # | Defect | Severity | Fix |
+|---|---|---|---|
+| 1 | The index for players with the same score was missing; "your rank" would have failed on the real server. The emulator hides this | **High** | Index added; tests now compare every query with the index file |
+| 2 | The account-deletion page would have been "not found" under the address in the guide | Medium | `cleanUrls` |
+| 3 | A production app could be built with development or emulator settings, or as a debug build | Medium | The Android build refuses it |
+| 4 | Repeated and refused play requests had no limit | Medium | 120 an hour |
+| 5 | A failed delete could go unnoticed and leave leaderboard rows behind; the same in the puzzle import | Medium | Every write is awaited; a retry finishes the job |
+| 6 | One day from a phone with a wrong clock blocked the whole sync | Medium | That day waits, the others sync |
+| 7 | After deleting the account on another phone, restored days on this one were thrown away at the next sign-in | Low | They are kept |
+| 8 | The puzzle import recognised the test pool only by its labels | Medium | Compares content; also protects real files from Git and asks twice for production |
+| 9 | Some Google sign-in errors would have shown up as a crash instead of a message | Low | Caught |
+| 10 | The 8-second limit for starting the Daily was too short for the first call after a pause | Low | 15 seconds |
+
+Also corrected in the guide: the fingerprint command did not work on a fresh copy of the repository.
+
+## R3. Tests
+Run on 2026-12-22 with the fixes. "Emulator" is Google's local simulator, not the real service.
+| Tests | Result |
+|---|---|
+| `flutter analyze --fatal-infos` | PASS |
+| `flutter test` | PASS, 705 |
+| Functions: types, logic | PASS, 36 |
+| Functions and rules (emulator) | PASS, 63 |
+| Deployed path with Google's client SDK (emulator) | PASS, 2 |
+| The app against the server (emulator) | PASS, 1 long scenario |
+| Does the index check work? The new index removed on purpose | PASS: 28 tests failed as they should |
+| Git history and content search | PASS |
+| GitHub CI, with the refused builds and the APK search | PASS on the code of `ca31e32`; the latest commit is shown on [PR #4](https://github.com/saleleadsnet/brain-battle/pull/4) |
+| Real development project | BLOCKED |
+| Phone | BLOCKED |
+
+## R4. Status
+| Item | Status |
+|---|---|
+| Firebase project setup | **BLOCKED**: the owner has not created the project yet |
+| Deployment | **NOT RUN**; script and guide ready, development only |
+| TTL policies | Configuration PASS, real state **BLOCKED**. `firebase deploy` does create all four (read in the CLI's source and tested against a local server), but they become active later, so they must be checked with `gcloud` (SETUP §5) |
+| App Check | Code PASS, real enforcement **BLOCKED** |
+| Phone tests | **0 of 15 done, all BLOCKED** (docs/PHASE3_PHONE_TESTS.md) |
+| Real online puzzles | **0**. Plan ready (docs/COMPETITIVE_CONTENT_PLAN.md); 300 recommended before launch |
+| Competitive answers in the repository, its history or the APKs | None, except the 30 public test puzzles in the repository |
+
+## R5. Remaining security and cost risks
+1. Memory, Odd One Out and Reaction can be solved by a modified app. App Check makes this harder, not impossible. Medium.
+2. One person with several guest accounts can try out answers, because right or wrong is shown. Medium; more puzzles and App Check limit it.
+3. Firestore has **no spend cap**, only alerts. Enforce App Check for it at once. Medium.
+4. Calls that App Check refuses still count as calls. Bounded by the instance limits and the functions' spend cap. Low.
+5. Deleting the account has no limit of its own; each call needs a real account. Low.
+6. The remaining points of §8 below: three seconds of slack, unused guests stay, names pass a word list only.
+7. The Firebase plugins have never run on a phone with this code. **High until the phone tests are done.**
+
+## R6. What the owner has to do now
+1. Create the development project: PHASE3_SETUP §2, steps 1 to 8.
+2. Say in the project chat that it is ready, with the Project ID only. Never send keys, tokens or passwords.
+3. Approve the connection to the computer when asked; Claude then writes `config/dev.json`, deploys to development, verifies and builds the APK there. The owner signs in to Firebase and Google in the browser.
+4. Do the phone tests.
+
+---
+
+# Development report, 2026-12-21
+Numbers and results below are those of 2026-12-21; where they differ, the review above is newer.
 
 **In short:** the backend and the online parts of the app are built and pass every test that can run without a Firebase project. Nothing is deployed, and nothing has been tried on a phone or in production. That needs the owner's Firebase project (docs/PHASE3_SETUP.md).
 

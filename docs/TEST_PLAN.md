@@ -80,4 +80,6 @@ All of these run without a Firebase project. "Emulator" means Google's local sim
 | The app's own controllers against the emulators | same with `test:app` | contract between app and server |
 | App with a fake server | `flutter test` (`test/features/online_daily_test.dart`, `leaderboard_account_test.dart`, `sync_test.dart`, `test/data/migration_test.dart`) | screens, lost replies, offline fallback, sync, migrations |
 
-The emulators need Java 25. Not covered anywhere yet: the Firebase plugins on a phone, the Google account sheet, App Check with Play Integrity, production. Manual steps: PHASE3_REPORT §10.
+The emulators need Java 25. Not covered anywhere yet: the Firebase plugins on a phone, the Google account sheet, App Check with Play Integrity, production. Manual steps: PHASE3_PHONE_TESTS.
+
+Added on 2026-12-22: every query in the emulator tests is compared with `firestore.indexes.json`, because the emulator does not report missing indexes; the pinned Firebase CLI deploys the indexes and TTL policies to a local server; CI builds with settings of the wrong environment must fail; CI searches the Git history and the APKs for competitive puzzles.

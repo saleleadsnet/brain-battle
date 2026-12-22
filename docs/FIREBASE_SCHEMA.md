@@ -1,6 +1,6 @@
 # Brain Battle – Firestore Schema, Security & Retention
 
-Status: implemented in Phase 3 (`firebase/firestore.rules`, `firestore.indexes.json`, `functions/src`), tested on the emulator, not deployed · Last updated: 2026-12-21
+Status: implemented in Phase 3 (`firebase/firestore.rules`, `firestore.indexes.json`, `functions/src`), tested on the emulator, not deployed · Last updated: 2026-12-22
 The rules file is the source of truth; this page explains it.
 
 ## 1. Collections
@@ -53,12 +53,13 @@ R: owner only (lists of at most 50). W: none.
 `periodKey = daily_2027-03-14` or `weekly_2027-W11` (ISO week, UTC). `{displayName, avatarId, score, totalTimeMs, submittedAt, expireAt}`. Weekly = sum of the week's verified Dailies (max 7000). R: any signed-in user, at most 50 per query. W: CF only.
 
 ### `rateLimits/{uid}` — server-only
-One counter per function and fixed window. Limits: `startAttempt` 60/h, `getFriendChallenge` 30/10 min, `createFriendChallenge` 20/day, `updateProfile` 10/day, `getMyRank` 120/h, `syncProgress` 60/h.
+One counter per function and fixed window. Limits: `startAttempt` 60/h, `getFriendChallenge` 30/10 min, `createFriendChallenge` 20/day, `updateProfile` 10/day, `getMyRank` 120/h, `syncProgress` 60/h, `repeat` 120/h (repeated or refused play requests; a normal game is not counted, D-77).
 
 ## 2. Indexes
 | Collection group | Fields | Use |
 |---|---|---|
 | `entries` | `score DESC, totalTimeMs ASC, submittedAt ASC` | top-100 query and tie-breaks |
+| `entries` | `score ASC, totalTimeMs ASC` | own rank: players with the same score and a lower time (D-74) |
 | `challengeAttempts` | `uid ASC, submittedAt DESC` | own history (rules allow it; not used by the app yet) |
 | `competitivePuzzles` | `category, difficulty, lastUsed` and `category, lastUsed` | choosing the day's set |
 
@@ -89,6 +90,8 @@ See `firebase/firestore.rules`: owner reads of profile, progress and attempts; `
 | Rate-limit counters | 2 days | TTL |
 
 `deleteAccount` removes: `users/{uid}`, all attempts by uid, leaderboard entries by uid, rate-limit doc, owned friend challenges, then the Auth user. Target completion: immediate; backups (if any) age out within 30 days. A public web page (Firebase Hosting) explains in-app deletion and offers an email path for users without the app (Play requirement).
+
+TTL policies are created by `firebase deploy --only firestore`, become active some time later and delete usually within a day. How to check them: PHASE3_SETUP §5. Real state: BLOCKED until the development project exists.
 
 ## 6. Cost notes
 Reads dominate; see COST_AND_RELEASE_PLAN.md §1. Page size 50, 60 s client cache, no realtime listeners.

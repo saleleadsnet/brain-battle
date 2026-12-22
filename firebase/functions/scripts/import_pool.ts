@@ -2,6 +2,7 @@
 //
 //   npm run import-pool -- --project <id> --file private/pool.json [--write]
 //
+// --drafts instead of --write checks puzzles that are not approved yet.
 // A project without "dev" in its id counts as production and also needs
 // --production <id>. See import_rules.ts for what is refused.
 //
@@ -24,6 +25,7 @@ const { values } = parseArgs({
     project: { type: 'string' },
     file: { type: 'string' },
     write: { type: 'boolean', default: false },
+    drafts: { type: 'boolean', default: false },
     production: { type: 'string' },
   },
 });
@@ -36,6 +38,12 @@ const pool = readJson(values.file) as Pool;
 const banks = ['bank_v1.json', 'practice_v1.json'].map((f) =>
   readJson(new URL(`../../../app/assets/puzzles/${f}`, import.meta.url)),
 );
+// --drafts checks unreviewed puzzles as if they were approved; only a check.
+if (values.drafts && values.write) {
+  console.error('--drafts only checks; approve the puzzles before writing them');
+  process.exit(2);
+}
+if (values.drafts) for (const p of pool.puzzles) if ((p.status as string) === 'draft') p.status = 'approved';
 const issues = checkPool(pool, banks);
 issues.push(
   ...targetProblems({
