@@ -14,6 +14,7 @@ class HomeStatus {
     required this.todayScore,
     required this.streak,
     required this.brainScore,
+    this.isOnline = false,
   });
 
   final String dateKey;
@@ -22,6 +23,9 @@ class HomeStatus {
   /// Next puzzle index when in progress (0-based).
   final int nextIndex;
   final int? todayScore;
+
+  /// Today's Daily 5 was started online (scored by the server).
+  final bool isOnline;
   final StreakState streak;
   final BrainScore brainScore;
 }
@@ -31,10 +35,11 @@ final homeStatusProvider = FutureProvider.autoDispose<HomeStatus>((ref) async {
   final key = todayKey();
   final scores = await repo.completedScores();
   final session = await repo.session(key);
-  final highest = scores.keys.isEmpty ? null : (scores.keys.toList()..sort()).last;
+  final highest = await repo.latestPlayedDay();
 
   final TodayState state;
-  if (session?.isCompleted ?? false) {
+  // A score without a session: today's Daily was played on another phone.
+  if ((session?.isCompleted ?? false) || (session == null && scores.containsKey(key))) {
     state = TodayState.completed;
   } else if (isClockBehind(key, highest)) {
     state = TodayState.clockBehind;
@@ -48,7 +53,8 @@ final homeStatusProvider = FutureProvider.autoDispose<HomeStatus>((ref) async {
     dateKey: key,
     today: state,
     nextIndex: session?.currentIndex ?? 0,
-    todayScore: session?.totalScore,
+    todayScore: session?.totalScore ?? scores[key],
+    isOnline: session?.isVerified ?? false,
     streak: computeStreak(scores.keys, key),
     brainScore: computeBrainScore(scores, upTo: key),
   );

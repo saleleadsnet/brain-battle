@@ -39,7 +39,7 @@ Home in each state (not started / in progress / done / offline); each puzzle cat
 8. Phase 4: ads with demo units; consent with EEA debug geography.
 
 ## 5. Firebase Emulator tests (Phase 3)
-- Rules tests (`@firebase/rules-unit-testing` 6.x) for every rule in FIREBASE_SCHEMA.md §4.
+- Rules tests (`@firebase/rules-unit-testing` 5.0.2) for every rule in FIREBASE_SCHEMA.md §4.
 - Functions tests against emulators: start/submit happy path; duplicate submit idempotent; wrong dateKey; timing clamp; reaction floor; rate limits; banned user; deleteAccount removes all docs.
 - Run in CI via `firebase emulators:exec`.
 
@@ -69,3 +69,17 @@ Unit: challenge codes (vectors, round trip, single-bit errors, parsing), challen
 
 Phase 2 final review additions: challenge code v2 (exhaustive single-substitution proof, 3,000 generated codes × every substitution, neighbour swap, missing and extra character; v1 still accepted and selecting the same puzzles; pasted-message parsing), an independent TypeScript verifier for both challenge vector files (CI), the Daily odd-one-out near-repeat validator rule, a replaced-session widget test, and a 2.0 text-scale overflow pass over all Phase 2 screens on small and large phones. Phase 1 regression is also run as `main`'s original test folder against the Phase 2 code.
 
+## Phase 3 additions (2026-12-21)
+All of these run without a Firebase project. "Emulator" means Google's local simulator, not production.
+
+| Suite | Command | Covers |
+|---|---|---|
+| Functions, pure logic | `npm --prefix firebase/functions run test:unit` | scoring, days, grading against the shared vectors; names; App Check demanded by every deployed callable |
+| Functions and rules on the Firestore emulator | `cd firebase && npx --prefix functions firebase emulators:exec --only firestore --project demo-brain-battle "npm --prefix functions run test:emulator"` | attempts, tampering, replay, midnight, boards, challenges, sync, deletion, every security rule |
+| Deployed path with Google's client SDK | same with `--only auth,firestore,functions` and `test:e2e` | guest → Google, all callables |
+| The app's own controllers against the emulators | same with `test:app` | contract between app and server |
+| App with a fake server | `flutter test` (`test/features/online_daily_test.dart`, `leaderboard_account_test.dart`, `sync_test.dart`, `test/data/migration_test.dart`) | screens, lost replies, offline fallback, sync, migrations |
+
+The emulators need Java 25. Not covered anywhere yet: the Firebase plugins on a phone, the Google account sheet, App Check with Play Integrity, production. Manual steps: PHASE3_PHONE_TESTS.
+
+Added on 2026-12-22: every query in the emulator tests is compared with `firestore.indexes.json`, because the emulator does not report missing indexes; the pinned Firebase CLI deploys the indexes and TTL policies to a local server; CI builds with settings of the wrong environment must fail; CI searches the Git history and the APKs for competitive puzzles.

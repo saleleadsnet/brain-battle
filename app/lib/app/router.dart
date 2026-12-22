@@ -5,14 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../features/achievements/achievements_screen.dart';
 import '../features/challenges/challenges_screen.dart';
 import '../features/daily/daily_screen.dart';
+import '../features/challenges/verified_challenge_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/online/online_play_screen.dart';
 import '../features/play/play_screen.dart';
 import '../features/practice/practice_screen.dart';
 import '../features/practice/practice_summary_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/results/results_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../services/backend/online_models.dart';
 import 'providers.dart';
 import 'routes.dart';
 
@@ -49,11 +53,27 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: Routes.achievements, builder: (_, _) => const AchievementsScreen()),
       GoRoute(path: Routes.profile, builder: (_, _) => const ProfileScreen()),
+      GoRoute(path: Routes.dailyOnline, builder: (_, _) => const OnlinePlayScreen()),
+      GoRoute(path: Routes.leaderboard, builder: (_, _) => const LeaderboardScreen()),
+      GoRoute(
+        path: Routes.verifiedPlayPattern,
+        builder: (_, state) => _withCode(state, (code) => OnlinePlayScreen(code: code)),
+      ),
+      GoRoute(
+        path: Routes.verifiedChallengePattern,
+        builder: (_, state) => _withCode(state, (code) => VerifiedChallengeScreen(code: code)),
+      ),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Builds a screen for a verified challenge code; a malformed one goes home.
+Widget _withCode(GoRouterState state, Widget Function(String code) build) {
+  final code = parseVerifiedCode(state.pathParameters['code'] ?? '');
+  return code == null ? const HomeScreen() : build(code);
+}
 
 /// Builds a screen for a numeric `:id`; a malformed id goes back home.
 Widget _withId(GoRouterState state, Widget Function(int id) build) {

@@ -17,23 +17,25 @@ Prices and policies below were checked on official pages on 2026-12-19. They cha
 | Contingency | remainder | Taxes/currency conversion, unexpected Firebase usage |
 | **Planned total** | **≈ 25–110** | Leaves ≥ 190 headroom under the 300 ceiling |
 
-### Firebase usage estimate (assumptions, not measurements)
-Per daily active user per day (Phase 3 design): ~15 reads + ~10 writes for a verified Daily 5, ~50 reads per leaderboard view (≈1.5 views) ≈ **~90 reads, ~10 writes, ~8 function calls**.
+### Firebase usage estimate (counted from the Phase 3 code, not measured)
+Per daily active user and day, assuming one verified Daily, 1.5 leaderboard views and 2 syncs: about **165 reads** (Daily 55, leaderboards 90, sync 20), **18 writes**, **16 function calls** (12 for the Daily). This replaces the Phase 0 guess of 90 / 10 / 8.
 
-| DAU | Reads/day | Writes/day | Function calls/month | Within no-cost quota? |
+| DAU | Reads/day | Writes/day | Function calls/month | Expected cost |
 |---|---|---|---|---|
-| 100 | 9k | 1k | 24k | Yes |
-| 500 | 45k | 5k | 120k | Yes (close on reads) |
-| 1,000 | 90k | 10k | 240k | Reads exceed 50k/day free → small charge (low single-digit USD/month at Google Cloud Firestore rates; confirm rates for the chosen region before Phase 3) |
-| 10,000 | 900k | 100k | 2.4M | Paid: plan a cost review before this point |
+| 100 | 17k | 2k | 48k | 0 (inside the free quota) |
+| 300 | 50k | 5k | 144k | 0; the read quota is just reached |
+| 1,000 | 165k | 18k | 480k | about USD 1–3 / month, reads only |
+| 10,000 | 1.65M | 180k | 4.8M | about USD 30–60 / month; review the design before this |
 
-No-cost quotas used (Firebase pricing page, 2026-12-19): Firestore 50k reads / 20k writes / 20k deletes per day, 1 GiB stored; Functions 2M invocations, 400k GB-s, 200k CPU-s per month; Auth 50k MAU; Remote Config 100k fetches/day free (paid above that since 2026-09-01); Analytics, Crashlytics (mobile) and App Check no-cost.
+The amounts use Firestore rates of roughly USD 0.03–0.06 per 100k reads and 0.09–0.18 per 100k writes, which were **not** re-checked; look them up for `us-central1` before spending. Free quotas (Firebase pricing page, 2026-12-21): Firestore 50k reads, 20k writes, 20k deletes a day, 1 GiB; Functions 2M calls (then USD 0.40 per million), 400k GB-s, 200k CPU-s a month; Auth 50k monthly users; Cloud Build 120 minutes a day; Cloud Scheduler 3 jobs free per account, then USD 0.10 per job and month (this project has 1). App Check has no charge.
+
+First saving if reads grow: keep the top 50 of each board in one document, refreshed every minute, which cuts leaderboard reads by about 98%.
 
 ## 2. Firebase cost controls (Phase 3 setup checklist)
 - [ ] Separate `brain-battle-dev` and `brain-battle-prod` projects.
-- [ ] Cloud Billing budget with alerts at 25%, 50%, 90%, 100% of **USD 10/month**. Budgets only notify; they do not cap spending (Firebase pricing plans doc).
+- [ ] Cloud Billing budget with alerts at 25%, 50%, 90%, 100% of **USD 10/month**. These alerts only notify. Cloud Functions also offers a **spend cap budget** that pauses the functions for the rest of the month; set one. Firestore has none.
 - [ ] Functions spend cap / `maxInstances` (5–10) per function, small memory, short timeouts.
-- [ ] App Check enforced on callable functions and Firestore once rollout metrics look healthy.
+- [ ] App Check enforced on callable functions (always) and on Firestore **straight after the first phone works**, not weeks later: guests can sign up freely, and Firestore has no spend cap (D-78).
 - [ ] No realtime listeners on leaderboards; page size 50; 60 s client cache.
 - [ ] Firestore TTL policies for attempts/leaderboards (FIREBASE_SCHEMA.md §5).
 - [ ] Remote Config fetch interval ≥ 12 h in production (stays far under 100k/day).

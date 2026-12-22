@@ -14,7 +14,7 @@ class UnlockedAchievement {
 }
 
 /// Local achievements (GDD §7): computes progress from stored history and
-/// unlocks each achievement exactly once. `syncedAt` is left for Phase 3.
+/// unlocks each achievement exactly once.
 class AchievementRepository {
   AchievementRepository(this._db);
 
@@ -24,6 +24,34 @@ class AchievementRepository {
     final rows = await _db.select(_db.achievements).get();
     return {for (final r in rows) ?Achievement.tryParse(r.id): r.unlockedAt};
   }
+
+  /// Ids and unlock times (ms) that have not reached the account yet.
+  Future<Map<String, int>> unsynced() async {
+    final rows = await (_db.select(_db.achievements)..where((a) => a.syncedAt.isNull())).get();
+    return {for (final r in rows) r.id: r.unlockedAt.millisecondsSinceEpoch};
+  }
+
+  /// Stores the account's merged achievements: unlocks the ones earned on
+  /// another phone and marks all of them as synced. Unknown ids (a newer app
+  /// version) are left alone.
+  Future<void> saveSynced(Map<String, int> merged, {required DateTime nowUtc}) =>
+      _db.transaction(() async {
+        for (final e in merged.entries) {
+          if (Achievement.tryParse(e.key) == null) continue;
+          await _db
+              .into(_db.achievements)
+              .insertOnConflictUpdate(
+                AchievementsCompanion.insert(
+                  id: e.key,
+                  unlockedAt: DateTime.fromMillisecondsSinceEpoch(e.value, isUtc: true),
+                  syncedAt: Value(nowUtc),
+                ),
+              );
+        }
+      });
+
+  Future<void> resetSync() =>
+      _db.update(_db.achievements).write(const AchievementsCompanion(syncedAt: Value(null)));
 
   /// Builds the stats achievements are computed from. [todayKey] bounds the
   /// streak like everywhere else (clock moved back is ignored).
@@ -55,12 +83,29 @@ class AchievementRepository {
         if (play?.status == 'completed') completedFriend++;
       }
     }
+    for (final c in await _db.select(_db.verifiedChallenges).get()) {
+      if (c.role == 'created' && c.sharedAt != null) sent++;
+      if (c.role == 'received' && c.myScore != null) completedFriend++;
+    }
+    // Days restored from the account count too. Only their totals are known,
+    // so they add nothing to the per-category or time-of-day achievements.
+    final playedKeys = {for (final s in sessions) s.dateKey};
+    final cloud = [
+      for (final d in await _db.select(_db.cloudDays).get())
+        if (!playedKeys.contains(d.dateKey)) d,
+    ];
+    int best(Iterable<int> scores) => scores.fold(0, (m, s) => s > m ? s : m);
     int localHour(DailySessionRow s) => (s.completedAt ?? s.startedAt).toLocal().hour;
     return AchievementStats(
-      dailiesCompleted: sessions.length,
-      perfectDailies: perfectByDay.values.where((n) => n >= 5).length,
-      bestDailyScore: sessions.fold(0, (m, s) => (s.totalScore ?? 0) > m ? s.totalScore! : m),
-      bestStreak: computeStreak(sessions.map((s) => s.dateKey), todayKey).best,
+      dailiesCompleted: sessions.length + cloud.length,
+      perfectDailies:
+          perfectByDay.values.where((n) => n >= 5).length +
+          cloud.where((d) => d.correct >= 5).length,
+      bestDailyScore: best([
+        for (final s in sessions) s.totalScore ?? 0,
+        for (final d in cloud) d.score,
+      ]),
+      bestStreak: computeStreak([...playedKeys, for (final d in cloud) d.dateKey], todayKey).best,
       perfectDailyPuzzles: perfectByCategory,
       challengesSent: sent,
       friendChallengesCompleted: completedFriend,

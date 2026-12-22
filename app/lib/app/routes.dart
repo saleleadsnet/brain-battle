@@ -18,4 +18,12 @@ abstract final class Routes {
   static String challenge(String code) => '/challenges/$code';
   static const achievements = '/achievements';
   static const profile = '/profile';
+
+  // Phase 3
+  static const dailyOnline = '/daily/online';
+  static const leaderboard = '/leaderboard';
+  static const verifiedChallengePattern = '/verified/:code';
+  static String verifiedChallenge(String code) => '/verified/$code';
+  static const verifiedPlayPattern = '/verified/:code/play';
+  static String verifiedPlay(String code) => '/verified/$code/play';
 }

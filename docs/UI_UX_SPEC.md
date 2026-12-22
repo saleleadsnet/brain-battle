@@ -88,3 +88,12 @@ The Phase 0 table above is unchanged; the app uses these values where it differs
 | Light `accent` #E0A100 | unchanged | used only as a fill behind dark text (7.96:1), never as text or icon on white | 2.27:1 on white |
 
 Added: `surfaceHigh` (dark #2A2A55, light #EDEBFA) for selected tiles and track backgrounds. Font: Nunito (DECISIONS D-18).
+
+## Phase 3 screens as built (2026-12-21)
+Shown only in builds with Firebase settings.
+- **Home:** the Daily card opens the online Daily; a Leaderboard button appears.
+- **Online Daily:** "Connecting…", then the usual intro with "The clock starts when you tap Start and can't be paused." Feedback shows right or wrong and points, not the answer. No connection: "Try again" or "Play offline instead" with a confirmation.
+- **Results badge:** "Verified result", "Verifying…" or "Offline result".
+- **Leaderboard:** Daily and Weekly tabs, own row pinned, 50 per page up to 100; empty, offline and signed-out states.
+- **Challenge a Friend:** "Verified challenge" from a finished verified Daily; both kinds of code go into the same field. History keeps verified and offline challenges in separate lists.
+- **Settings → Account:** profile, "Save your progress" (Google), Sync now, Sign out, Delete account.

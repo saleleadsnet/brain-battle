@@ -20,6 +20,8 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the private-content check reads the history
 
       # Official SDK archive from Google's release bucket (no third-party action).
       - name: Install Flutter ${{ env.FLUTTER_VERSION }}
@@ -41,6 +43,10 @@ jobs:
       - name: Validate Daily and Practice banks
         run: dart run tool/validate_bank.dart
 
+      - name: No real competitive puzzles in the repository
+        working-directory: .
+        run: python3 -I tools/check_no_private_content.py
+
       - name: Shared test vectors are up to date (independent Python reference)
         working-directory: .
         run: |
@@ -60,6 +66,46 @@ jobs:
 
       - name: Unit and widget tests
         run: flutter test
+
+  # Functions, security rules and the app's own controllers against the
+  # Firebase emulators. No Firebase project, key or secret is involved.
+  firebase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EMULATE: npx --prefix functions firebase emulators:exec --project demo-brain-battle
+    defaults:
+      run:
+        working-directory: firebase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Flutter ${{ env.FLUTTER_VERSION }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" | tar -xJ
+          echo "${{ runner.temp }}/flutter/bin" >> "$GITHUB_PATH"
+      - run: npm --prefix functions ci
+      - run: npm --prefix functions run typecheck
+      - run: npm --prefix functions run build
+      - name: Known vulnerabilities in what gets deployed
+        run: npm --prefix functions audit --omit=dev
+      - name: Unit tests
+        run: npm --prefix functions run test:unit
+      - name: Functions and security rules (emulator)
+        run: $EMULATE --only firestore "npm --prefix functions run test:emulator"
+      - name: Deployed code path with real client SDKs (emulator)
+        run: $EMULATE --only auth,firestore,functions "npm --prefix functions run test:e2e"
+      - run: flutter pub get
+        working-directory: app
+      - name: App against the server (emulator)
+        run: $EMULATE --only auth,firestore,functions "npm --prefix functions run test:app"
 
   android-build:
     name: android-build (${{ matrix.flavor }} ${{ matrix.mode }})
@@ -83,6 +129,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          # Fewer downloads: Maven Central answers 429 when a run asks for too much.
+          cache: gradle
+          cache-dependency-path: |
+            app/pubspec.lock
+            app/android/**/*.gradle.kts
+            app/android/gradle/wrapper/gradle-wrapper.properties
       - name: Install Flutter ${{ env.FLUTTER_VERSION }}
         working-directory: ${{ runner.temp }}
         run: |
@@ -91,7 +143,9 @@ jobs:
       - run: flutter pub get
       - name: Build APK (${{ matrix.flavor }} ${{ matrix.mode }})
         run: flutter build apk --${{ matrix.mode }} --flavor ${{ matrix.flavor }}
-      # Package id and name per flavor; release builds must stay fully offline.
+      # Package id and name per flavor; the release build asks for exactly the
+      # permissions explained in DECISIONS D-73. A plugin that adds one (an
+      # advertising id, for example) fails here.
       - name: Check the APK
         run: |
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
@@ -100,9 +154,52 @@ jobs:
           ls -l "$APK"
           grep -q "^package: name='${{ matrix.id }}' " badging.txt
           grep -q "^application-label:'${{ matrix.label }}'$" badging.txt
-          if [ "${{ matrix.mode }}" = release ] && grep -q android.permission.INTERNET badging.txt; then
-            echo 'The release APK must not ask for the INTERNET permission' && exit 1
+          if [ "${{ matrix.mode }}" = release ]; then
+            printf '%s\n' \
+              android.permission.ACCESS_NETWORK_STATE \
+              android.permission.INTERNET \
+              android.permission.USE_BIOMETRIC \
+              android.permission.USE_FINGERPRINT \
+              android.permission.WAKE_LOCK \
+              com.google.android.c2dm.permission.RECEIVE \
+              com.google.android.providers.gsf.permission.READ_GSERVICES \
+              com.inodes.brainbattle.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION > expected.txt
+            sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" badging.txt | sort -u > actual.txt
+            diff expected.txt actual.txt
+            "$aapt2" dump xmltree --file AndroidManifest.xml "$APK" > manifest.txt
+            if grep -q usesCleartextTraffic manifest.txt; then
+              echo 'The release APK must not allow plain HTTP' && exit 1
+            fi
           fi
+      # The guard in app/android/app/build.gradle.kts, with invented settings.
+      - name: Settings of the wrong environment are refused
+        if: matrix.flavor == 'prod'
+        run: |
+          refused() {
+            if flutter build apk "--$1" --flavor "$2" --dart-define-from-file="$3" > out.txt 2>&1; then
+              echo "Built $2 $1 with $3" && exit 1
+            fi
+            grep "Firebase settings refused for .*: $4" out.txt || { tail -40 out.txt; exit 1; }
+          }
+          settings() {
+            printf '{"FIREBASE_PROJECT_ID":"%s","FIREBASE_API_KEY":"x","FIREBASE_APP_ID":"x","FIREBASE_SENDER_ID":"1","GOOGLE_SERVER_CLIENT_ID":"x","FIREBASE_EMULATOR_HOST":"%s"}' "$1" "$2"
+          }
+          settings ci-dev-x '' > dev.json
+          settings ci-x '' > prod.json
+          settings ci-x 10.0.2.2 > emulator.json
+          if [ "${{ matrix.mode }}" = release ]; then
+            refused release prod dev.json "the prod flavor can't use a dev project"
+            refused release prod emulator.json 'FIREBASE_EMULATOR_HOST is only for dev debug builds'
+          else
+            refused debug prod prod.json 'the production project only accepts release builds'
+            refused debug dev prod.json 'the dev flavor needs a project with "dev" in its id'
+          fi
+      # Online puzzles live on the server only; the app holds the public banks.
+      - name: No competitive puzzles in the APK
+        run: |
+          mkdir apk && unzip -q "$APK" -d apk
+          ls apk/assets/flutter_assets/assets/puzzles
+          if grep -rlE '"pool": ?"competitive"|tst(mem|num|odd|log|rea)-[0-9]{6}' apk; then exit 1; fi
       - name: Keep the APK for phone tests
         if: matrix.flavor == 'dev'
         uses: actions/upload-artifact@v4
@@ -111,3 +208,9 @@ jobs:
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
           if-no-files-found: error
           retention-days: 7
+      # The build the owner makes for phone tests, with invented settings.
+      - name: A dev build with dev settings is accepted
+        if: matrix.flavor == 'dev'
+        run: |
+          echo '{"FIREBASE_PROJECT_ID":"ci-dev-x","FIREBASE_API_KEY":"x","FIREBASE_APP_ID":"x","FIREBASE_SENDER_ID":"1","GOOGLE_SERVER_CLIENT_ID":"x","FIREBASE_EMULATOR_HOST":""}' > dev.json
+          flutter build apk --debug --flavor dev --dart-define-from-file=dev.json

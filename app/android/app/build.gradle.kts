@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -55,6 +57,56 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// Firebase settings from --dart-define-from-file must belong to the flavor
+// being built. Builds without settings are offline-only and always allowed.
+val firebaseSettings: Map<String, String> =
+    (findProperty("dart-defines") as String?).orEmpty()
+        .split(",")
+        .filter { it.isNotEmpty() }
+        .map { String(Base64.getDecoder().decode(it)) }
+        .associate { it.substringBefore("=") to it.substringAfter("=") }
+        .filterKeys { it.startsWith("FIREBASE_") || it.startsWith("GOOGLE_") }
+        .filterValues { it.isNotEmpty() }
+
+fun settingsProblem(flavor: String, buildType: String): String? {
+    if (firebaseSettings.isEmpty()) return null
+    val project = firebaseSettings["FIREBASE_PROJECT_ID"].orEmpty()
+    val isDevProject = project.split("-").contains("dev")
+    val usesEmulator = "FIREBASE_EMULATOR_HOST" in firebaseSettings
+    val required = listOf(
+        "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_APP_ID",
+        "FIREBASE_SENDER_ID", "GOOGLE_SERVER_CLIENT_ID",
+    )
+    val missing = required - firebaseSettings.keys
+    return when {
+        missing.isNotEmpty() -> "missing: ${missing.joinToString()}"
+        usesEmulator && (flavor != "dev" || buildType != "debug") ->
+            "FIREBASE_EMULATOR_HOST is only for dev debug builds"
+        flavor == "dev" && !isDevProject && !project.startsWith("demo-") ->
+            "the dev flavor needs a project with \"dev\" in its id"
+        flavor == "prod" && isDevProject -> "the prod flavor can't use a dev project"
+        // Debug builds use App Check's debug provider, whose tokens must
+        // never be registered in the production project.
+        flavor == "prod" && buildType != "release" ->
+            "the production project only accepts release builds"
+        else -> null
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val problem = settingsProblem(variant.flavorName.orEmpty(), variant.buildType.orEmpty())
+        if (problem != null) {
+            val name = variant.name.replaceFirstChar { it.uppercase() }
+            tasks.configureEach {
+                if (this.name == "pre${name}Build") {
+                    doFirst { throw GradleException("Firebase settings refused for $name: $problem") }
+                }
+            }
+        }
     }
 }
 

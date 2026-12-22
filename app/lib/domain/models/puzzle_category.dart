@@ -37,10 +37,13 @@ enum AnswerFormat {
   }
 }
 
-/// Which bundled pool a puzzle belongs to (GDD §2 "Bank size targets").
+/// Which pool a puzzle belongs to (GDD §2 "Bank size targets"). Daily and
+/// practice puzzles are bundled with the app; competitive ones only ever come
+/// from the server, one at a time and without their answer (GDD §6.4).
 enum PuzzlePool {
   daily('daily'),
-  practice('practice');
+  practice('practice'),
+  competitive('competitive');
 
   const PuzzlePool(this.id);
   final String id;

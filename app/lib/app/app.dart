@@ -1,7 +1,11 @@
+import 'dart:async';
+
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/settings/settings_repository.dart';
+import '../features/account/sync_controller.dart';
 import '../features/achievements/achievement_notifier.dart';
 import 'providers.dart';
 import 'router.dart';
@@ -54,10 +58,51 @@ class BrainBattleApp extends ConsumerWidget {
         final media = MediaQuery.of(context);
         return MediaQuery(
           data: media.copyWith(disableAnimations: media.disableAnimations || reducedMotion),
-          child: child!,
+          child: _SyncOnResume(child: child!),
         );
       },
       routerConfig: ref.watch(routerProvider),
     );
   }
+}
+
+/// Sends unsent results when the app starts and whenever it comes back to
+/// the front. Does nothing for players who never went online.
+class _SyncOnResume extends ConsumerStatefulWidget {
+  const _SyncOnResume({required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<_SyncOnResume> createState() => _SyncOnResumeState();
+}
+
+class _SyncOnResumeState extends ConsumerState<_SyncOnResume> {
+  static const _notMoreOftenThan = Duration(minutes: 5);
+  late final AppLifecycleListener _lifecycle;
+  DateTime? _last;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _sync);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
+  }
+
+  void _sync() {
+    if (!mounted) return;
+    final now = clock.now();
+    if (_last != null && now.difference(_last!) < _notMoreOftenThan) return;
+    _last = now;
+    unawaited(ref.read(syncProvider.notifier).sync());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

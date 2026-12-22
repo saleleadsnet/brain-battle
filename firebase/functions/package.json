@@ -1,0 +1,31 @@
+{
+  "name": "brain-battle-functions",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test:unit": "node --test test/unit/*.test.ts",
+    "test:emulator": "node --test --test-concurrency=1 test/emulator/*.test.ts",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.ts",
+    "test:app": "node test/e2e/seed.ts && cd ../../app && flutter test test_emulator",
+    "import-pool": "node scripts/import_pool.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "14.7.0",
+    "firebase-functions": "7.4.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "22.20.8",
+    "express": "^5.3.0",
+    "firebase": "12.19.0",
+    "firebase-tools": "16.0.1",
+    "typescript": "7.1.2"
+  }
+}

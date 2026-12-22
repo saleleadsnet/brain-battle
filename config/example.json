@@ -1,0 +1,8 @@
+{
+  "FIREBASE_PROJECT_ID": "your-project-id",
+  "FIREBASE_API_KEY": "from Firebase console > Project settings > your Android app",
+  "FIREBASE_APP_ID": "1:000000000000:android:0000000000000000",
+  "FIREBASE_SENDER_ID": "000000000000",
+  "GOOGLE_SERVER_CLIENT_ID": "000000000000-xxxx.apps.googleusercontent.com",
+  "FIREBASE_EMULATOR_HOST": ""
+}

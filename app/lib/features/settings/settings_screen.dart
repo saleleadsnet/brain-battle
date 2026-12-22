@@ -8,6 +8,8 @@ import '../../app/theme/brain_colors.dart';
 import '../../app/widgets/common.dart';
 import '../../data/settings/settings_repository.dart';
 import '../../domain/scoring.dart';
+import '../account/account_controller.dart';
+import '../account/account_section.dart';
 
 final packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
 
@@ -80,6 +82,10 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            if (ref.watch(backendProvider).isConfigured) ...[
+              const SizedBox(height: Insets.xl),
+              const AccountSection(),
+            ],
             const SizedBox(height: Insets.xl),
             Text('Help', style: text.titleMedium),
             const SizedBox(height: Insets.sm),
@@ -90,7 +96,8 @@ class SettingsScreen extends ConsumerWidget {
                     leading: const Icon(Icons.help_outline_rounded),
                     title: const Text('How to play'),
                     trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => _showHowToPlay(context),
+                    onTap: () =>
+                        _showHowToPlay(context, online: ref.read(backendProvider).isConfigured),
                   ),
                   ListTile(
                     leading: const Icon(Icons.info_outline_rounded),
@@ -107,7 +114,7 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  void _showHowToPlay(BuildContext context) {
+  void _showHowToPlay(BuildContext context, {required bool online}) {
     final text = Theme.of(context).textTheme;
     showModalBottomSheet<void>(
       context: context,
@@ -147,6 +154,16 @@ class SettingsScreen extends ConsumerWidget {
               'earned every 7 days in a row (up to 2) and used automatically if you miss a day.',
               style: text.bodyLarge,
             ),
+            if (online) ...[
+              const SizedBox(height: Insets.md),
+              Text(
+                'With a connection you play the Daily 5 online: everyone gets the same online '
+                'puzzles, the server checks each answer and keeps the time, and your score joins '
+                'the leaderboard. The clock can\'t be paused then. Offline play has its own '
+                'puzzles, counts for your streak and is never ranked.',
+                style: text.bodyLarge,
+              ),
+            ],
           ],
         ),
       ),

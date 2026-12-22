@@ -110,9 +110,10 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
 
     var stored = await repo.session(key);
     if (stored == null) {
-      final scores = await repo.completedScores();
-      final highest = scores.keys.isEmpty ? null : (scores.keys.toList()..sort()).last;
-      if (isClockBehind(key, highest)) {
+      if (await repo.cloudDay(key) != null) {
+        throw const DailyUnavailable('You already played today\'s Daily 5 on another phone.');
+      }
+      if (isClockBehind(key, await repo.latestPlayedDay())) {
         throw const DailyUnavailable(
           'Your device date is earlier than a Daily 5 you already played. '
           'Check the date and time settings.',
@@ -124,6 +125,24 @@ class DailyController extends AsyncNotifier<DailyPlayState> {
         bankVersion: bank.bankVersion,
         puzzleIds: [for (final p in picked) p.id],
         nowUtc: clock.now().toUtc(),
+      );
+    }
+
+    if (stored.isVerified) {
+      // Online puzzles are not in the bundled bank; only results can be shown.
+      if (stored.isCompleted) {
+        return _initial(
+          DailyPlayState(
+            dateKey: key,
+            puzzles: const [],
+            index: 0,
+            phase: DailyPhase.completed,
+            outcomes: stored.outcomes,
+          ),
+        );
+      }
+      throw const DailyUnavailable(
+        'You started today\'s Daily 5 online. Go back to Home to continue it.',
       );
     }
 
